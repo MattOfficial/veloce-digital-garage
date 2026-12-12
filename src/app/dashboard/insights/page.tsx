@@ -2,7 +2,6 @@
 
 import { BarChart3, Coins, Route } from "lucide-react";
 
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { PageHeader } from "@/components/page-header";
 import { CostTrendsPanel } from "@/components/trends/cost-trends-panel";
 import { DistanceTrendsPanel } from "@/components/trends/distance-trends-panel";
@@ -39,7 +38,7 @@ export default function TrendsPage() {
   const currencySymbol = getCurrencySymbol(profile.currency);
 
   return (
-    <MotionWrapper className="mx-auto w-full max-w-7xl min-w-0 space-y-6 px-0 pb-12 sm:px-4">
+    <div className="mx-auto w-full max-w-7xl min-w-0 space-y-6 px-0 pb-12 sm:px-4">
       <PageHeader
         title={ui.insights.pageTitle}
         description={ui.insights.pageDescription(vehicleLabel)}
@@ -48,18 +47,12 @@ export default function TrendsPage() {
       />
 
       <Tabs defaultValue="costs" className="min-w-0 space-y-6">
-        <TabsList className="grid h-auto w-full grid-cols-2 rounded-2xl border border-border/60 bg-muted/45 p-1.5 sm:w-[380px]">
-          <TabsTrigger
-            value="costs"
-            className="gap-2 rounded-xl py-2.5 data-[state=active]:shadow-sm"
-          >
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:w-[380px]">
+          <TabsTrigger value="costs" className="gap-2 py-2">
             <Coins className="h-4 w-4" />
             {ui.insights.tabs.runningCosts}
           </TabsTrigger>
-          <TabsTrigger
-            value="distance"
-            className="gap-2 rounded-xl py-2.5 data-[state=active]:shadow-sm"
-          >
+          <TabsTrigger value="distance" className="gap-2 py-2">
             <Route className="h-4 w-4" />
             {ui.insights.tabs.distance}
           </TabsTrigger>
@@ -80,6 +73,6 @@ export default function TrendsPage() {
           />
         </TabsContent>
       </Tabs>
-    </MotionWrapper>
+    </div>
   );
 }

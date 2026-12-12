@@ -56,10 +56,10 @@ export function MaintenanceLogActions({
             <MoreHorizontal className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="rounded-xl">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem
             onClick={() => setIsEditModalOpen(true)}
-            className="cursor-pointer rounded-lg"
+            className="cursor-pointer"
           >
             <Edit className="mr-2 h-4 w-4" />
             <span>{ui.maintenance.maintenanceActions.editRecord}</span>
@@ -68,7 +68,8 @@ export function MaintenanceLogActions({
           <DropdownMenuItem
             onClick={handleDelete}
             disabled={isDeleting}
-            className="text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer rounded-lg"
+            variant="destructive"
+            className="cursor-pointer"
           >
             <Trash2 className="mr-2 h-4 w-4" />
             <span>

@@ -97,7 +97,7 @@ export function AvatarUpload({
         />
         <label
           htmlFor="avatar-upload"
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-medium hover:bg-secondary/80 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-base border-2 border-border bg-secondary-background px-4 py-2 text-sm font-heading text-foreground shadow-shadow-sm transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
         >
           {isUploading ? (
             <>

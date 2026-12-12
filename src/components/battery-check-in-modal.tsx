@@ -63,14 +63,13 @@ export function BatteryCheckInModal({
           <Button
             type="button"
             size="sm"
-            className="rounded-full shadow-sm shadow-primary/20"
           >
             <BatteryCharging className="mr-2 h-4 w-4" />
             {ui.ev.checkIn.trigger}
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md rounded-[2rem]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl">{ui.ev.checkIn.title}</DialogTitle>
           <DialogDescription>
@@ -137,7 +136,7 @@ function BatteryCheckInForm({
               <FormItem>
                 <FormLabel>{ui.ev.checkIn.labels.date}</FormLabel>
                 <FormControl>
-                  <Input type="date" className="rounded-xl" {...field} />
+                  <Input type="date" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -156,7 +155,6 @@ function BatteryCheckInForm({
                   <Input
                     type="number"
                     step="1"
-                    className="rounded-xl"
                     placeholder={ui.ev.checkIn.placeholders.odometer}
                     {...field}
                   />
@@ -178,7 +176,6 @@ function BatteryCheckInForm({
                     step="1"
                     min="0"
                     max="100"
-                    className="rounded-xl"
                     placeholder={ui.ev.checkIn.placeholders.soc}
                     {...field}
                   />
@@ -203,7 +200,6 @@ function BatteryCheckInForm({
                   <Input
                     type="number"
                     step="0.1"
-                    className="rounded-xl"
                     placeholder={ui.ev.checkIn.placeholders.displayedRange}
                     {...field}
                     value={field.value ?? ""}

@@ -4,7 +4,6 @@ import { CalendarDays, Download, FileSpreadsheet, FileText, Table2 } from "lucid
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { PageHeader } from "@/components/page-header";
 import { ui } from "@/content/en/ui";
 import { useUserStore } from "@/store/user-store";
@@ -198,7 +197,7 @@ export default function ReportsPage() {
   }
 
   return (
-    <MotionWrapper className="mx-auto w-full max-w-7xl min-w-0 space-y-6 px-0 pb-12 sm:px-4">
+    <div className="mx-auto w-full max-w-7xl min-w-0 space-y-6 px-0 pb-12 sm:px-4">
       <PageHeader
         title={copy.title}
         description={copy.description}
@@ -218,7 +217,6 @@ export default function ReportsPage() {
                   type="button"
                   variant={scope === "vehicle" ? "default" : "outline"}
                   onClick={() => setScope("vehicle")}
-                  className="rounded-xl"
                 >
                   {copy.scope.vehicle}
                 </Button>
@@ -226,7 +224,6 @@ export default function ReportsPage() {
                   type="button"
                   variant={scope === "garage" ? "default" : "outline"}
                   onClick={() => setScope("garage")}
-                  className="rounded-xl"
                 >
                   {copy.scope.garage}
                 </Button>
@@ -251,7 +248,7 @@ export default function ReportsPage() {
                     {vehicles.map((vehicle) => (
                       <label
                         key={vehicle.id}
-                        className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/30 px-3 py-2.5"
+                        className="flex cursor-pointer items-center justify-between gap-3 rounded-base border-2 border-border bg-muted px-3 py-2.5"
                       >
                         <span className="truncate text-sm">
                           {getReportVehicleLabel(vehicle)}
@@ -281,7 +278,7 @@ export default function ReportsPage() {
                 value={preset}
                 onValueChange={(value) => setPreset(value as ReportRangePreset)}
               >
-                <SelectTrigger className="w-full rounded-xl sm:w-[260px]">
+                <SelectTrigger className="w-full sm:w-[260px]">
                   <SelectValue placeholder={copy.range.preset} />
                 </SelectTrigger>
                 <SelectContent>
@@ -297,7 +294,7 @@ export default function ReportsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Popover>
                     <PopoverTrigger asChild>
-                      <Button variant="outline" className="rounded-xl">
+                      <Button variant="outline">
                         <CalendarDays className="mr-2 h-4 w-4" />
                         {customFrom && customTo
                           ? ui.reports.customRangeLabel(
@@ -356,7 +353,7 @@ export default function ReportsPage() {
               ).map(([section, label, description]) => (
                 <label
                   key={section}
-                  className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-border/60 bg-muted/30 px-3 py-3"
+                  className="flex cursor-pointer items-center justify-between gap-4 rounded-base border-2 border-border bg-muted px-3 py-3"
                 >
                   <span className="min-w-0">
                     <span className="block text-sm font-medium">{label}</span>
@@ -388,19 +385,23 @@ export default function ReportsPage() {
                     key={option}
                     type="button"
                     onClick={() => setFormat(option)}
-                    className={`rounded-xl border p-3 text-left transition-colors ${
+                    className={`rounded-base border-2 border-border p-3 text-left transition-all ${
                       isActive
-                        ? "border-primary bg-primary/10"
-                        : "border-border/60 bg-muted/30 hover:bg-muted/60"
+                        ? "bg-main text-main-foreground shadow-shadow-sm"
+                        : "bg-muted text-foreground hover:bg-background"
                     }`}
                   >
                     <Icon
-                      className={`h-4 w-4 ${isActive ? "text-primary" : "text-muted-foreground"}`}
+                      className={`h-4 w-4 ${isActive ? "text-main-foreground" : "text-muted-foreground"}`}
                     />
-                    <span className="mt-2 block text-sm font-semibold">
+                    <span className="mt-2 block text-sm font-heading">
                       {copy.format[option]}
                     </span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                    <span
+                      className={`mt-0.5 block text-xs ${
+                        isActive ? "text-main-foreground/85" : "text-muted-foreground"
+                      }`}
+                    >
                       {copy.format[`${option}Description`]}
                     </span>
                   </button>
@@ -457,7 +458,7 @@ export default function ReportsPage() {
 
               <Button
                 type="button"
-                className="w-full rounded-xl"
+                className="w-full"
                 disabled={!canDownload}
                 onClick={handleDownload}
               >
@@ -468,7 +469,7 @@ export default function ReportsPage() {
           </Card>
         </div>
       </div>
-    </MotionWrapper>
+    </div>
   );
 }
 

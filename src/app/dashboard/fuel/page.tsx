@@ -38,7 +38,6 @@ import {
 } from "lucide-react";
 import { EnergyBatteryPanel } from "@/components/ev/energy-battery-panel";
 import { MetricCard } from "@/components/metric-card";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { FuelLogModal } from "@/components/fuel-log-modal";
 import { FuelEditModal } from "@/components/fuel-edit-modal";
 import { FuelDeleteDialog } from "@/components/fuel-delete-dialog";
@@ -323,7 +322,7 @@ export default function FuelPage() {
   // see docs/ev-redesign.md.
   if (selectedPowertrain === "ev") {
     return (
-      <MotionWrapper className="max-w-6xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6">
         <PageHeader
           title={ui.ev.pageTitle}
           description={ui.ev.pageDescription(
@@ -332,12 +331,12 @@ export default function FuelPage() {
           icon={BatteryCharging}
         />
         <EnergyBatteryPanel vehicle={selectedVehicle} />
-      </MotionWrapper>
+      </div>
     );
   }
 
   return (
-    <MotionWrapper className="max-w-6xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-6">
       <PageHeader
         title={ui.fuel.pageTitle}
         description={ui.fuel.pageDescription(
@@ -356,7 +355,7 @@ export default function FuelPage() {
               setPreferredAnalysisMode(value === "charge" ? "charge" : "fuel")
             }
           >
-            <TabsList className="grid w-full grid-cols-2 rounded-xl md:w-[280px]">
+            <TabsList className="grid w-full grid-cols-2 md:w-[280px]">
               <TabsTrigger value="fuel" disabled={!hasFuelLogs}>
                 {ui.fuel.analysisMode.fuel}
               </TabsTrigger>
@@ -368,16 +367,14 @@ export default function FuelPage() {
         </div>
       )}
 
+      {/* Non-glass empty state: solid secondary background + dashed 2px border */}
       {!hasLogs ? (
-        <MotionWrapper delay={0.1}>
-          {/* `bg-white/5` here was invisible in light mode — white on white.
-              The theme variables carry both themes. */}
-          <Card className="rounded-[2rem] border-2 border-dashed bg-secondary/30 dark:bg-white/5">
-            <CardContent className="flex flex-col items-center justify-center p-12 text-center">
-              <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300">
-                <Fuel className="h-8 w-8" />
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight">
+        <Card className="border-2 border-dashed border-border bg-secondary-background">
+          <CardContent className="flex flex-col items-center justify-center p-12 text-center">
+            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-base border-2 border-border bg-amber-300 text-black shadow-shadow-sm">
+              <Fuel className="h-8 w-8" />
+            </span>
+              <h3 className="text-xl font-heading tracking-tight">
                 {ui.fuel.noFuelDataYetTitle}
               </h3>
               <p className="text-muted-foreground mt-2 max-w-sm">
@@ -385,11 +382,10 @@ export default function FuelPage() {
               </p>
             </CardContent>
           </Card>
-        </MotionWrapper>
       ) : (
         <>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 grid-auto-rows-[1fr] items-stretch">
-            <MotionWrapper delay={0.1} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="emerald"
                 icon={<Activity aria-hidden="true" className="h-4 w-4" />}
@@ -404,9 +400,9 @@ export default function FuelPage() {
                       <DropdownMenuTrigger asChild>
                         <Button
                           type="button"
-                          variant="ghost"
+                          variant="outline"
                           size="sm"
-                          className="h-8 rounded-lg border border-border/60 bg-background/70 px-2.5 text-xs font-semibold shadow-sm"
+                          className="h-8 px-2.5 text-xs font-heading shadow-none"
                           aria-label={ui.fuel.changeEfficiencyUnit(activeMetric)}
                         >
                           {activeMetric}
@@ -416,10 +412,7 @@ export default function FuelPage() {
                           />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="end"
-                        className="rounded-xl border border-border bg-popover shadow-2xl backdrop-blur-xl"
-                      >
+                      <DropdownMenuContent align="end">
                         <DropdownMenuRadioGroup
                           value={activeMetric}
                           onValueChange={(metric) => {
@@ -443,9 +436,9 @@ export default function FuelPage() {
                   ) : null
                 }
               />
-            </MotionWrapper>
+            </div>
 
-            <MotionWrapper delay={0.2} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="rose"
                 icon={<DollarSign className="h-4 w-4" />}
@@ -457,10 +450,9 @@ export default function FuelPage() {
                 }
                 hint={ui.fuel.averageRunningCost}
               />
-            </MotionWrapper>
+            </div>
 
-            <MotionWrapper
-              delay={0.3}
+            <div
               className="md:col-span-2 lg:col-span-1 h-full"
             >
               <MetricCard
@@ -492,16 +484,15 @@ export default function FuelPage() {
                   )
                 }
               />
-            </MotionWrapper>
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {efficiencyTrendData.length > 0 && (
-              <MotionWrapper delay={0.4}>
-                <Card className="h-full overflow-hidden rounded-[2rem]">
-                  <CardHeader className="border-b bg-gradient-to-br from-emerald-500/[0.07] via-transparent to-transparent">
-                    <CardTitle className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
+                <Card className="h-full overflow-hidden">
+                  <CardHeader className="border-b-2 border-border">
+                    <CardTitle className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-base border-2 border-border bg-emerald-300 text-black shadow-shadow-sm">
                         <Activity className="h-4 w-4" />
                       </span>
                       {ui.fuel.efficiencyTrendTitle}
@@ -542,7 +533,7 @@ export default function FuelPage() {
                           strokeDasharray="3 3"
                           vertical={false}
                           stroke="var(--border)"
-                          opacity={0.4}
+                          opacity={0.25}
                         />
                         <XAxis
                           dataKey="date"
@@ -556,12 +547,13 @@ export default function FuelPage() {
                           tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                         />
                         <Tooltip
-                          cursor={{ stroke: "var(--chart-2)", strokeOpacity: 0.3 }}
+                          cursor={{ stroke: "var(--chart-2)", strokeOpacity: 0.4 }}
                           contentStyle={{
-                            borderRadius: "1rem",
-                            border: "1px solid var(--border)",
-                            background: "var(--card)",
-                            backdropFilter: "blur(10px)",
+                            borderRadius: "5px",
+                            border: "2px solid var(--border)",
+                            background: "var(--secondary-background)",
+                            color: "var(--foreground)",
+                            boxShadow: "4px 4px 0px 0px var(--border)",
                           }}
                         />
                         <Area
@@ -583,15 +575,13 @@ export default function FuelPage() {
                     </ResponsiveContainer>
                   </CardContent>
                 </Card>
-              </MotionWrapper>
             )}
 
             {unitPriceTrendData.length > 0 && (
-              <MotionWrapper delay={0.5}>
-                <Card className="h-full overflow-hidden rounded-[2rem] shadow-sm">
-                  <CardHeader className="border-b bg-gradient-to-br from-blue-500/[0.07] via-transparent to-transparent">
-                    <CardTitle className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/15 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
+                <Card className="h-full overflow-hidden">
+                  <CardHeader className="border-b-2 border-border">
+                    <CardTitle className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-base border-2 border-border bg-sky-300 text-black shadow-shadow-sm">
                         <BadgeDollarSign className="h-4 w-4" />
                       </span>
                       {ui.fuel.unitPriceTrendTitle(activeAnalysisMode)}
@@ -630,7 +620,7 @@ export default function FuelPage() {
                           strokeDasharray="3 3"
                           vertical={false}
                           stroke="var(--border)"
-                          opacity={0.4}
+                          opacity={0.25}
                         />
                         <XAxis
                           dataKey="date"
@@ -644,12 +634,13 @@ export default function FuelPage() {
                           tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                         />
                         <Tooltip
-                          cursor={{ stroke: "var(--chart-5)", strokeOpacity: 0.3 }}
+                          cursor={{ stroke: "var(--chart-5)", strokeOpacity: 0.4 }}
                           contentStyle={{
-                            borderRadius: "1rem",
-                            border: "1px solid var(--border)",
-                            background: "var(--card)",
-                            backdropFilter: "blur(10px)",
+                            borderRadius: "5px",
+                            border: "2px solid var(--border)",
+                            background: "var(--secondary-background)",
+                            color: "var(--foreground)",
+                            boxShadow: "4px 4px 0px 0px var(--border)",
                           }}
                         />
                         <Area
@@ -671,16 +662,14 @@ export default function FuelPage() {
                     </ResponsiveContainer>
                   </CardContent>
                 </Card>
-              </MotionWrapper>
             )}
           </div>
 
           {activeAnalysisMode === "charge" && rangeTrendData.length > 0 && (
-            <MotionWrapper delay={0.6}>
               <Card className="overflow-hidden">
-                <CardHeader className="border-b bg-gradient-to-br from-violet-500/[0.07] via-transparent to-transparent">
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-500/15 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
+                <CardHeader className="border-b-2 border-border">
+                  <CardTitle className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-base border-2 border-border bg-violet-300 text-black shadow-shadow-sm">
                       <BatteryCharging className="h-4 w-4" />
                     </span>
                     {ui.fuel.batteryRangeTrendTitle}
@@ -699,7 +688,7 @@ export default function FuelPage() {
                         strokeDasharray="3 3"
                         vertical={false}
                         stroke="var(--border)"
-                        opacity={0.4}
+                        opacity={0.25}
                       />
                       <XAxis
                         dataKey="date"
@@ -715,10 +704,11 @@ export default function FuelPage() {
                       />
                       <Tooltip
                         contentStyle={{
-                          borderRadius: "1rem",
-                          border: "1px solid var(--border)",
-                          background: "var(--card)",
-                          backdropFilter: "blur(10px)",
+                          borderRadius: "5px",
+                          border: "2px solid var(--border)",
+                          background: "var(--secondary-background)",
+                          color: "var(--foreground)",
+                          boxShadow: "4px 4px 0px 0px var(--border)",
                         }}
                       />
                       <Line
@@ -741,13 +731,12 @@ export default function FuelPage() {
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
-            </MotionWrapper>
           )}
 
-          <Card className="overflow-hidden rounded-[2rem] border shadow-sm">
-            <CardHeader className="border-b bg-gradient-to-br from-primary/[0.07] via-transparent to-transparent pb-4">
-              <CardTitle className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Card className="overflow-hidden">
+            <CardHeader className="border-b-2 border-border pb-4">
+              <CardTitle className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow-sm">
                   <Receipt className="h-4 w-4" />
                 </span>
                 {ui.fuel.fillUpHistoryTitle}
@@ -758,50 +747,50 @@ export default function FuelPage() {
             </CardHeader>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b bg-gradient-to-r from-muted/40 via-muted/20 to-transparent text-xs uppercase tracking-wider text-muted-foreground">
+                <thead className="border-b-2 border-border bg-muted text-xs font-heading uppercase tracking-wider text-foreground">
                   <tr>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.fuel.columns.date}
                     </th>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.fuel.columns.energyType}
                     </th>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.fuel.columns.fillType}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.fuel.columns.odometer}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.fuel.columns.volume}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.fuel.columns.cost}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.fuel.columns.efficiency}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.fuel.columns.actions}
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60">
+                <tbody className="divide-y divide-border/50">
                   {paginatedLogs.map((log) => {
                     const efficiencyDisplay = getLogEfficiencyDisplay(log);
 
                     return (
                       <tr
                         key={log.id}
-                        className="group transition-colors even:bg-muted/[0.12] hover:bg-primary/[0.05] dark:even:bg-white/[0.02]"
+                        className="group even:bg-muted/35 hover:bg-main/15"
                       >
                         {/* A colour rail keyed to the energy type: at a glance
                             you can see which rows are petrol and which are
                             charges without reading the pill. */}
-                        <td className="relative px-6 py-4 font-medium tabular-nums">
+                        <td className="relative px-6 py-4 font-heading tabular-nums">
                           <span
                             aria-hidden="true"
-                            className={`absolute inset-y-0 left-0 w-1 opacity-0 transition-opacity group-hover:opacity-100 ${log.energy_type === "charge" ? "bg-blue-500" : "bg-amber-500"}`}
+                            className={`absolute inset-y-0 left-0 w-1.5 opacity-0 group-hover:opacity-100 ${log.energy_type === "charge" ? "bg-sky-500" : "bg-amber-400"}`}
                           />
                           {formatTableDate(log.date)}
                         </td>
@@ -855,12 +844,12 @@ export default function FuelPage() {
                           )}
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <div className="flex items-center justify-end gap-1 opacity-60 transition-opacity group-hover:opacity-100">
+                          <div className="flex items-center justify-end gap-1.5">
                             <Button
                               variant="ghost"
                               size="icon"
                               aria-label={ui.common.actions.edit}
-                              className="h-8 w-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                              className="h-8 w-8 border-2 border-transparent text-muted-foreground hover:border-border hover:bg-main/20 hover:text-foreground"
                               onClick={() => setEditingLog(log)}
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -869,7 +858,7 @@ export default function FuelPage() {
                               variant="ghost"
                               size="icon"
                               aria-label={ui.common.actions.delete}
-                              className="h-8 w-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                              className="h-8 w-8 border-2 border-transparent text-muted-foreground hover:border-border hover:bg-destructive hover:text-white"
                               onClick={() => setDeletingLog(log)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -920,6 +909,6 @@ export default function FuelPage() {
           }}
         />
       )}
-    </MotionWrapper>
+    </div>
   );
 }

@@ -114,10 +114,10 @@ export function ChargeHistoryTable({ vehicle }: { vehicle: VehicleWithLogs }) {
 
   return (
     <>
-      <Card className="overflow-hidden rounded-[2rem] border shadow-sm">
-        <CardHeader className="border-b bg-gradient-to-br from-primary/[0.07] via-transparent to-transparent pb-4">
-          <CardTitle className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <Card className="overflow-hidden">
+        <CardHeader className="border-b-2 border-border pb-4">
+          <CardTitle className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow-sm">
               <Zap className="h-4 w-4" />
             </span>
             {ui.ev.history.title}
@@ -133,35 +133,35 @@ export function ChargeHistoryTable({ vehicle }: { vehicle: VehicleWithLogs }) {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b bg-gradient-to-r from-muted/40 via-muted/20 to-transparent text-xs uppercase tracking-wider text-muted-foreground">
+                <thead className="border-b-2 border-border bg-muted text-xs font-heading uppercase tracking-wider text-foreground">
                   <tr>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.ev.history.columns.date}
                     </th>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.ev.history.columns.where}
                     </th>
-                    <th className="px-6 py-4 font-semibold">
+                    <th className="px-6 py-3.5 font-heading">
                       {ui.ev.history.columns.billed}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.ev.history.columns.energy}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.ev.history.columns.cost}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.ev.history.columns.rate}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.ev.history.columns.battery}
                     </th>
-                    <th className="px-6 py-4 text-right font-semibold">
+                    <th className="px-6 py-3.5 text-right font-heading">
                       {ui.ev.history.columns.actions}
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60">
+                <tbody className="divide-y divide-border/50">
                   {visibleLogs.map((log) => {
                     const effectiveRate =
                       log.fuel_volume > 0 ? log.total_cost / log.fuel_volume : null;
@@ -172,12 +172,12 @@ export function ChargeHistoryTable({ vehicle }: { vehicle: VehicleWithLogs }) {
                     return (
                       <tr
                         key={log.id}
-                        className="group transition-colors even:bg-muted/[0.12] hover:bg-primary/[0.05] dark:even:bg-white/[0.02]"
+                        className="group even:bg-muted/35 hover:bg-main/15"
                       >
-                        <td className="relative px-6 py-4 font-medium tabular-nums">
+                        <td className="relative px-6 py-4 font-heading tabular-nums">
                           <span
                             aria-hidden="true"
-                            className="absolute inset-y-0 left-0 w-1 bg-primary opacity-0 transition-opacity group-hover:opacity-100"
+                            className="absolute inset-y-0 left-0 w-1.5 bg-main opacity-0 group-hover:opacity-100"
                           />
                           {formatTableDate(log.date)}
                           <span className="ml-2 text-xs text-muted-foreground">
@@ -250,12 +250,12 @@ export function ChargeHistoryTable({ vehicle }: { vehicle: VehicleWithLogs }) {
                           <BatteryCell log={log} />
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <div className="flex items-center justify-end gap-1 opacity-60 transition-opacity group-hover:opacity-100">
+                          <div className="flex items-center justify-end gap-1.5">
                             <Button
                               variant="ghost"
                               size="icon"
                               aria-label={ui.common.actions.edit}
-                              className="h-8 w-8 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                              className="h-8 w-8 border-2 border-transparent text-muted-foreground hover:border-border hover:bg-main/20 hover:text-foreground"
                               onClick={() => setEditingLog(log)}
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -264,7 +264,7 @@ export function ChargeHistoryTable({ vehicle }: { vehicle: VehicleWithLogs }) {
                               variant="ghost"
                               size="icon"
                               aria-label={ui.common.actions.delete}
-                              className="h-8 w-8 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                              className="h-8 w-8 border-2 border-transparent text-muted-foreground hover:border-border hover:bg-destructive hover:text-white"
                               onClick={() => setDeletingLog(log)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />

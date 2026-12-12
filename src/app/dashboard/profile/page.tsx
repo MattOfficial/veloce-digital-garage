@@ -27,7 +27,6 @@ import {
   Gauge,
 } from "lucide-react";
 import { MetricCard } from "@/components/metric-card";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { getUserBadges } from "@/app/actions/badges";
 import { BADGE_REGISTRY } from "@/lib/badges";
 import type { BadgeDefinition } from "@/lib/badges";
@@ -122,13 +121,13 @@ function createProfileDraft(
  * alone never has to carry the meaning.
  */
 const ENERGY_BADGE_STYLES: Record<VehicleEnergyKind, string> = {
-  ev: "bg-blue-500/80 border-blue-400/30",
-  hybrid: "bg-emerald-500/80 border-emerald-400/30",
-  petrol: "bg-amber-600/85 border-amber-400/30",
-  diesel: "bg-orange-700/85 border-orange-500/30",
-  cng: "bg-cyan-600/85 border-cyan-400/30",
-  lpg: "bg-violet-600/85 border-violet-400/30",
-  combustion: "bg-slate-600/85 border-slate-400/30",
+  ev: "bg-sky-300 text-black",
+  hybrid: "bg-emerald-300 text-black",
+  petrol: "bg-amber-300 text-black",
+  diesel: "bg-orange-300 text-black",
+  cng: "bg-cyan-300 text-black",
+  lpg: "bg-violet-300 text-black",
+  combustion: "bg-zinc-200 text-black",
 };
 
 function EnergyBadgeIcon({ kind }: { kind: VehicleEnergyKind }) {
@@ -148,7 +147,7 @@ function EnergyBadge({ vehicle }: { vehicle: VehicleWithLogs }) {
   return (
     <div
       className={cn(
-        "text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm border backdrop-blur-md flex items-center gap-1",
+        "rounded-base border-2 border-border px-2 py-0.5 text-xs font-heading shadow-shadow-sm flex items-center gap-1",
         ENERGY_BADGE_STYLES[energy.kind],
       )}
     >
@@ -381,24 +380,26 @@ export default function ProfilePage() {
   };
 
   return (
-    <MotionWrapper className="max-w-3xl mx-auto space-y-8 pb-10 px-4">
-      <div className="flex flex-col gap-2 bg-gradient-to-br from-primary/10 to-indigo-500/5 p-8 rounded-[2rem] border-none shadow-sm mb-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-[100px] rounded-full pointer-events-none" />
-        <h1 className="text-4xl font-extrabold tracking-tight flex items-center gap-3 text-primary relative z-10">
-          <User className="h-10 w-10" />
+    <div className="max-w-3xl mx-auto space-y-8 pb-10 px-4">
+      <div className="flex flex-col gap-2 rounded-base border-2 border-border bg-secondary-background p-6 sm:p-8 shadow-shadow mb-8">
+        <h1 className="text-3xl sm:text-4xl font-heading tracking-tight flex items-center gap-3 text-foreground">
+          <span className="flex h-12 w-12 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow-sm">
+            <User className="h-6 w-6" />
+          </span>
           {ui.profile.headerTitle}
         </h1>
-        <p className="text-muted-foreground text-lg ml-1 relative z-10">
+        <p className="text-muted-foreground text-base sm:text-lg">
           {ui.profile.rewardsDescription}
         </p>
       </div>
 
       {/* Trophy Cabinet */}
-      <Card className="rounded-[2rem] border-none shadow-sm bg-card/50 backdrop-blur-sm mb-8 overflow-hidden relative">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600" />
-        <CardHeader className="pb-6">
-          <CardTitle className="text-2xl flex items-center gap-2 text-amber-500">
-            <Trophy className="h-6 w-6" />
+      <Card className="mb-8">
+        <CardHeader className="border-b-2 border-border pb-5">
+          <CardTitle className="text-2xl flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-base border-2 border-border bg-amber-300 text-black shadow-shadow-sm">
+              <Trophy className="h-5 w-5" />
+            </span>
             {ui.profile.achievementsTitle}
           </CardTitle>
           <CardDescription className="text-base">
@@ -438,18 +439,18 @@ export default function ProfilePage() {
 
               const getTierStyles = () => {
                 if (!isEarned)
-                  return "opacity-50 grayscale border-border bg-muted/40 dark:border-white/5 dark:bg-white/5";
+                  return "opacity-50 grayscale border-border bg-muted text-muted-foreground";
                 switch (badge.tier) {
                   case "bronze":
-                    return "border-[#cd7f32]/50 bg-gradient-to-br from-[#cd7f32]/20 to-transparent text-[#cd7f32] shadow-[0_0_15px_-3px_rgba(205,127,50,0.3)]";
+                    return "border-border bg-orange-200 text-black dark:bg-orange-900 dark:text-orange-100 shadow-shadow-sm";
                   case "silver":
-                    return "border-slate-300/50 bg-gradient-to-br from-slate-300/20 to-transparent text-slate-300 shadow-[0_0_15px_-3px_rgba(203,213,225,0.3)]";
+                    return "border-border bg-zinc-200 text-black dark:bg-zinc-700 dark:text-zinc-100 shadow-shadow-sm";
                   case "gold":
-                    return "border-yellow-400/50 bg-gradient-to-br from-yellow-400/20 to-transparent text-yellow-400 shadow-[0_0_15px_-3px_rgba(250,204,21,0.4)]";
+                    return "border-border bg-amber-300 text-black dark:bg-amber-800 dark:text-amber-100 shadow-shadow-sm";
                   case "platinum":
-                    return "border-cyan-300/50 bg-gradient-to-br from-cyan-300/20 to-transparent text-cyan-300 shadow-[0_0_15px_-3px_rgba(103,232,249,0.5)]";
+                    return "border-border bg-cyan-300 text-black dark:bg-cyan-800 dark:text-cyan-100 shadow-shadow-sm";
                   default:
-                    return "border-primary/50 bg-primary/10 text-primary";
+                    return "border-border bg-main text-main-foreground shadow-shadow-sm";
                 }
               };
 
@@ -457,19 +458,19 @@ export default function ProfilePage() {
                 <div
                   key={badge.id}
                   title={badge.description}
-                  className={`relative flex flex-col items-center justify-center p-4 rounded-2xl border backdrop-blur-md transition-all duration-300 ${getTierStyles()}`}
+                  className={`relative flex flex-col items-center justify-center p-4 rounded-base border-2 ${getTierStyles()}`}
                 >
                   {!isEarned && (
-                    <div className="absolute top-2 right-2 opacity-50">
+                    <div className="absolute top-2 right-2 opacity-60">
                       <Lock className="h-3 w-3" />
                     </div>
                   )}
                   {renderIcon()}
-                  <span className="text-xs font-bold text-center leading-tight">
+                  <span className="text-xs font-heading text-center leading-tight">
                     {badge.name}
                   </span>
                   {isEarned && earned?.earned_at && (
-                    <span className="text-[10px] opacity-70 mt-1">
+                    <span className="text-[10px] opacity-80 mt-1">
                       {new Date(earned.earned_at).toLocaleDateString()}
                     </span>
                   )}
@@ -480,11 +481,12 @@ export default function ProfilePage() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-[2rem] border-none shadow-sm bg-card/50 backdrop-blur-sm overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-56 h-56 bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none" />
+      <Card>
         <CardHeader className="pb-4">
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <Route className="h-6 w-6 text-cyan-400" />
+          <CardTitle className="text-2xl flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-base border-2 border-border bg-cyan-300 text-black shadow-shadow-sm">
+              <Route className="h-5 w-5" />
+            </span>
             {ui.profile.distanceAnalyticsTitle}
           </CardTitle>
           <CardDescription className="text-base">
@@ -558,8 +560,8 @@ export default function ProfilePage() {
         isLoading={isVehiclesLoading}
       />
 
-      <Card className="rounded-[2rem] border-none shadow-sm bg-card/50 backdrop-blur-sm">
-        <CardHeader className="pb-6">
+      <Card>
+        <CardHeader className="border-b-2 border-border pb-5">
           <CardTitle className="text-xl">{ui.profile.detailsTitle}</CardTitle>
           <CardDescription className="text-base">
             {ui.profile.detailsDescription}
@@ -600,7 +602,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       updateProfileDraft("displayName", e.target.value)
                     }
-                    className="max-w-md h-12 rounded-xl"
+                    className="max-w-md h-12"
                   />
                   <p className="text-sm text-muted-foreground">
                     {ui.profile.displayNameDescription}
@@ -621,7 +623,7 @@ export default function ProfilePage() {
                   >
                     <SelectTrigger
                       id="currency"
-                      className="max-w-md h-12 rounded-xl"
+                      className="max-w-md h-12"
                     >
                       <SelectValue
                         placeholder={ui.profile.currencyPlaceholder}
@@ -656,7 +658,7 @@ export default function ProfilePage() {
                   >
                     <SelectTrigger
                       id="distance_unit"
-                      className="max-w-md h-12 rounded-xl"
+                      className="max-w-md h-12"
                     >
                       <SelectValue
                         placeholder={ui.profile.distanceUnitPlaceholder}
@@ -696,7 +698,7 @@ export default function ProfilePage() {
                   >
                     <SelectTrigger
                       id="ev_efficiency_unit"
-                      className="max-w-md h-12 rounded-xl"
+                      className="max-w-md h-12"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -732,7 +734,7 @@ export default function ProfilePage() {
                     type="number"
                     step="0.01"
                     min="0"
-                    className="max-w-md h-12 rounded-xl"
+                    className="max-w-md h-12"
                     placeholder={ui.profile.electricityTariffPlaceholder}
                     value={resolvedProfile.electricityTariffPerKwh}
                     onChange={(event) =>
@@ -759,7 +761,7 @@ export default function ProfilePage() {
                     type="number"
                     step="0.01"
                     min="0"
-                    className="max-w-md h-12 rounded-xl"
+                    className="max-w-md h-12"
                     placeholder={ui.profile.petrolPriceReferencePlaceholder}
                     value={resolvedProfile.petrolPriceReference}
                     onChange={(event) =>
@@ -788,7 +790,7 @@ export default function ProfilePage() {
                     type="number"
                     step="0.1"
                     min="0"
-                    className="max-w-md h-12 rounded-xl"
+                    className="max-w-md h-12"
                     placeholder={ui.profile.iceReferenceEfficiencyPlaceholder}
                     value={resolvedProfile.iceReferenceEfficiency}
                     onChange={(event) =>
@@ -807,14 +809,18 @@ export default function ProfilePage() {
 
             {message && (
               <div
-                className={`p-4 rounded-xl text-sm font-medium ${message.type === "success" ? "bg-green-100/50 text-green-800 dark:bg-green-900/30 dark:text-green-400" : "bg-red-100/50 text-red-800 dark:bg-red-900/30 dark:text-red-400"}`}
+                className={`p-4 rounded-base border-2 border-border text-sm font-heading shadow-shadow-sm ${
+                  message.type === "success"
+                    ? "bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
+                    : "bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100"
+                }`}
               >
                 {message.text}
               </div>
             )}
 
-            <div className="pt-6 mt-6 border-t border-border/50">
-              <h3 className="text-lg font-semibold flex items-center gap-2 mb-4">
+            <div className="pt-6 mt-6 border-t-2 border-border">
+              <h3 className="text-lg font-heading flex items-center gap-2 mb-4">
                 <Lock className="h-5 w-5 text-primary" />
                 {ui.profile.copilotSettings}
               </h3>
@@ -832,7 +838,7 @@ export default function ProfilePage() {
                   >
                     <SelectTrigger
                       id="preferred_provider"
-                      className="h-12 rounded-xl"
+                      className="h-12"
                     >
                       <SelectValue
                         placeholder={ui.profile.providerPlaceholder}
@@ -872,7 +878,7 @@ export default function ProfilePage() {
                       }
                       value={llmKey}
                       onChange={(e) => setLlmKey(e.target.value)}
-                      className="h-12 rounded-xl pr-10"
+                      className="h-12 pr-10"
                     />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                       {profile.hasLlmKey && !llmKey && (
@@ -920,7 +926,7 @@ export default function ProfilePage() {
                       }
                       value={openAiKey}
                       onChange={(e) => setOpenAiKey(e.target.value)}
-                      className="h-12 rounded-xl pr-10"
+                      className="h-12 pr-10"
                     />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                       {profile.hasOpenAiKey && !openAiKey && (
@@ -968,7 +974,7 @@ export default function ProfilePage() {
                       }
                       value={deepseekKey}
                       onChange={(e) => setDeepseekKey(e.target.value)}
-                      className="h-12 rounded-xl pr-10"
+                      className="h-12 pr-10"
                     />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                       {profile.hasDeepseekKey && !deepseekKey && (
@@ -1003,12 +1009,12 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-border/50 flex flex-wrap gap-4">
+            <div className="pt-4 border-t-2 border-border flex flex-wrap gap-4">
               <Button
                 type="submit"
                 disabled={isSaving}
                 size="lg"
-                className="rounded-xl w-full sm:w-auto mt-2 gap-2"
+                className="w-full sm:w-auto mt-2 gap-2"
               >
                 <Save className="h-4 w-4" />
                 {isSaving ? ui.common.actions.saving : ui.profile.saveProfile}
@@ -1017,7 +1023,7 @@ export default function ProfilePage() {
                 type="button"
                 variant="outline"
                 size="lg"
-                className="rounded-xl w-full sm:w-auto mt-2 gap-2 border-destructive/20 text-destructive hover:bg-destructive/10"
+                className="w-full sm:w-auto mt-2 gap-2 text-destructive hover:bg-destructive hover:text-white"
                 onClick={handleClearStorage}
               >
                 <Trash2 className="h-4 w-4" />
@@ -1029,11 +1035,11 @@ export default function ProfilePage() {
       </Card>
 
       {/* Garage Card */}
-      <Card className="rounded-[2rem] border-none shadow-sm bg-card/50 backdrop-blur-sm mt-8">
-        <CardHeader className="pb-6">
-          <div className="flex items-center justify-between">
+      <Card className="mt-8">
+        <CardHeader className="border-b-2 border-border pb-5">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <CardTitle className="text-xl font-semibold">
+              <CardTitle className="text-xl font-heading">
                 {ui.profile.garageTitle}
               </CardTitle>
               <CardDescription className="text-base">
@@ -1042,12 +1048,12 @@ export default function ProfilePage() {
             </div>
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
-                <Button size="sm" className="gap-2 rounded-xl">
+                <Button size="sm" className="gap-2">
                   <PlusCircle className="h-4 w-4" />
                   {ui.profile.addVehicle}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px] rounded-[2rem] border-border/50 shadow-2xl">
+              <DialogContent className="sm:max-w-[500px]">
                 <DialogHeader>
                   <DialogTitle>{ui.profile.addVehicleTitle}</DialogTitle>
                   <DialogDescription>
@@ -1080,7 +1086,7 @@ export default function ProfilePage() {
                       name="make"
                       placeholder={ui.profile.makePlaceholder}
                       required
-                      className="h-11 rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10"
+                      className="h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -1090,7 +1096,7 @@ export default function ProfilePage() {
                       name="model"
                       placeholder={ui.profile.modelPlaceholder}
                       required
-                      className="h-11 rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10"
+                      className="h-11"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -1099,12 +1105,12 @@ export default function ProfilePage() {
                         {ui.profile.vehicleType}
                       </Label>
                       <Select name="vehicle_type" defaultValue="car">
-                        <SelectTrigger className="h-11 w-full rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10">
+                        <SelectTrigger className="h-11 w-full">
                           <SelectValue
                             placeholder={ui.profile.vehicleTypePlaceholder}
                           />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent>
                           <SelectItem value="car">
                             {ui.profile.vehicleTypeOptions.car}
                           </SelectItem>
@@ -1126,12 +1132,12 @@ export default function ProfilePage() {
                         value={selectedPowertrain}
                         onValueChange={setSelectedPowertrain}
                       >
-                        <SelectTrigger className="h-11 w-full rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10">
+                        <SelectTrigger className="h-11 w-full">
                           <SelectValue
                             placeholder={ui.profile.powertrainPlaceholder}
                           />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent>
                           <SelectItem value="ice">
                             {ui.profile.powertrainOptions.ice}
                           </SelectItem>
@@ -1156,12 +1162,12 @@ export default function ProfilePage() {
                     <div className="space-y-2">
                       <Label htmlFor="fuel_type">{ui.profile.fuelType}</Label>
                       <Select name="fuel_type" defaultValue="petrol">
-                        <SelectTrigger className="h-11 w-full rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10">
+                        <SelectTrigger className="h-11 w-full">
                           <SelectValue
                             placeholder={ui.profile.fuelTypePlaceholder}
                           />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent>
                           {FUEL_TYPES.map((fuel) => (
                             <SelectItem key={fuel} value={fuel}>
                               {ui.profile.fuelTypeOptions[fuel]}
@@ -1185,7 +1191,7 @@ export default function ProfilePage() {
                         max={new Date().getFullYear() + 1}
                         placeholder="2020"
                         required
-                        className="h-11 rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="h-11 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                     </div>
                     <div className="space-y-2">
@@ -1202,14 +1208,14 @@ export default function ProfilePage() {
                         step="any"
                         placeholder="0"
                         required
-                        className="h-11 rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="h-11 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                     </div>
                   </div>
                   {(selectedPowertrain === "ev" ||
                     selectedPowertrain === "phev" ||
                     selectedPowertrain === "rex") && (
-                    <div className="space-y-2 animate-in fade-in slide-in-from-top-2">
+                    <div className="space-y-2">
                       <Label htmlFor="battery_capacity_kwh">
                         {ui.profile.batteryCapacity}{" "}
                         <span className="text-muted-foreground text-xs font-normal">
@@ -1223,7 +1229,7 @@ export default function ProfilePage() {
                         min="0"
                         step="any"
                         placeholder={ui.profile.batteryCapacityPlaceholder}
-                        className="h-11 rounded-xl bg-muted/50 border-input focus:border-primary/50 dark:border-white/10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="h-11 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                     </div>
                   )}
@@ -1231,7 +1237,7 @@ export default function ProfilePage() {
                     <Button
                       type="submit"
                       disabled={isAddingVehicle}
-                      className="rounded-xl h-11 w-full font-semibold shadow-md active:scale-[0.98] transition-all"
+                      className="h-11 w-full"
                     >
                       {isAddingVehicle
                         ? ui.profile.addingVehicle
@@ -1246,7 +1252,11 @@ export default function ProfilePage() {
         <CardContent>
           {vehicleMessage && (
             <div
-              className={`p-4 mb-6 rounded-xl text-sm font-medium ${vehicleMessage.type === "success" ? "bg-green-100/50 text-green-800 dark:bg-green-900/30 dark:text-green-400" : "bg-red-100/50 text-red-800 dark:bg-red-900/30 dark:text-red-400"}`}
+              className={`p-4 mb-6 rounded-base border-2 border-border text-sm font-heading shadow-shadow-sm ${
+                vehicleMessage.type === "success"
+                  ? "bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
+                  : "bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100"
+              }`}
             >
               {vehicleMessage.text}
             </div>
@@ -1254,14 +1264,14 @@ export default function ProfilePage() {
 
           {isVehiclesLoading ? (
             <div className="flex justify-center p-8">
-              <p className="text-muted-foreground animate-pulse">
+              <p className="text-muted-foreground font-heading">
                 {ui.profile.loadingGarage}
               </p>
             </div>
           ) : vehicles.length === 0 ? (
-            <div className="text-center p-8 border border-dashed rounded-[2rem] bg-muted/20">
-              <Car className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium">
+            <div className="text-center p-8 border-2 border-dashed border-border rounded-base bg-muted">
+              <Car className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 className="text-lg font-heading">
                 {ui.profile.emptyGarageTitle}
               </h3>
               <p className="text-muted-foreground mt-1">
@@ -1274,13 +1284,13 @@ export default function ProfilePage() {
                 <Link
                   href={`/dashboard/vehicles/${vehicle.id}`}
                   key={vehicle.id}
-                  className="relative flex flex-col rounded-[2rem] bg-gradient-to-b from-border/50 to-background border shadow-sm overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group"
+                  className="relative flex flex-col rounded-base border-2 border-border bg-secondary-background shadow-shadow overflow-hidden transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-shadow-sm group"
                 >
                   {/* Delete Button (Absolute Top Right) */}
                   <Button
                     variant="destructive"
                     size="icon"
-                    className="absolute top-3 right-3 z-10 h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md hover:scale-110"
+                    className="absolute top-3 right-3 z-10 h-8 w-8"
                     onClick={(e) => {
                       e.preventDefault(); // Prevent navigating to the vehicle link when clicking delete
                       handleDeleteVehicle(vehicle.id);
@@ -1288,7 +1298,7 @@ export default function ProfilePage() {
                     disabled={isDeletingId === vehicle.id}
                   >
                     {isDeletingId === vehicle.id ? (
-                      <div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                      <span className="text-xs font-heading">...</span>
                     ) : (
                       <Trash2 className="h-4 w-4" />
                     )}
@@ -1296,9 +1306,9 @@ export default function ProfilePage() {
                   </Button>
 
                   {/* Image Section (Top half of the card) */}
-                  <div className="w-full h-48 bg-muted relative overflow-hidden border-b">
+                  <div className="w-full h-48 bg-muted relative overflow-hidden border-b-2 border-border">
                     {vehicle.image_url ? (
-                      <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                      <div className="w-full h-full">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={vehicle.image_url}
@@ -1307,7 +1317,7 @@ export default function ProfilePage() {
                         />
                       </div>
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-primary/5 text-primary/20 group-hover:scale-105 transition-transform duration-500">
+                      <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
                         {vehicle.vehicle_type === "truck" ? (
                           <Truck className="h-20 w-20" />
                         ) : (
@@ -1315,9 +1325,8 @@ export default function ProfilePage() {
                         )}
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-3 left-4 flex gap-2">
-                      <div className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-md shadow-sm border border-primary/20 backdrop-blur-md">
+                    <div className="absolute bottom-3 left-3 flex flex-wrap gap-2">
+                      <div className="rounded-base border-2 border-border bg-main text-main-foreground text-xs font-heading px-2 py-0.5 shadow-shadow-sm">
                         {vehicle.year}
                       </div>
                       <EnergyBadge vehicle={vehicle} />
@@ -1325,27 +1334,24 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Details Section (Bottom half of the card) */}
-                  <div className="p-5 flex flex-col gap-1 bg-card/40 backdrop-blur-xl relative z-0">
-                    <h4 className="font-bold text-xl leading-tight text-foreground truncate">
+                  <div className="p-5 flex flex-col gap-1 bg-secondary-background">
+                    <h4 className="font-heading text-xl leading-tight text-foreground truncate">
                       {vehicle.make} {vehicle.model}
                     </h4>
                     <div className="flex items-center gap-1.5 text-sm text-muted-foreground mt-1 font-medium">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <div className="w-2.5 h-2.5 rounded-base border border-border bg-emerald-400" />
                       {ui.profile.active}
                       <span className="mx-1 opacity-50">•</span>
                       {vehicle.baseline_odometer.toLocaleString()}{" "}
                       {resolvedProfile.distanceUnit}
                     </div>
                   </div>
-
-                  {/* Glassmorphic/Holographic inner border reflection */}
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent z-10" />
                 </Link>
               ))}
             </div>
           )}
         </CardContent>
       </Card>
-    </MotionWrapper>
+    </div>
   );
 }

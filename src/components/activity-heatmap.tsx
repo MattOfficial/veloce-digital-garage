@@ -37,7 +37,7 @@ export const CATEGORY_SWATCH: Record<CategoryKey, string> = {
 
 function getCellClass(day: ActivityHeatmapDay) {
   if (!day.isInRange) return "bg-transparent";
-  if (day.totalCount === 0) return "bg-muted/70 dark:bg-white/[0.06]";
+  if (day.totalCount === 0) return "bg-muted";
   return "";
 }
 
@@ -137,29 +137,29 @@ export function ActivityHeatmap({
   }, []);
 
   return (
-    <Card className="rounded-[2rem] border-none shadow-sm bg-card/50 backdrop-blur-sm overflow-hidden relative">
+    <Card className="relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute left-0 top-0 h-1 w-full"
+        className="absolute left-0 top-0 h-1.5 w-full border-b-2 border-border"
         style={{
           background: `linear-gradient(to right, ${CATEGORY_SWATCH.fuel}, ${CATEGORY_SWATCH.charge}, ${CATEGORY_SWATCH.maint})`,
         }}
       />
-      <CardHeader className="gap-3 pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <CardHeader className="gap-3 pt-2 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
           <CardTitle className="flex items-center gap-2 text-xl">
-            <CalendarDays className="h-5 w-5 text-primary" />
+            <CalendarDays className="h-5 w-5 text-foreground" />
             {title}
           </CardTitle>
           <CardDescription className="text-sm sm:text-base">
             {description}
           </CardDescription>
         </div>
-        <div className="flex shrink-0 gap-2 text-xs font-medium text-muted-foreground">
-          <span className="rounded-full border border-border/60 bg-muted/40 px-3 py-1.5">
+        <div className="flex shrink-0 gap-2 text-xs font-heading text-foreground">
+          <span className="rounded-base border-2 border-border bg-muted px-3 py-1.5 shadow-shadow-sm">
             {isLoading ? "—" : ui.activityHeatmap.activeDays(data.activeDays)}
           </span>
-          <span className="rounded-full border border-border/60 bg-muted/40 px-3 py-1.5">
+          <span className="rounded-base border-2 border-border bg-muted px-3 py-1.5 shadow-shadow-sm">
             {isLoading
               ? "—"
               : ui.activityHeatmap.activities(data.totalActivities)}
@@ -222,7 +222,7 @@ export function ActivityHeatmap({
                     }
                   >
                     {week.days.map((day) => {
-                      const className = `${isFillScale ? "aspect-square w-full" : "h-3 w-3"} rounded-[3px] border border-foreground/5 transition-all ${getCellClass(day)}`;
+                      const className = `${isFillScale ? "aspect-square w-full" : "h-3 w-3"} rounded-[2px] border border-border/50 transition-transform ${getCellClass(day)}`;
                       const background = getCellBackground(day);
 
                       if (!day.isInRange || day.totalCount === 0) {
@@ -256,7 +256,7 @@ export function ActivityHeatmap({
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-border/50 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t-2 border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-h-10 text-sm">
             {isLoading ? (
               <p className="text-muted-foreground">
@@ -327,7 +327,7 @@ export function ActivityHeatmap({
                   <span
                     key={step}
                     aria-hidden="true"
-                    className="h-3 w-3 rounded-[3px] border border-foreground/5"
+                    className="h-3 w-3 rounded-[2px] border border-border/50"
                     style={{ background: `var(--heat-fuel-${step})` }}
                   />
                 ))}

@@ -53,15 +53,12 @@ export function AddReminderModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
-          variant="outline"
-          className="border-white/10 bg-white/5 hover:bg-white/10"
-        >
+        <Button variant="outline">
           <BellRing className="w-4 h-4 mr-2" />
           {ui.maintenance.reminders.trigger}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-106.25 bg-black/80 backdrop-blur-2xl border-white/10">
+      <DialogContent className="sm:max-w-106.25">
         <DialogHeader>
           <DialogTitle>{ui.maintenance.reminders.title}</DialogTitle>
           <DialogDescription>
@@ -80,7 +77,6 @@ export function AddReminderModal({
               name="service_type"
               placeholder={ui.maintenance.reminders.serviceComponentPlaceholder}
               required
-              className="bg-white/5 border-white/10"
             />
           </div>
 
@@ -96,7 +92,7 @@ export function AddReminderModal({
                   name="recurring_months"
                   type="number"
                   placeholder={ui.maintenance.reminders.monthsPlaceholder}
-                  className="pl-9 bg-white/5 border-white/10"
+                  className="pl-9"
                 />
               </div>
             </div>
@@ -113,13 +109,13 @@ export function AddReminderModal({
                   name="recurring_distance"
                   type="number"
                   placeholder={ui.maintenance.reminders.distancePlaceholder}
-                  className="pl-9 bg-white/5 border-white/10"
+                  className="pl-9"
                 />
               </div>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-white/10">
+          <div className="pt-2 border-t-2 border-border">
             <p className="text-xs text-muted-foreground mb-3 font-medium">
               {ui.maintenance.reminders.baselineTitle}
             </p>
@@ -135,7 +131,6 @@ export function AddReminderModal({
                   id="last_completed_date"
                   name="last_completed_date"
                   type="date"
-                  className="bg-white/5 border-white/10 scheme-dark"
                 />
               </div>
               <div className="space-y-2">
@@ -153,27 +148,26 @@ export function AddReminderModal({
                     ui.maintenance.reminders.lastServiceOdoPlaceholder
                   }
                   defaultValue={currentOdometer}
-                  className="bg-white/5 border-white/10"
                 />
               </div>
             </div>
           </div>
 
-          {error && <p className="text-sm text-red-500 font-medium">{error}</p>}
+          {error && (
+            <div className="rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 p-3 text-sm font-heading">
+              {error}
+            </div>
+          )}
 
           <div className="flex justify-end gap-2 pt-4">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               onClick={() => setOpen(false)}
             >
               {ui.common.actions.cancel}
             </Button>
-            <Button
-              type="submit"
-              disabled={isPending}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
+            <Button type="submit" disabled={isPending}>
               {isPending
                 ? ui.common.actions.saving
                 : ui.maintenance.reminders.startTracking}

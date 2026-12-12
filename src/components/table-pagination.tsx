@@ -39,7 +39,7 @@ export function TablePagination({
   const lastItem = Math.min(safePage * pageSize, totalItems);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-4 border-t px-6 py-4 sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-4 border-t-2 border-border px-6 py-4 sm:flex-row">
       <div className="flex w-full items-center justify-between gap-4 text-sm text-muted-foreground sm:w-auto sm:justify-start">
         <div className="flex items-center gap-2">
           <p>{ui.common.pagination.rowsPerPage}</p>

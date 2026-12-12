@@ -12,7 +12,6 @@ import { useUserStore } from "@/store/user-store";
 import { updateVehicle } from "@/app/actions/vehicles";
 import { upsertVehicleServiceInterval } from "@/app/actions/reminders";
 import { useVehicleStore } from "@/store/vehicle-store";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import {
   ArrowLeft,
   Save,
@@ -178,9 +177,9 @@ export function VehicleManagerClient({
   }
 
   return (
-    <MotionWrapper className="space-y-6 pb-20">
+    <div className="space-y-6 pb-20">
       {/* Header / Hero Section */}
-      <div className="relative -mt-6 -mx-4 md:-mx-8 px-4 md:px-8 pt-8 pb-16 bg-muted overflow-hidden flex flex-col justify-end min-h-[300px] border-b">
+      <div className="relative -mt-6 -mx-4 md:-mx-8 px-4 md:px-8 pt-8 pb-16 bg-muted overflow-hidden flex flex-col justify-end min-h-[280px] border-b-2 border-border">
         {vehicle.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -189,35 +188,35 @@ export function VehicleManagerClient({
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-primary/5 text-primary/20">
+          <div className="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground/30">
             <Car className="h-40 w-40" />
           </div>
         )}
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-
         <div className="relative z-10 space-y-4">
-          <button
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
             onClick={() => router.back()}
-            className="inline-flex items-center text-sm font-semibold text-primary-foreground bg-primary/95 hover:bg-primary shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 mb-4 px-5 py-2.5 rounded-full w-fit"
+            className="w-fit bg-secondary-background"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             {ui.vehicle.back}
-          </button>
+          </Button>
 
-          <div>
-            <div className="flex items-center gap-3 text-primary text-sm font-bold tracking-wider uppercase mb-2">
-              <div className="bg-primary/20 text-primary px-3 py-1 rounded-full">
+          <div className="w-fit max-w-full rounded-base border-2 border-border bg-secondary-background px-5 py-4 shadow-shadow">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-heading tracking-wider uppercase mb-2">
+              <div className="rounded-base border-2 border-border bg-main text-main-foreground px-2.5 py-0.5 shadow-shadow-sm">
                 {vehicle.year}
               </div>
               {vehicle.engine_type && (
-                <div className="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-full">
+                <div className="rounded-base border-2 border-border bg-emerald-300 text-black px-2.5 py-0.5 shadow-shadow-sm">
                   {vehicle.engine_type}
                 </div>
               )}
             </div>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground/90 mix-blend-plus-darker dark:mix-blend-screen drop-shadow-sm">
+            <h1 className="text-3xl md:text-5xl font-heading tracking-tight text-foreground">
               {vehicle.make} {vehicle.model}
             </h1>
           </div>
@@ -225,17 +224,17 @@ export function VehicleManagerClient({
       </div>
 
       {/* Content Grid */}
-      <div className="grid gap-6 md:grid-cols-3 md:-mt-12 relative z-20">
+      <div className="grid gap-6 md:grid-cols-3 md:-mt-8 relative z-20">
         {/* Vitals Sidebar */}
         <div className="space-y-6 md:col-span-1">
-          <Card className="rounded-[2rem] shadow-lg border-primary/10 overflow-hidden bg-card/60 backdrop-blur-xl">
-            <CardHeader className="bg-primary/5 border-b">
+          <Card className="overflow-hidden py-0 gap-0">
+            <CardHeader className="bg-muted border-b-2 border-border py-4">
               <CardTitle className="text-lg flex items-center">
                 <Gauge className="h-5 w-5 mr-2 text-primary" />
                 {ui.vehicle.vitalsTitle}
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-0 divide-y">
+            <CardContent className="p-0 divide-y-2 divide-border">
               <div className="p-4 flex items-center justify-between">
                 <div className="flex items-center text-muted-foreground">
                   <Calendar className="h-4 w-4 mr-2" />
@@ -274,7 +273,7 @@ export function VehicleManagerClient({
                       <Button
                         variant="outline"
                         size="sm"
-                        className="rounded-full px-3"
+                        className="px-3"
                       >
                         {ui.common.actions.update}
                       </Button>
@@ -312,14 +311,14 @@ export function VehicleManagerClient({
 
         {/* Specs Form */}
         <div className="md:col-span-2 space-y-6">
-          <Card className="rounded-[2rem] shadow-sm border overflow-hidden">
+          <Card className="overflow-hidden">
             <CardHeader className="flex flex-row items-start justify-between">
               <div>
                 <CardTitle>{ui.vehicle.specsTitle}</CardTitle>
                 <CardDescription>{ui.vehicle.specsDescription}</CardDescription>
               </div>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => {
                   const nextEditingState = !isEditingSpecs;
@@ -333,7 +332,7 @@ export function VehicleManagerClient({
                     );
                   }
                 }}
-                className="h-8 rounded-full px-3 text-muted-foreground hover:text-primary transition-colors"
+                className="h-8 px-3"
               >
                 {isEditingSpecs ? (
                   <>
@@ -359,7 +358,6 @@ export function VehicleManagerClient({
                         name="nickname"
                         defaultValue={vehicle.nickname || ""}
                         placeholder={ui.vehicle.nicknamePlaceholder}
-                        className="rounded-xl"
                       />
                     </div>
                     <div className="space-y-2">
@@ -369,7 +367,7 @@ export function VehicleManagerClient({
                         name="vin"
                         defaultValue={vehicle.vin || ""}
                         placeholder={ui.vehicle.vinPlaceholder}
-                        className="rounded-xl font-mono uppercase"
+                        className="font-mono uppercase"
                       />
                     </div>
                     <div className="space-y-2">
@@ -381,7 +379,7 @@ export function VehicleManagerClient({
                         name="license_plate"
                         defaultValue={vehicle.license_plate || ""}
                         placeholder={ui.vehicle.licensePlatePlaceholder}
-                        className="rounded-xl uppercase font-mono"
+                        className="uppercase font-mono"
                       />
                     </div>
                     <div className="space-y-2">
@@ -391,7 +389,6 @@ export function VehicleManagerClient({
                         name="color"
                         defaultValue={vehicle.color || ""}
                         placeholder={ui.vehicle.exteriorColorPlaceholder}
-                        className="rounded-xl"
                       />
                     </div>
                     {/* Nothing to burn in an electric vehicle. */}
@@ -402,12 +399,12 @@ export function VehicleManagerClient({
                           name="fuel_type"
                           defaultValue={vehicle.fuel_type ?? undefined}
                         >
-                          <SelectTrigger id="fuel_type" className="w-full rounded-xl">
+                          <SelectTrigger id="fuel_type" className="w-full">
                             <SelectValue
                               placeholder={ui.profile.fuelTypePlaceholder}
                             />
                           </SelectTrigger>
-                          <SelectContent className="rounded-xl">
+                          <SelectContent>
                             {FUEL_TYPES.map((fuel) => (
                               <SelectItem key={fuel} value={fuel}>
                                 {ui.profile.fuelTypeOptions[fuel]}
@@ -426,7 +423,6 @@ export function VehicleManagerClient({
                         name="engine_type"
                         defaultValue={vehicle.engine_type || ""}
                         placeholder={ui.vehicle.engineTypePlaceholder}
-                        className="rounded-xl"
                       />
                     </div>
                     <div className="space-y-2">
@@ -438,7 +434,6 @@ export function VehicleManagerClient({
                         name="transmission"
                         defaultValue={vehicle.transmission || ""}
                         placeholder={ui.vehicle.transmissionPlaceholder}
-                        className="rounded-xl"
                       />
                     </div>
                     {/* Make/Model/Year/Odometer hidden here if they aren't edited, but let's allow basic edits */}
@@ -449,7 +444,6 @@ export function VehicleManagerClient({
                         name="year"
                         type="number"
                         defaultValue={vehicle.year}
-                        className="rounded-xl"
                         required
                       />
                     </div>
@@ -467,7 +461,6 @@ export function VehicleManagerClient({
                           vehicle.current_odometer ?? latestOdometer
                         }
                         placeholder={ui.vehicle.currentOdometerPlaceholder}
-                        className="rounded-xl"
                       />
                     </div>
                   </div>
@@ -476,8 +469,8 @@ export function VehicleManagerClient({
                       is the denominator for Wh/km, and the baseline range is
                       the denominator for state of health. */}
                   {isElectricPowertrain(vehicle.powertrain) && (
-                    <div className="space-y-4 pt-4 border-t border-border/50">
-                      <Label className="text-base font-semibold">
+                    <div className="space-y-4 pt-4 border-t-2 border-border">
+                      <Label className="text-base font-heading">
                         {ui.vehicle.batterySectionTitle}
                       </Label>
                       <p className="text-sm text-muted-foreground">
@@ -496,7 +489,6 @@ export function VehicleManagerClient({
                             step="0.01"
                             defaultValue={vehicle.battery_capacity_kwh ?? ""}
                             placeholder={ui.vehicle.batteryCapacityPlaceholder}
-                            className="rounded-xl"
                           />
                         </div>
                         <div className="space-y-2">
@@ -511,7 +503,6 @@ export function VehicleManagerClient({
                             step="0.01"
                             defaultValue={vehicle.usable_battery_kwh ?? ""}
                             placeholder={ui.vehicle.usableBatteryPlaceholder}
-                            className="rounded-xl"
                           />
                           <p className="text-xs text-muted-foreground">
                             {ui.vehicle.usableBatteryHelper}
@@ -529,7 +520,6 @@ export function VehicleManagerClient({
                             step="1"
                             defaultValue={vehicle.rated_range_km ?? ""}
                             placeholder={ui.vehicle.ratedRangePlaceholder}
-                            className="rounded-xl"
                           />
                         </div>
                         <div className="space-y-2">
@@ -544,7 +534,6 @@ export function VehicleManagerClient({
                             step="1"
                             defaultValue={vehicle.baseline_range_km ?? ""}
                             placeholder={ui.vehicle.baselineRangePlaceholder}
-                            className="rounded-xl"
                           />
                           <p className="text-xs text-muted-foreground">
                             {ui.vehicle.baselineRangeHelper}
@@ -561,7 +550,6 @@ export function VehicleManagerClient({
                             min="0"
                             step="1"
                             defaultValue={vehicle.battery_warranty_years ?? ""}
-                            className="rounded-xl"
                           />
                         </div>
                         <div className="space-y-2">
@@ -575,7 +563,6 @@ export function VehicleManagerClient({
                             min="0"
                             step="1"
                             defaultValue={vehicle.battery_warranty_km ?? ""}
-                            className="rounded-xl"
                           />
                         </div>
                       </div>
@@ -589,21 +576,21 @@ export function VehicleManagerClient({
                       name="notes"
                       defaultValue={vehicle.notes || ""}
                       placeholder={ui.vehicle.notesPlaceholder}
-                      className="rounded-xl min-h-[120px]"
+                      className="min-h-[120px]"
                     />
                   </div>
 
                   {/* Custom Fields Section */}
-                  <div className="space-y-4 pt-4 border-t border-border/50">
+                  <div className="space-y-4 pt-4 border-t-2 border-border">
                     <div className="flex items-center justify-between">
-                      <Label className="text-base font-semibold">
+                      <Label className="text-base font-heading">
                         {ui.vehicle.customSpecifications}
                       </Label>
                       <Button
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="rounded-full h-8 px-3"
+                        className="h-8 px-3"
                         onClick={() =>
                           setCustomFields([
                             ...customFields,
@@ -619,7 +606,7 @@ export function VehicleManagerClient({
                         <div key={index} className="flex items-center gap-3">
                           <Input
                             placeholder={ui.vehicle.customFieldKeyPlaceholder}
-                            className="rounded-xl flex-1"
+                            className="flex-1"
                             value={field.key}
                             onChange={(e) => {
                               const newFields = [...customFields];
@@ -629,7 +616,7 @@ export function VehicleManagerClient({
                           />
                           <Input
                             placeholder={ui.vehicle.customFieldValuePlaceholder}
-                            className="rounded-xl flex-1"
+                            className="flex-1"
                             value={field.value}
                             onChange={(e) => {
                               const newFields = [...customFields];
@@ -639,9 +626,9 @@ export function VehicleManagerClient({
                           />
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant="outline"
                             size="icon"
-                            className="h-10 w-10 text-muted-foreground hover:text-destructive shrink-0 rounded-full"
+                            className="h-10 w-10 text-destructive shrink-0 hover:bg-destructive hover:text-white"
                             onClick={() => {
                               const newFields = [...customFields];
                               newFields.splice(index, 1);
@@ -653,7 +640,7 @@ export function VehicleManagerClient({
                         </div>
                       ))}
                       {customFields.length === 0 && (
-                        <p className="text-sm text-muted-foreground italic bg-muted/30 p-4 rounded-xl text-center border border-dashed border-border/50">
+                        <p className="text-sm text-muted-foreground italic bg-muted p-4 rounded-base text-center border-2 border-dashed border-border">
                           {ui.vehicle.noCustomSpecifications}
                         </p>
                       )}
@@ -662,7 +649,11 @@ export function VehicleManagerClient({
 
                   {message && (
                     <div
-                      className={`p-4 rounded-xl text-sm ${message.type === "error" ? "bg-destructive/15 text-destructive" : "bg-emerald-500/15 text-emerald-600"}`}
+                      className={`p-4 rounded-base border-2 border-border text-sm font-heading shadow-shadow-sm ${
+                        message.type === "error"
+                          ? "bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100"
+                          : "bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
+                      }`}
                     >
                       {message.text}
                     </div>
@@ -672,13 +663,9 @@ export function VehicleManagerClient({
                     <Button
                       type="submit"
                       disabled={isSaving}
-                      className="rounded-full px-8 shadow-md"
+                      className="px-8"
                     >
-                      {isSaving ? (
-                        <div className="h-5 w-5 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin mr-2" />
-                      ) : (
-                        <Save className="h-4 w-4 mr-2" />
-                      )}
+                      <Save className="h-4 w-4 mr-2" />
                       {isSaving
                         ? ui.vehicle.savingSpecifications
                         : ui.vehicle.saveSpecifications}
@@ -686,7 +673,7 @@ export function VehicleManagerClient({
                   </div>
                 </form>
               ) : (
-                <div className="space-y-6 animate-in fade-in duration-300">
+                <div className="space-y-6">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="space-y-1">
                       <p className="text-sm font-medium text-muted-foreground">
@@ -767,11 +754,11 @@ export function VehicleManagerClient({
                     )}
                   </div>
                   {vehicle.notes && (
-                    <div className="space-y-2 pt-4 border-t border-border/50">
-                      <p className="text-sm font-medium text-muted-foreground">
+                    <div className="space-y-2 pt-4 border-t-2 border-border">
+                      <p className="text-sm font-heading text-muted-foreground">
                         {ui.vehicle.importantNotes}
                       </p>
-                      <p className="text-sm text-foreground/80 whitespace-pre-wrap leading-relaxed bg-muted/30 p-4 rounded-xl border border-border/30">
+                      <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed bg-muted p-4 rounded-base border-2 border-border">
                         {vehicle.notes}
                       </p>
                     </div>
@@ -781,7 +768,7 @@ export function VehicleManagerClient({
             </CardContent>
           </Card>
 
-          <Card className="rounded-[2rem] shadow-sm border overflow-hidden">
+          <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>{ui.vehicle.serviceIntervalTitle}</CardTitle>
               <CardDescription>
@@ -802,7 +789,6 @@ export function VehicleManagerClient({
                       min="1"
                       placeholder="12"
                       defaultValue={serviceInterval?.recurring_months ?? ""}
-                      className="rounded-xl"
                     />
                   </div>
                   <div className="space-y-2">
@@ -817,14 +803,13 @@ export function VehicleManagerClient({
                       step="any"
                       placeholder="10000"
                       defaultValue={serviceInterval?.recurring_distance ?? ""}
-                      className="rounded-xl"
                     />
                   </div>
                 </div>
 
                 {serviceInterval && serviceIntervalStatus ? (
-                  <div className="rounded-xl border border-border/50 bg-muted/20 p-4 text-sm">
-                    <p className="font-medium text-foreground">
+                  <div className="rounded-base border-2 border-border bg-muted p-4 text-sm">
+                    <p className="font-heading text-foreground">
                       {serviceIntervalStatus.status === "overdue"
                         ? ui.maintenance.reminders.statusOverdue
                         : serviceIntervalStatus.status === "due-soon"
@@ -846,7 +831,7 @@ export function VehicleManagerClient({
                 )}
 
                 {message && message.type === "error" ? (
-                  <div className="rounded-xl bg-destructive/15 p-4 text-sm text-destructive">
+                  <div className="rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 p-4 text-sm font-heading">
                     {message.text}
                   </div>
                 ) : null}
@@ -855,7 +840,7 @@ export function VehicleManagerClient({
                   <Button
                     type="submit"
                     disabled={isSavingServiceInterval}
-                    className="rounded-full px-6 shadow-md"
+                    className="px-6"
                   >
                     {isSavingServiceInterval
                       ? ui.common.actions.saving
@@ -870,8 +855,8 @@ export function VehicleManagerClient({
 
       {/* Service History Table Section */}
       <div className="relative z-20 mb-8">
-        <Card className="rounded-[2rem] shadow-sm border overflow-hidden">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 bg-muted/20 border-b">
+        <Card className="overflow-hidden py-0 gap-0">
+          <CardHeader className="flex flex-row items-center justify-between py-4 bg-muted border-b-2 border-border">
             <div className="space-y-1">
               <CardTitle className="text-xl flex items-center">
                 <History className="h-5 w-5 mr-2 text-primary" />
@@ -887,21 +872,21 @@ export function VehicleManagerClient({
             {vehicle.maintenance_logs && vehicle.maintenance_logs.length > 0 ? (
               <div className="overflow-x-auto">
                 <Table>
-                  <TableHeader className="bg-muted/10">
-                    <TableRow className="border-b/50 hover:bg-transparent">
-                      <TableHead className="w-[120px] font-semibold text-muted-foreground pl-6">
+                  <TableHeader className="bg-muted">
+                    <TableRow className="hover:bg-transparent">
+                      <TableHead className="w-[120px] font-heading text-foreground pl-6">
                         {ui.vehicle.columns.date}
                       </TableHead>
-                      <TableHead className="font-semibold text-muted-foreground">
+                      <TableHead className="font-heading text-foreground">
                         {ui.vehicle.columns.serviceType}
                       </TableHead>
-                      <TableHead className="font-semibold text-muted-foreground">
+                      <TableHead className="font-heading text-foreground">
                         {ui.vehicle.columns.odometer}
                       </TableHead>
-                      <TableHead className="font-semibold text-muted-foreground w-1/3">
+                      <TableHead className="font-heading text-foreground w-1/3">
                         {ui.vehicle.columns.notes}
                       </TableHead>
-                      <TableHead className="text-right font-semibold text-muted-foreground pr-6">
+                      <TableHead className="text-right font-heading text-foreground pr-6">
                         {ui.vehicle.columns.cost}
                       </TableHead>
                     </TableRow>
@@ -916,9 +901,9 @@ export function VehicleManagerClient({
                       .map((log) => (
                         <TableRow
                           key={log.id}
-                          className="group hover:bg-muted/20 transition-colors"
+                          className="group hover:bg-main/15"
                         >
-                          <TableCell className="font-medium pl-6 text-foreground/80">
+                          <TableCell className="font-medium pl-6 text-foreground">
                             {new Date(log.date).toLocaleDateString(undefined, {
                               month: "short",
                               day: "numeric",
@@ -927,23 +912,23 @@ export function VehicleManagerClient({
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center gap-2">
-                              <div className="bg-primary/10 text-primary p-1.5 rounded-md group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm">
+                              <div className="rounded-base border-2 border-border bg-main text-main-foreground p-1.5 shadow-shadow-sm">
                                 <Wrench className="h-3.5 w-3.5" />
                               </div>
-                              <span className="font-medium text-foreground/90">
+                              <span className="font-heading text-foreground">
                                 {log.service_type}
                               </span>
                             </div>
                           </TableCell>
-                          <TableCell className="text-muted-foreground/80">
+                          <TableCell className="text-muted-foreground">
                             {log.odometer != null
                               ? `${log.odometer.toLocaleString()} ${profile.distanceUnit}`
                               : ui.vehicle.emptyValue}
                           </TableCell>
-                          <TableCell className="text-muted-foreground/80 italic text-sm">
+                          <TableCell className="text-muted-foreground italic text-sm">
                             {log.notes || ui.vehicle.emptyValue}
                           </TableCell>
-                          <TableCell className="text-right font-semibold pr-6 text-foreground/90">
+                          <TableCell className="text-right font-heading pr-6 text-foreground">
                             {currencySymbol}
                             {log.cost.toLocaleString(undefined, {
                               minimumFractionDigits: 2,
@@ -956,11 +941,11 @@ export function VehicleManagerClient({
                 </Table>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center p-12 text-center bg-muted/5 min-h-[250px]">
-                <div className="bg-primary/10 p-4 rounded-full mb-4 shadow-sm border border-primary/10">
-                  <Wrench className="h-8 w-8 text-primary/70" />
+              <div className="flex flex-col items-center justify-center p-12 text-center bg-muted/30 min-h-[250px]">
+                <div className="bg-main p-4 rounded-base mb-4 shadow-shadow-sm border-2 border-border text-main-foreground">
+                  <Wrench className="h-8 w-8" />
                 </div>
-                <h3 className="text-lg font-semibold tracking-tight text-foreground/90">
+                <h3 className="text-lg font-heading tracking-tight text-foreground">
                   {ui.vehicle.serviceHistoryEmptyTitle}
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-sm mt-1 mb-6">
@@ -972,6 +957,6 @@ export function VehicleManagerClient({
           </CardContent>
         </Card>
       </div>
-    </MotionWrapper>
+    </div>
   );
 }

@@ -78,13 +78,12 @@ export function FuelLogModal({ vehicle }: { vehicle: VehicleWithLogs }) {
           type="button"
           size="sm"
           variant={isEV ? "outline" : "default"}
-          className="rounded-full shadow-sm shadow-primary/20"
         >
           <Plus className="h-4 w-4 mr-2" />
           {isEV ? ui.ev.chargeModal.trigger : ui.fuel.modal.trigger}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-112.5 max-h-[90vh] overflow-y-auto rounded-[2rem]">
+      <DialogContent className="sm:max-w-112.5 max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl">
             {isEV
@@ -112,11 +111,11 @@ export function FuelLogModal({ vehicle }: { vehicle: VehicleWithLogs }) {
             }
             className="w-full"
           >
-            <TabsList className="grid w-full grid-cols-2 rounded-xl">
-              <TabsTrigger value="fuel" className="rounded-lg">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="fuel">
                 {ui.fuel.modal.tabs.fuel}
               </TabsTrigger>
-              <TabsTrigger value="charge" className="rounded-lg">
+              <TabsTrigger value="charge">
                 {ui.fuel.modal.tabs.charge}
               </TabsTrigger>
             </TabsList>
@@ -190,7 +189,7 @@ function FuelLogForm({
               <FormItem>
                 <FormLabel>{ui.fuel.modal.labels.date}</FormLabel>
                 <FormControl>
-                  <Input type="date" className="rounded-xl" {...field} />
+                  <Input type="date" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -209,7 +208,6 @@ function FuelLogForm({
                   <Input
                     type="number"
                     step="1"
-                    className="rounded-xl"
                     placeholder={ui.fuel.modal.placeholders.odometer}
                     {...field}
                   />
@@ -233,7 +231,7 @@ function FuelLogForm({
                   defaultValue={field.value}
                 >
                   <FormControl>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                   </FormControl>
@@ -266,7 +264,6 @@ function FuelLogForm({
                   <Input
                     type="number"
                     step="0.01"
-                    className="rounded-xl"
                     placeholder={ui.fuel.modal.placeholders.volume}
                     {...field}
                     value={field.value ?? ""}
@@ -289,7 +286,6 @@ function FuelLogForm({
                   <Input
                     type="number"
                     step="0.01"
-                    className="rounded-xl"
                     placeholder={ui.fuel.modal.placeholders.cost}
                     {...field}
                   />
@@ -301,7 +297,7 @@ function FuelLogForm({
         </div>
 
         {error && (
-          <div className="rounded-xl bg-destructive/15 p-4 text-sm font-medium text-destructive">
+          <div className="rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 p-4 text-sm font-heading">
             {error}
           </div>
         )}

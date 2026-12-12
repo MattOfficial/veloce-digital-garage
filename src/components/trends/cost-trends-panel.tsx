@@ -21,7 +21,6 @@ import {
 } from "recharts";
 
 import { MetricCard } from "@/components/metric-card";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import {
   ChartConfig,
   ChartContainer,
@@ -265,10 +264,10 @@ export function CostTrendsPanel({
   return (
     <div className="min-w-0 space-y-5">
       {canToggleAnalysisMode && (
-        <Card className="rounded-3xl border-border/60 bg-card/70 shadow-sm">
+        <Card>
           <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-sm font-semibold">
+              <p className="text-sm font-heading">
                 {ui.insights.analysisModeTitle}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -282,7 +281,7 @@ export function CostTrendsPanel({
               }
               className="w-full sm:w-auto"
             >
-              <TabsList className="grid w-full grid-cols-2 rounded-2xl sm:w-[280px]">
+              <TabsList className="grid w-full grid-cols-2 sm:w-[280px]">
                 <TabsTrigger value="fuel" disabled={!hasFuelLogs}>
                   {ui.insights.analysisMode.fuel}
                 </TabsTrigger>
@@ -296,7 +295,7 @@ export function CostTrendsPanel({
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MotionWrapper delay={0.05} className="min-w-0">
+        <div className="min-w-0">
           <MetricCard
             tone="blue"
             icon={<CircleDollarSign className="h-4 w-4" />}
@@ -304,8 +303,8 @@ export function CostTrendsPanel({
             value={formatCurrency(costSummary.totalCost)}
             hint={ui.insights.trackedSpendDescription}
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.1} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="emerald"
             icon={<ReceiptText className="h-4 w-4" />}
@@ -324,8 +323,8 @@ export function CostTrendsPanel({
                 : ui.insights.noCostDataDescription
             }
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.15} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="violet"
             icon={<CalendarClock className="h-4 w-4" />}
@@ -333,8 +332,8 @@ export function CostTrendsPanel({
             value={formatCurrency(monthlyBaseline)}
             hint={ui.insights.recentMonthlyBaselineDescription(trackedMonths)}
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.2} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="amber"
             icon={
@@ -352,13 +351,13 @@ export function CostTrendsPanel({
             }
             hint={energyCostPerDistanceHint}
           />
-        </MotionWrapper>
+        </div>
       </div>
 
       <div className="min-w-0 space-y-5">
-        <MotionWrapper delay={0.25} className="min-w-0">
-          <Card className="min-w-0 overflow-hidden rounded-3xl border-border/60 bg-card/80 shadow-sm">
-            <CardHeader className="border-b border-border/50 pb-5">
+        <div className="min-w-0">
+          <Card className="min-w-0 overflow-hidden">
+            <CardHeader className="border-b-2 border-border pb-5">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <CardTitle>{ui.insights.expenseBreakdownTitle}</CardTitle>
@@ -390,7 +389,7 @@ export function CostTrendsPanel({
                       [ui.insights.costMix.total, "bg-foreground"],
                     ].map(([label, color]) => (
                       <span key={label} className="inline-flex items-center gap-2">
-                        <span className={`h-2 w-2 rounded-full ${color}`} />
+                        <span className={`h-2.5 w-2.5 rounded-base border border-border ${color}`} />
                         {label}
                       </span>
                     ))}
@@ -407,7 +406,7 @@ export function CostTrendsPanel({
                         vertical={false}
                         stroke="var(--border)"
                         strokeDasharray="3 5"
-                        opacity={0.45}
+                        opacity={0.25}
                       />
                       <XAxis
                         dataKey="label"
@@ -500,11 +499,11 @@ export function CostTrendsPanel({
               )}
             </CardContent>
           </Card>
-        </MotionWrapper>
+        </div>
 
         <div className="grid min-w-0 gap-5 lg:grid-cols-2">
-          <MotionWrapper delay={0.3} className="min-w-0">
-            <Card className="min-w-0 overflow-hidden rounded-3xl border-border/60 bg-card/80 shadow-sm">
+          <div className="min-w-0">
+            <Card className="min-w-0 overflow-hidden">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Fuel className="h-4 w-4 text-amber-500" />
@@ -598,10 +597,10 @@ export function CostTrendsPanel({
                 )}
               </CardContent>
             </Card>
-          </MotionWrapper>
+          </div>
 
-          <MotionWrapper delay={0.35} className="min-w-0">
-            <Card className="min-w-0 rounded-3xl border-border/60 bg-card/80 shadow-sm">
+          <div className="min-w-0">
+            <Card className="min-w-0">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Gauge className="h-4 w-4 text-amber-500" />
@@ -618,23 +617,23 @@ export function CostTrendsPanel({
               <CardContent className="space-y-4">
                 {hasCadenceData ? (
                   <>
-                    <div className="rounded-2xl bg-muted/45 p-4">
+                    <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
                       <p className="text-xs text-muted-foreground">
                         {ui.insights.refillFrequency(activeAnalysisMode)}
                       </p>
-                      <p className="mt-1 text-lg font-semibold tabular-nums">
+                      <p className="mt-1 text-lg font-heading tabular-nums">
                         {ui.insights.everyDays(
                           Math.round(smartPrediction.intervalDays ?? 0),
                         )}
                       </p>
                     </div>
-                    <div className="rounded-2xl bg-muted/45 p-4">
+                    <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <CalendarClock className="h-3.5 w-3.5" />
                         {ui.insights.estimatedNextRefill(activeAnalysisMode)}
                       </p>
                       <p
-                        className={`mt-1 text-lg font-semibold ${getStatusClassName(smartPrediction.status)}`}
+                        className={`mt-1 text-lg font-heading ${getStatusClassName(smartPrediction.status)}`}
                       >
                         {getRefillDisplayString(
                           smartPrediction,
@@ -644,13 +643,13 @@ export function CostTrendsPanel({
                     </div>
                   </>
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+                  <div className="rounded-base border-2 border-dashed border-border p-4 text-sm text-muted-foreground">
                     {ui.insights.insufficientDataDescription(activeAnalysisMode)}
                   </div>
                 )}
               </CardContent>
             </Card>
-          </MotionWrapper>
+          </div>
         </div>
       </div>
 

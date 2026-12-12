@@ -6,6 +6,12 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Restyle dashboard views, widgets, and modals; strip heavy animations and particle engines (2026-12-12)
+
+- **Dashboard analytics cards, charts, modals, and background layers depended on `framer-motion`, canvas physics engines, translucent dark-only overlays, and inconsistent corner radii.** Migrate every dashboard view and interaction dialog to high-contrast Neobrutalism surfaces and remove runtime animation/particle engines.
+- Restyled dashboard overview, fuel, maintenance, insights, profile, reports, and vehicle detail views along with `MetricCard`, `ActivityHeatmap`, EV energy/charge widgets, trend charts, tyre/custom trackers, uploaders, pagination, and all logging/reminder/OCR modals.
+- Removed `InteractiveBackground`, `ThematicBackground`, `MotionWrapper`, `ev-nature-engine`, `powertrain-theme-engine`, and their obsolete unit tests after migrating every page off them.
+
 ### Restyle app shell, landing, login, telemetry, and copilot with Neobrutalism surfaces (2026-12-12)
 
 - **Navigation chrome, authentication surfaces, and AI copilot chrome relied on backdrop blurs, animated scale/bounce loops, and mixed rounded-pill overrides.** Align all global navigation and entry surfaces with the Neobrutalism design tokens (`border-2 border-border`, `rounded-base`, and offset shadows) while preserving full markdown rendering in `VeloceCopilot`.

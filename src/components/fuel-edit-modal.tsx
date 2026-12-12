@@ -65,7 +65,7 @@ export function FuelEditModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-112.5 max-h-[90vh] overflow-y-auto rounded-[2rem]">
+      <DialogContent className="sm:max-w-112.5 max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
             <Pencil className="h-5 w-5 text-primary" />
@@ -149,7 +149,7 @@ function FuelEditForm({
               <FormItem>
                 <FormLabel>{ui.fuel.modal.labels.date}</FormLabel>
                 <FormControl>
-                  <Input type="date" className="rounded-xl" {...field} />
+                  <Input type="date" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -168,7 +168,6 @@ function FuelEditForm({
                   <Input
                     type="number"
                     step="1"
-                    className="rounded-xl"
                     {...field}
                   />
                 </FormControl>
@@ -188,7 +187,7 @@ function FuelEditForm({
                   defaultValue={field.value}
                 >
                   <FormControl>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                   </FormControl>
@@ -221,7 +220,6 @@ function FuelEditForm({
                   <Input
                     type="number"
                     step="0.01"
-                    className="rounded-xl"
                     {...field}
                   />
                 </FormControl>
@@ -242,7 +240,6 @@ function FuelEditForm({
                   <Input
                     type="number"
                     step="0.01"
-                    className="rounded-xl"
                     {...field}
                   />
                 </FormControl>
@@ -253,7 +250,7 @@ function FuelEditForm({
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl text-sm font-medium bg-destructive/15 text-destructive">
+          <div className="p-4 rounded-base border-2 border-border text-sm font-heading bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100">
             {error}
           </div>
         )}
