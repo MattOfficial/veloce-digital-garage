@@ -6,6 +6,12 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Rebuild core design tokens, vehicle fuel themes, and shared UI primitives in Neobrutalism (2026-12-12)
+
+- **Veloce's glassmorphic overlays, blur layers, and soft gradients mixed light and dark mode assumptions while creating visual drift between `@mattofficial/veloce-ui` and `src/components/ui/`.** Consolidate a high-contrast Light + Dark mode Neobrutalism system (`--main`, `--main-foreground`, `--background`, `--secondary-background`, `--foreground`, `--border`, `--ring`, `--overlay`, `5px` radius, `2px` borders, and hard offset shadows) across both CSS entrypoints.
+- Consolidated Light (`:root`) and elevated-slate Dark (`:root.dark`) palettes with vehicle fuel/powertrain themes via `[data-energy-theme]` (`ice`, `ev`, `petrol`, `diesel`, `hybrid`) driven by `getEnergyTheme`, removing duplicate `data-powertrain` attributes and configuring `NextTopLoader` on `--main`.
+- Restyled `@mattofficial/veloce-ui` primitives and exported missing Dialog/Select subcomponents, then replaced duplicate `src/components/ui/` implementations (`dialog`, `select`, `sidebar`, `switch`, `tabs`) with pure re-exports from `@mattofficial/veloce-ui` and updated `Pill` to solid high-contrast tones.
+
 ### Reduce repeated work in ownership and distance analytics (2026-09-07)
 
 - Accumulate ownership category totals, rolling periods, and monthly costs in one pass, parsing each log date once instead of repeatedly scanning and parsing the same history. Preserve calendar-day boundaries, future-entry exclusion, and lifetime costs outside the chart range.

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { InteractiveBackground } from "@/components/interactive-background";
 import { ThemeProvider } from "@/components/theme-provider";
-import NextTopLoader from 'nextjs-toploader';
+import NextTopLoader from "nextjs-toploader";
 import { brand } from "@/content/en/brand";
 
 export const metadata: Metadata = {
@@ -20,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-energy-theme="ice" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -43,18 +42,17 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <NextTopLoader
-            color="hsl(var(--primary))"
+            color="var(--main)"
             initialPosition={0.08}
             crawlSpeed={200}
-            height={3}
+            height={4}
             crawl={true}
             showSpinner={false}
-            easing="ease"
-            speed={200}
-            shadow="0 0 10px hsl(var(--primary)),0 0 5px hsl(var(--primary))"
+            easing="linear"
+            speed={150}
+            shadow="none"
             zIndex={1600}
           />
-          <InteractiveBackground />
           {children}
         </ThemeProvider>
       </body>

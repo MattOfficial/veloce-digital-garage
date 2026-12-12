@@ -12,7 +12,7 @@ describe("Button component", () => {
   it("applies default variant", () => {
     render(<Button>Default</Button>);
     const button = screen.getByRole("button");
-    expect(button).toHaveClass("bg-primary");
+    expect(button).toHaveClass("bg-main");
   });
 
   it("applies different variants", () => {
@@ -22,13 +22,13 @@ describe("Button component", () => {
     expect(screen.getByRole("button")).toHaveClass(/bg-destructive/);
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole("button")).toHaveClass("border");
+    expect(screen.getByRole("button")).toHaveClass("border-2");
 
     rerender(<Button variant="secondary">Secondary</Button>);
-    expect(screen.getByRole("button")).toHaveClass(/bg-secondary/);
+    expect(screen.getByRole("button")).toHaveClass(/bg-secondary-background/);
 
     rerender(<Button variant="ghost">Ghost</Button>);
-    expect(screen.getByRole("button")).toHaveClass("hover:bg-white/10");
+    expect(screen.getByRole("button")).toHaveClass("hover:bg-secondary-background");
 
     rerender(<Button variant="link">Link</Button>);
     expect(screen.getByRole("button")).toHaveClass("underline-offset-4");
@@ -89,13 +89,17 @@ describe("buttonVariants", () => {
   });
 
   it("returns variant classes", () => {
-    expect(buttonVariants({ variant: "default" })).toContain("bg-primary");
+    expect(buttonVariants({ variant: "default" })).toContain("bg-main");
     expect(buttonVariants({ variant: "destructive" })).toContain(
       "bg-destructive",
     );
-    expect(buttonVariants({ variant: "outline" })).toContain("border");
-    expect(buttonVariants({ variant: "secondary" })).toContain("bg-secondary");
-    expect(buttonVariants({ variant: "ghost" })).toContain("hover:bg-white/10");
+    expect(buttonVariants({ variant: "outline" })).toContain("border-2");
+    expect(buttonVariants({ variant: "secondary" })).toContain(
+      "bg-secondary-background",
+    );
+    expect(buttonVariants({ variant: "ghost" })).toContain(
+      "hover:bg-secondary-background",
+    );
     expect(buttonVariants({ variant: "link" })).toContain("underline-offset-4");
   });
 

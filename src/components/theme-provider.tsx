@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { useThemeStore, type Theme } from "@/store/theme-store";
+import { useVehicleStore } from "@/store/vehicle-store";
+import { getEnergyTheme } from "@/utils/energy-theme";
 
 interface ThemeProviderProps {
     children: React.ReactNode;
@@ -10,14 +12,16 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children, defaultTheme = "dark" }: ThemeProviderProps) {
     const { theme } = useThemeStore();
+    const selectedVehicle = useVehicleStore((state) => state.getSelectedVehicle());
+    const energyTheme = getEnergyTheme(selectedVehicle);
 
     useEffect(() => {
-        // Apply theme class to document
         const root = document.documentElement;
         root.classList.remove("light", "dark");
         const currentTheme = theme || defaultTheme;
         root.classList.add(currentTheme);
-    }, [theme, defaultTheme]);
+        root.setAttribute("data-energy-theme", energyTheme);
+    }, [theme, defaultTheme, energyTheme]);
 
     return <>{children}</>;
 }
