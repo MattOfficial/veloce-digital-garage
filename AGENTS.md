@@ -71,14 +71,12 @@ import { Button, Card } from "@mattofficial/veloce-ui";
 
 ### Theme System (Tailwind CSS v4)
 
-The app uses Tailwind v4 with CSS variables defined in `src/app/globals.css`. The theme has two modes:
+The app uses Tailwind v4 with Neobrutalism CSS variables defined in `src/app/globals.css`, consolidating two color modes with vehicle fuel-type palettes (`data-energy-theme`):
 
-- **Light mode**: Modern pastel theme using oklch colors
-- **Dark mode**: Glassmorphic dark theme with `bg-white/5` and `border-white/5` opacities
+- **Color Modes (`:root` / `:root.dark`):** Light mode and elevated-slate Dark mode (preserving crisp `#000000` borders and offset hard shadows). Dark mode is toggled via `.dark` on `<html>`, initialized pre-paint in `src/app/layout.tsx` from `veloce-theme` in `localStorage`.
+- **Fuel / Powertrain Themes (`[data-energy-theme]`):** Resolved from the selected vehicle via `getEnergyTheme` (`src/utils/energy-theme.ts`) and applied in `src/components/theme-provider.tsx` across `ice`, `ev`, `petrol`, `diesel`, and `hybrid`.
 
-Dark mode is toggled via the `.dark` class on `<html>`. The theme initialization script in `src/app/layout.tsx` reads from localStorage and applies the class before first paint.
-
-CSS variables for theming include: `--background`, `--foreground`, `--primary`, `--secondary`, `--muted`, `--accent`, `--border`, `--input`, `--card`, `--destructive`, `--ring`, and veloce-specific `--color-veloce-glass`, `--color-veloce-border`.
+Core Neobrutalism tokens include: `--background`, `--secondary-background`, `--foreground`, `--main`, `--main-foreground`, `--muted`, `--muted-foreground`, `--border`, `--ring`, `--overlay`, `--destructive`, `--radius-base` (`5px`), `--shadow`, and `--shadow-sm`.
 
 ### Client State (Zustand)
 
@@ -126,25 +124,20 @@ The copilot (`src/components/veloce-copilot.tsx`) decides its route via
 
 ## Design Conventions
 
-### Glassmorphism (Dark Mode)
+### Neobrutalism Components & Surfaces
 
-The dark theme uses translucent glass effects:
-- `bg-white/5` or `bg-white/10` for backgrounds
-- `border-white/5` or `border-white/10` for borders
-- `backdrop-blur-2xl` for blur effects
-- `--color-veloce-glass: rgba(255, 255, 255, 0.03)` for cards
+Follow the Neobrutalism direction across shared `@mattofficial/veloce-ui` primitives and app surfaces:
+- Use `rounded-base` (`5px`), `border-2 border-border`, `bg-secondary-background` / `bg-background` / `bg-muted`, and `shadow-shadow` or `shadow-shadow-sm`.
+- Use `--main` and `--main-foreground` (`bg-main text-main-foreground`) for primary actions and active highlights.
+- Interactive buttons support the tactile offset press transition (`translate-x-boxShadowX` / `translate-y-boxShadowY` or `hover:translate-x-[2px]`). Avoid glassmorphic blur (`backdrop-blur-*`), translucent overlays (`bg-white/5`, `border-white/10`), mesh gradients, and oversized rounded overrides (`rounded-full`, `rounded-[2rem]`, `rounded-3xl`) on cards and form controls.
 
-### Light Mode Styling
+### Light & Dark Mode Consistency
 
-Do NOT use hardcoded `bg-white`, `border-white/5`, etc. in light mode. Use CSS variables instead:
-- `bg-background`, `bg-secondary`, `bg-muted`, `bg-accent`
-- `border-input`, `border-border`
+Do NOT hardcode `bg-white`, `border-white/5`, `bg-black/80`, or raw hex colors where surfaces switch mode. Rely on theme variables or high-contrast opaque tone pairings across both light and dark modes (e.g., `bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100` or `PILL_TONES` in `src/components/ui/pill.tsx`).
 
-For colored states (status pills, alerts), use higher opacity in light mode (e.g., `bg-red-500/20`) with darker text (`text-red-700`), and lower opacity with light text in dark mode (`dark:bg-red-500/15 dark:text-red-200`).
+### Route Loading & Motion
 
-### Animation
-
-Use `framer-motion` with `MotionWrapper` (`src/components/motion-wrapper.tsx`) for page-load animations. Route transitions are handled by `nextjs-toploader` and React Suspense — do not build custom loading states for route transitions.
+Heavy runtime animation libraries (`framer-motion`, canvas particle/nature engines, and `tw-animate-css`) have been removed. Route transitions are handled by `nextjs-toploader` and React Suspense (`<SpeedometerLoading />`) — keep interactive feedback crisp and CSS-only without adding blocking loading spinners or heavy motion wrappers.
 
 ### Markdown Rendering
 

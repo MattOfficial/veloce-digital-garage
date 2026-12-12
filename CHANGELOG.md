@@ -6,6 +6,12 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Document Neobrutalism design system and consolidated UI package usage (2026-12-12)
+
+- **Repository instructions and design documentation still referenced glassmorphism, `MotionWrapper`, and duplicate `src/components/ui/` wrappers.** Update contributor guidance to match the new Neobrutalism architecture so future changes follow the consolidated tokens and primitives.
+- Replaced glassmorphism and animation rules with Neobrutalism token, border, shadow, and static Suspense loading conventions in `docs/ui_and_animations.md`, `AGENTS.md`, and `CLAUDE.md`.
+- Updated `docs/ui-package-usage.md` to document the re-export consolidation across `src/components/ui/`.
+
 ### Restyle dashboard views, widgets, and modals; strip heavy animations and particle engines (2026-12-12)
 
 - **Dashboard analytics cards, charts, modals, and background layers depended on `framer-motion`, canvas physics engines, translucent dark-only overlays, and inconsistent corner radii.** Migrate every dashboard view and interaction dialog to high-contrast Neobrutalism surfaces and remove runtime animation/particle engines.

@@ -114,29 +114,21 @@ Next.js treats every export as a client component regardless of which server com
 
 ### Styling
 
-- Uses Tailwind CSS v4 with the same configuration as the main app
-- CSS variables are defined in the main app's `src/app/globals.css`
-- Components rely on those variables for theming — see [ui_and_animations.md](ui_and_animations.md)
-  for the glassmorphic conventions they're expected to follow
+- Uses Tailwind CSS v4 aligned with the Neobrutalism design tokens (`--main`, `--main-foreground`, `--secondary-background`, `--background`, `--foreground`, `--border`, `--ring`, `--overlay`, `--radius-base`, `--shadow-shadow`) defined in `packages/veloce-ui/src/styles/globals.css` and `src/app/globals.css`.
+- Components adapt cleanly across both Light/Dark modes and `[data-energy-theme]` vehicle fuel palettes — see [ui_and_animations.md](ui_and_animations.md) for the Neobrutalism styling rules.
 
-## Known Duplication (Unresolved)
+## App UI Wrappers (`src/components/ui/`)
 
-`src/components/ui/` still has its own `card.tsx`, `chart.tsx`, `dialog.tsx`, `select.tsx`,
-`sidebar.tsx`, `switch.tsx`, and `tabs.tsx` — separate implementations from the ones in
-`packages/veloce-ui/src/components/`, not re-exports. As of this writing, 16 files still import
-from `@/components/ui/*` for these instead of `@mattofficial/veloce-ui`. This is leftover from
-before the package existed; migrating those imports and deleting the duplicates is the remaining
-cleanup, tracked informally rather than as a ticket. `src/components/ui/form.tsx` is not part of
-this — it is an app-specific `react-hook-form` wrapper, not a duplicate, and has no equivalent in
-the package.
+`src/components/ui/` has been consolidated so that `card.tsx`, `chart.tsx`, `dialog.tsx`, `select.tsx`, `sidebar.tsx`, `switch.tsx`, and `tabs.tsx` directly re-export the canonical components from `@mattofficial/veloce-ui`. Only app-specific helpers remain local:
+- `src/components/ui/form.tsx` — `react-hook-form` bindings
+- `src/components/ui/pill.tsx` — Neobrutalism status pills (`Pill`, `PillDot`, `PILL_TONES`)
 
 ## Troubleshooting
 
 1. **"use client" errors**: check that components requiring React hooks are only used in client
    components
 2. **TypeScript errors**: run `cd packages/veloce-ui && bun run type-check`
-3. **A component change isn't showing up**: confirm you edited `packages/veloce-ui/src/...` and
-   not the `src/components/ui/` duplicate of the same name — see above
+3. **A component change isn't showing up**: confirm whether the component is edited in `packages/veloce-ui/src/components/` (which `src/components/ui/` re-exports for `card`, `chart`, `dialog`, `select`, `sidebar`, `switch`, and `tabs`)
 
 ## Future Work
 
