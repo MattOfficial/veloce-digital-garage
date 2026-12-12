@@ -186,7 +186,7 @@ export function AddMaintenanceModal({
                   mode="single"
                   selected={date}
                   onSelect={(selected) => selected && setDate(selected)}
-                  initialFocus
+                  autoFocus
                 />
               </PopoverContent>
             </Popover>

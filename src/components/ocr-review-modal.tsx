@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, useEffect, useCallback } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { extractDataFromInvoice } from "@/app/actions/ocr";
 import { CheckCircle2, FileText } from "lucide-react";
@@ -38,10 +38,19 @@ export function OcrReviewModal({
   onClose,
   onSuccess,
 }: OcrReviewModalProps) {
-  const [isProcessing, setIsProcessing] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [ocrData, setOcrData] = useState<OcrExtractedData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [completedKey, setCompletedKey] = useState<string | null>(null);
+  const targetKey = isOpen && fileUrl ? `${fileUrl}::${filePath ?? ""}` : null;
+  const isProcessing = Boolean(targetKey && completedKey !== targetKey);
+
+  const handleClose = () => {
+    setOcrData(null);
+    setError(null);
+    setCompletedKey(null);
+    onClose();
+  };
 
   const updateOcrField = <K extends keyof OcrExtractedData>(
     field: K,
@@ -73,27 +82,30 @@ export function OcrReviewModal({
     });
   };
 
-  // Initial Trigger when modal opens with a new file URL
-  const processDocument = useCallback(async () => {
-    if (!fileUrl) return;
-    setIsProcessing(true);
-    setError(null);
-    try {
-      const data = await extractDataFromInvoice(fileUrl, filePath);
-      setOcrData(data);
-    } catch (error: unknown) {
-      setError(getErrorMessage(error, ui.maintenance.ocr.failedAnalyze));
-    } finally {
-      setIsProcessing(false);
-    }
-  }, [fileUrl, filePath]);
-
-  // Auto-run processing when modal opens if we have a URL but no data yet
+  // Auto-run processing when modal opens if this target has not completed yet
   useEffect(() => {
-    if (isOpen && fileUrl && !ocrData && !isProcessing && !error) {
-      void processDocument();
+    if (!targetKey || !fileUrl || completedKey === targetKey) {
+      return;
     }
-  }, [error, fileUrl, isOpen, isProcessing, ocrData, processDocument]);
+
+    let cancelled = false;
+    extractDataFromInvoice(fileUrl, filePath)
+      .then((data) => {
+        if (cancelled) return;
+        setOcrData(data);
+        setError(null);
+        setCompletedKey(targetKey);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setError(getErrorMessage(err, ui.maintenance.ocr.failedAnalyze));
+        setCompletedKey(targetKey);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [completedKey, filePath, fileUrl, targetKey]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,7 +158,7 @@ export function OcrReviewModal({
         }
 
         onSuccess();
-        onClose();
+        handleClose();
       } catch (error: unknown) {
         setError(getErrorMessage(error, ui.maintenance.ocr.failedSave));
       }
@@ -154,7 +166,7 @@ export function OcrReviewModal({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && handleClose()}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center">
@@ -187,7 +199,7 @@ export function OcrReviewModal({
             </div>
             <p className="font-heading text-destructive">{error}</p>
             <Button
-              onClick={onClose}
+              onClick={handleClose}
               variant="outline"
             >
               {ui.maintenance.ocr.cancel}
@@ -285,7 +297,7 @@ export function OcrReviewModal({
               <Button
                 type="button"
                 variant="outline"
-                onClick={onClose}
+                onClick={handleClose}
                 disabled={isPending}
               >
                 {ui.common.actions.discard}

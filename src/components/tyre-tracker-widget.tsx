@@ -714,7 +714,7 @@ function TireForm({
               mode="single"
               selected={installDate}
               onSelect={(date) => date && setInstallDate(date)}
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>

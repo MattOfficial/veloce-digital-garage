@@ -6,6 +6,13 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Upgrade Next.js to 16.5.1, React to 19.3.1, and compatible dependencies (2026-12-12)
+
+- **Core framework and utility dependencies had fallen behind security, performance, and toolchain releases while unused animation dependencies remained in `package.json`.** Upgrade Next.js, React, Vitest, and safe ecosystem packages while fixing strict hook and calendar type compatibility.
+- Upgraded `next` and `eslint-config-next` to `16.5.1`, `react` and `react-dom` to `19.3.1`, `vitest` and `@vitest/coverage-v8` to `^5.1.2`, `@types/node` to `^24.19.5`, `@types/react` / `@types/react-dom` to `^19.3.x`, `lucide-react` to `^1.91.0`, `react-day-picker` to `^10.0.2`, `react-dropzone` to `^20.2.1`, `@supabase/ssr` to `^0.12.7`, and remaining minor/patch dependencies across root `package.json` and `packages/veloce-ui/package.json`; removed unused `framer-motion`, `vibe-particles`, and `tw-animate-css` and updated `bun.lockb`.
+- Refactored `useIsMobile` to `React.useSyncExternalStore` and `OcrReviewModal` async state tracking to comply with `eslint-plugin-react-hooks` `react-hooks/set-state-in-effect`, and migrated `Calendar` `initialFocus` props to `autoFocus` for `react-day-picker` 10.
+- Kept `@google/genai` (`^1.52.0`), `zod` (`^3.25.76`) / `@hookform/resolvers` (`~3.9.1`), `recharts` (`^2.15.4`), `eslint` (`^9.39.5`), and `typescript` (`^5.9.3`) within peer/runtime compatibility bounds pending dedicated migration testing.
+
 ### Document Neobrutalism design system and consolidated UI package usage (2026-12-12)
 
 - **Repository instructions and design documentation still referenced glassmorphism, `MotionWrapper`, and duplicate `src/components/ui/` wrappers.** Update contributor guidance to match the new Neobrutalism architecture so future changes follow the consolidated tokens and primitives.
