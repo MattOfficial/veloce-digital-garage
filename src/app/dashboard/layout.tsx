@@ -16,7 +16,7 @@ export default function DashboardLayout({
       <AppSidebar />
       <div className="flex h-screen w-full min-w-0 flex-1 flex-col">
         <AppNavbar />
-        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[radial-gradient(circle_at_top_right,var(--color-veloce-glow),transparent_32rem)] p-4 md:p-6 lg:p-8">
+        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-background p-4 md:p-6 lg:p-8">
           {children}
         </main>
         <AppFooter />

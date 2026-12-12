@@ -33,7 +33,7 @@ export function SubmitButton({
       type="submit"
       variant={variant}
       disabled={isPending || disabled}
-      className={`h-11 w-full rounded-full text-base font-semibold ${className}`}
+      className={`h-11 w-full text-base font-heading ${className}`}
     >
       {isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : null}
       {isPending ? pendingLabel : children}

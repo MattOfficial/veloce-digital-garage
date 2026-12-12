@@ -6,6 +6,12 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Restyle app shell, landing, login, telemetry, and copilot with Neobrutalism surfaces (2026-12-12)
+
+- **Navigation chrome, authentication surfaces, and AI copilot chrome relied on backdrop blurs, animated scale/bounce loops, and mixed rounded-pill overrides.** Align all global navigation and entry surfaces with the Neobrutalism design tokens (`border-2 border-border`, `rounded-base`, and offset shadows) while preserving full markdown rendering in `VeloceCopilot`.
+- Restyled `src/app/dashboard/layout.tsx`, `app-navbar`, `app-sidebar`, `app-footer`, and `page-header`, and replaced the animated physics canvas in `speedometer-loading` with a static Neobrutalist card.
+- Removed `MotionWrapper` and glassmorphic overlays from `landing-page`, `login-client`, `telemetry`, `google-auth-button`, `submit-button`, and `veloce-copilot`.
+
 ### Rebuild core design tokens, vehicle fuel themes, and shared UI primitives in Neobrutalism (2026-12-12)
 
 - **Veloce's glassmorphic overlays, blur layers, and soft gradients mixed light and dark mode assumptions while creating visual drift between `@mattofficial/veloce-ui` and `src/components/ui/`.** Consolidate a high-contrast Light + Dark mode Neobrutalism system (`--main`, `--main-foreground`, `--background`, `--secondary-background`, `--foreground`, `--border`, `--ring`, `--overlay`, `5px` radius, `2px` borders, and hard offset shadows) across both CSS entrypoints.

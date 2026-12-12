@@ -37,7 +37,7 @@ export function GoogleAuthButton({
     <Button
       type="button"
       variant="outline"
-      className="w-full mt-4 flex items-center justify-center gap-2 font-medium"
+      className="mt-4 flex w-full items-center justify-center gap-2 font-heading"
       onClick={handleGoogleLogin}
       disabled={isLoading}
     >

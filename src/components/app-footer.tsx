@@ -7,12 +7,12 @@ export function AppFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="shrink-0 border-t bg-background/40 backdrop-blur-md">
-      <div className="flex h-12 items-center justify-center gap-2 px-4 md:px-6">
-        <Car className="h-3.5 w-3.5 text-primary" />
-        <span className="font-semibold italic">{brand.app.compactName}</span>
+    <footer className="shrink-0 border-t-2 border-border bg-secondary-background">
+      <div className="flex h-12 items-center justify-center gap-2 px-4 text-sm md:px-6">
+        <Car className="h-4 w-4 text-foreground" />
+        <span className="font-heading">{brand.app.compactName}</span>
         <span>•</span>
-        <span>&copy; {currentYear}</span>
+        <span className="font-base">&copy; {currentYear}</span>
       </div>
     </footer>
   );

@@ -35,12 +35,6 @@ import {
   AvatarImage,
 } from "@mattofficial/veloce-ui";
 
-/**
- * `/dashboard/fuel` renders an entirely different page for a pure EV — energy,
- * battery health and charge sessions, with no fuel anywhere on it — so the nav
- * entry has to follow the vehicle rather than the route. A plug-in hybrid keeps
- * the fuel wording because it keeps the fuel page.
- */
 function buildNavigation(isEv: boolean) {
   return [
     {
@@ -109,12 +103,12 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex w-full items-center justify-center overflow-hidden border-b border-border/60 p-4 transition-all group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-4">
-          <div className="flex items-center gap-2 overflow-hidden w-full group-data-[collapsible=icon]:justify-center">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Car className="h-4.5 w-4.5" />
+        <div className="flex w-full items-center justify-center overflow-hidden border-b-2 border-border p-3 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-3">
+          <div className="flex w-full items-center gap-2.5 overflow-hidden group-data-[collapsible=icon]:justify-center">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow-sm">
+              <Car className="h-4 w-4" />
             </div>
-            <h1 className="truncate text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
+            <h1 className="truncate text-base font-heading tracking-tight group-data-[collapsible=icon]:hidden">
               {brand.app.compactName}
             </h1>
           </div>
@@ -122,7 +116,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground group-data-[collapsible=icon]:hidden">
+          <SidebarGroupLabel className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground group-data-[collapsible=icon]:hidden">
             {ui.sidebar.sectionTitle}
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -133,9 +127,9 @@ export function AppSidebar() {
                     asChild
                     isActive={isNavigationItemActive(item.href)}
                     tooltip={item.name}
-                    className="mx-auto rounded-xl transition-colors duration-150 hover:bg-muted/70 data-[active=true]:bg-primary/10 data-[active=true]:font-semibold data-[active=true]:text-primary group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-xl"
+                    className="mx-auto group-data-[collapsible=icon]:justify-center"
                   >
-                    <Link href={item.href} className="w-full flex items-center">
+                    <Link href={item.href} className="flex w-full items-center">
                       <item.icon className="h-4 w-4 shrink-0" />
                       <span className="group-data-[collapsible=icon]:hidden">
                         {item.name}
@@ -149,34 +143,34 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex flex-col gap-2 p-4 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-4 border-t border-border/50">
+        <div className="flex flex-col gap-2 border-t-2 border-border p-3 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:py-3">
           <Link
             href="/dashboard/profile"
-            className="mb-2 flex w-full cursor-pointer items-center gap-3 rounded-xl p-2 transition-colors duration-150 hover:bg-secondary/50 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+            className="group mb-1 flex w-full cursor-pointer items-center gap-3 rounded-base border-2 border-transparent p-2 transition-colors hover:border-border hover:bg-main hover:text-main-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1"
           >
-            <Avatar className="h-10 w-10 border border-border/50 shrink-0 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:h-8">
+            <Avatar className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8">
               <AvatarImage
                 src={profile.avatarUrl || undefined}
                 className="object-cover"
               />
-              <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+              <AvatarFallback className="bg-main text-main-foreground font-heading">
                 {initial}
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col overflow-hidden text-left group-data-[collapsible=icon]:hidden">
-              <span className="text-sm font-semibold truncate leading-tight">
+              <span className="truncate text-sm font-heading leading-tight">
                 {displayName}
               </span>
-              <span className="text-xs text-muted-foreground truncate leading-tight">
+              <span className="truncate text-xs text-muted-foreground group-hover:text-main-foreground/80 leading-tight">
                 {ui.common.profile.viewProfile}
               </span>
             </div>
           </Link>
-          <form action={logout} className="w-full flex justify-center">
+          <form action={logout} className="flex w-full justify-center">
             <SidebarMenuButton
               type="submit"
               tooltip={ui.common.profile.logOut}
-              className="mx-auto w-full justify-start rounded-xl text-muted-foreground transition-colors duration-150 hover:bg-destructive/10 hover:text-destructive group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:justify-center"
+              className="mx-auto w-full justify-start text-foreground hover:border-border hover:bg-destructive hover:text-destructive-foreground group-data-[collapsible=icon]:justify-center"
             >
               <LogOut className="h-4 w-4 shrink-0" />
               <span className="group-data-[collapsible=icon]:hidden">
