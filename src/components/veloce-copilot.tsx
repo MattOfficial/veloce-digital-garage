@@ -50,7 +50,7 @@ import { getCopilotClientRoute } from "@/utils/copilot-routing";
 
 const DynamicChatMarkdown = dynamic(() => import("./chat-markdown"), {
     ssr: false,
-    loading: () => <div className="animate-pulse bg-white/10 h-4 w-3/4 rounded"></div>
+    loading: () => <div className="h-4 w-3/4 rounded-base border border-border bg-muted" />
 });
 
 interface ChatMessage extends CopilotRequestMessage {
@@ -90,100 +90,100 @@ function getCopilotVisualState(source?: CopilotResponseSource): CopilotVisualSta
                 label: ui.copilot.sources.edgeLocal,
                 mark: "Phi",
                 icon: Cpu,
-                shellClassName: "bg-emerald-500/15 text-emerald-300 border-emerald-500/20",
-                iconClassName: "text-emerald-300",
-                badgeClassName: "bg-emerald-400 text-emerald-950",
-                subtitleClassName: "text-emerald-400",
+                shellClassName: "bg-emerald-200 text-black border-border dark:bg-emerald-900 dark:text-emerald-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-emerald-700 dark:text-emerald-300",
             };
         case "chrome-local":
             return {
                 label: ui.copilot.sources.chromeLocal,
                 mark: "G",
                 icon: Sparkles,
-                shellClassName: "bg-sky-500/15 text-sky-300 border-sky-500/20",
-                iconClassName: "text-sky-300",
-                badgeClassName: "bg-sky-300 text-sky-950",
-                subtitleClassName: "text-sky-400",
+                shellClassName: "bg-sky-200 text-black border-border dark:bg-sky-900 dark:text-sky-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-sky-700 dark:text-sky-300",
             };
         case "local-nlp":
             return {
                 label: ui.copilot.sources.localNlp,
                 mark: "NLP",
                 icon: Cpu,
-                shellClassName: "bg-amber-500/15 text-amber-300 border-amber-500/20",
-                iconClassName: "text-amber-300",
-                badgeClassName: "bg-amber-300 text-amber-950",
-                subtitleClassName: "text-amber-400",
+                shellClassName: "bg-amber-200 text-black border-border dark:bg-amber-900 dark:text-amber-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-amber-700 dark:text-amber-300",
             };
         case "server-gemini":
             return {
                 label: ui.copilot.providers.gemini,
                 mark: "G",
                 icon: Sparkles,
-                shellClassName: "bg-cyan-500/15 text-cyan-300 border-cyan-500/20",
-                iconClassName: "text-cyan-300",
-                badgeClassName: "bg-cyan-300 text-cyan-950",
-                subtitleClassName: "text-cyan-400",
+                shellClassName: "bg-cyan-200 text-black border-border dark:bg-cyan-900 dark:text-cyan-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-cyan-700 dark:text-cyan-300",
             };
         case "server-openai":
             return {
                 label: ui.copilot.providers.openai,
                 mark: "O",
                 icon: Sparkles,
-                shellClassName: "bg-teal-500/15 text-teal-300 border-teal-500/20",
-                iconClassName: "text-teal-300",
-                badgeClassName: "bg-teal-300 text-teal-950",
-                subtitleClassName: "text-teal-400",
+                shellClassName: "bg-teal-200 text-black border-border dark:bg-teal-900 dark:text-teal-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-teal-700 dark:text-teal-300",
             };
         case "server-deepseek":
             return {
                 label: ui.copilot.providers.deepseekFull,
                 mark: "D",
                 icon: Bot,
-                shellClassName: "bg-indigo-500/15 text-indigo-300 border-indigo-500/20",
-                iconClassName: "text-indigo-300",
-                badgeClassName: "bg-indigo-300 text-indigo-950",
-                subtitleClassName: "text-indigo-400",
+                shellClassName: "bg-indigo-200 text-black border-border dark:bg-indigo-900 dark:text-indigo-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-indigo-700 dark:text-indigo-300",
             };
         case "server-analytics":
             return {
                 label: ui.copilot.sources.serverAnalytics,
                 mark: "Σ",
                 icon: BarChart3,
-                shellClassName: "bg-blue-500/15 text-blue-300 border-blue-500/20",
-                iconClassName: "text-blue-300",
-                badgeClassName: "bg-blue-300 text-blue-950",
-                subtitleClassName: "text-blue-400",
+                shellClassName: "bg-blue-200 text-black border-border dark:bg-blue-900 dark:text-blue-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-blue-700 dark:text-blue-300",
             };
         case "guardrail-refusal":
             return {
                 label: ui.copilot.sources.guardrailRefusal,
                 mark: "X",
                 icon: ShieldX,
-                shellClassName: "bg-rose-500/15 text-rose-300 border-rose-500/20",
-                iconClassName: "text-rose-300",
-                badgeClassName: "bg-rose-300 text-rose-950",
-                subtitleClassName: "text-rose-400",
+                shellClassName: "bg-rose-200 text-black border-border dark:bg-rose-900 dark:text-rose-100",
+                iconClassName: "text-current",
+                badgeClassName: "bg-destructive text-destructive-foreground",
+                subtitleClassName: "text-rose-700 dark:text-rose-300",
             };
         case "server":
             return {
                 label: ui.copilot.sources.server,
                 mark: "AI",
                 icon: Cloud,
-                shellClassName: "bg-slate-500/15 text-slate-300 border-slate-500/20",
-                iconClassName: "text-slate-300",
-                badgeClassName: "bg-slate-300 text-slate-950",
-                subtitleClassName: "text-slate-400",
+                shellClassName: "bg-muted text-foreground border-border",
+                iconClassName: "text-current",
+                badgeClassName: "bg-main text-main-foreground",
+                subtitleClassName: "text-muted-foreground",
             };
         default:
             return {
                 label: brand.ai.copilotName,
                 mark: undefined,
                 icon: Bot,
-                shellClassName: "bg-primary/20 text-primary border-primary/20",
-                iconClassName: "text-primary",
-                badgeClassName: "bg-primary text-primary-foreground",
-                subtitleClassName: "text-primary/80",
+                shellClassName: "bg-main text-main-foreground border-border",
+                iconClassName: "text-current",
+                badgeClassName: "bg-secondary-background text-foreground",
+                subtitleClassName: "text-muted-foreground",
             };
     }
 }
@@ -203,25 +203,25 @@ function CopilotAvatar({
         ? {
             shell: "h-12 w-12",
             icon: "h-6 w-6",
-            badge: "text-[9px] px-1.5 py-0.5 -bottom-1 -right-2",
+            badge: "text-[9px] px-1.5 py-0.5 -bottom-1.5 -right-2",
         }
         : size === "sm"
             ? {
                 shell: "h-8 w-8",
                 icon: "h-4 w-4",
-                badge: "text-[8px] px-1 py-0.5 -bottom-1 -right-2",
+                badge: "text-[8px] px-1 py-0.5 -bottom-1.5 -right-2",
             }
             : {
                 shell: "h-9 w-9",
                 icon: "h-5 w-5",
-                badge: "text-[8px] px-1 py-0.5 -bottom-1 -right-2",
+                badge: "text-[8px] px-1 py-0.5 -bottom-1.5 -right-2",
             };
 
     return (
-        <div className={`relative shrink-0 rounded-full border flex items-center justify-center ${sizeClasses.shell} ${visual.shellClassName}`}>
+        <div className={`relative flex shrink-0 items-center justify-center rounded-base border-2 shadow-shadow-sm ${sizeClasses.shell} ${visual.shellClassName}`}>
             <Icon className={`${sizeClasses.icon} ${visual.iconClassName} ${spinning ? "animate-spin" : ""}`} />
             {visual.mark && (
-                <span className={`absolute rounded-full font-semibold leading-none border border-background/80 shadow-sm ${sizeClasses.badge} ${visual.badgeClassName}`}>
+                <span className={`absolute rounded-base border-2 border-border font-heading leading-none ${sizeClasses.badge} ${visual.badgeClassName}`}>
                     {visual.mark}
                 </span>
             )}
@@ -657,51 +657,61 @@ export function VeloceCopilot() {
             {/* Floating Action Button */}
             {!isOpen && (
                 <button
+                    type="button"
                     onClick={() => setIsOpen(true)}
-                    className="fixed bottom-[60px] right-6 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-xl shadow-primary/20 flex items-center justify-center hover:scale-105 transition-transform z-50 group border border-white/10"
+                    className="fixed bottom-[60px] right-6 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow transition-all hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none"
+                    aria-label={brand.ai.copilotName}
                 >
-                    <MessageSquare className="h-6 w-6 group-hover:scale-110 transition-transform" />
+                    <MessageSquare className="h-6 w-6" />
                 </button>
             )}
 
             {/* Chat Panel */}
             {isOpen && (
-                <div className="fixed bottom-[60px] right-6 w-[380px] h-[600px] max-h-[85vh] bg-background/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-300">
+                <div className="fixed bottom-[60px] right-6 z-50 flex h-[600px] max-h-[85vh] w-[calc(100vw-2rem)] sm:w-[380px] flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background text-foreground shadow-shadow">
                     {/* Header */}
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/5">
-                        <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between border-b-2 border-border bg-muted px-4 py-3">
+                        <div className="flex items-center gap-2.5">
                             <CopilotAvatar source={lastAssistantMessage?.source} />
                             <div>
-                                <h3 className="font-semibold text-sm">{brand.ai.copilotName}</h3>
-                                <p className={`text-[10px] ${lastAssistantMessage?.source ? activeVisualState.subtitleClassName : browserExperimentalStatus ? "text-emerald-400" : "text-muted-foreground"}`}>
+                                <h3 className="text-sm font-heading">{brand.ai.copilotName}</h3>
+                                <p className={`text-[10px] font-heading ${lastAssistantMessage?.source ? activeVisualState.subtitleClassName : browserExperimentalStatus ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>
                                     {headerStatus}
                                 </p>
                             </div>
                         </div>
                         <div className="flex items-center gap-1">
                             {messages.length > 0 && (
-                                <button
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-sm"
                                     onClick={clearChat}
-                                    className="text-muted-foreground hover:text-foreground p-1.5 hover:bg-white/10 rounded-full transition-colors"
                                     title={ui.copilot.header.newChatTitle}
                                 >
                                     <RotateCcw className="h-4 w-4" />
-                                </button>
+                                </Button>
                             )}
-                            <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground p-1.5 hover:bg-white/10 rounded-full transition-colors" title={ui.copilot.titles.close}>
-                                <X className="h-5 w-5" />
-                            </button>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => setIsOpen(false)}
+                                title={ui.copilot.titles.close}
+                            >
+                                <X className="h-4 w-4" />
+                            </Button>
                         </div>
                     </div>
 
                     {/* Chat Area */}
-                    <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                    <div ref={scrollRef} className="custom-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
                         {messages.length === 0 && (
-                            <div className="h-full flex flex-col items-center justify-center text-center px-4 space-y-4 text-muted-foreground">
+                            <div className="flex h-full flex-col items-center justify-center space-y-4 px-4 text-center text-muted-foreground">
                                 <CopilotAvatar source={lastAssistantMessage?.source} size="lg" />
                                 <div>
-                                    <p className="font-medium">{ui.copilot.emptyState.title}</p>
-                                    <p className="text-sm mt-1">{ui.copilot.emptyState.example}</p>
+                                    <p className="font-heading text-foreground">{ui.copilot.emptyState.title}</p>
+                                    <p className="mt-1 text-sm">{ui.copilot.emptyState.example}</p>
                                 </div>
                             </div>
                         )}
@@ -712,58 +722,56 @@ export function VeloceCopilot() {
                                     <CopilotAvatar source={msg.source} size="sm" />
                                 )}
 
-                                <div className={`max-w-[75%] rounded-2xl px-4 py-3 ${msg.role === 'user'
-                                    ? 'bg-primary text-primary-foreground rounded-tr-sm'
-                                    : 'bg-white/5 border border-white/10 text-foreground rounded-tl-sm'
+                                <div className={`max-w-[78%] rounded-base border-2 border-border px-3.5 py-2.5 ${msg.role === 'user'
+                                    ? 'bg-main text-main-foreground shadow-shadow-sm'
+                                    : 'bg-muted text-foreground'
                                     }`}>
                                     {msg.attachments && msg.attachments.length > 0 && (
-                                        <div className="flex flex-wrap gap-2 mb-2">
+                                        <div className="mb-2 flex flex-wrap gap-2">
                                             {msg.attachments.map((att, i) => (
-                                                <div key={i} className={`flex items-center gap-2 p-2 rounded-lg text-xs font-medium border ${msg.role === 'user' ? 'bg-black/20 border-black/10' : 'bg-black/20 border-white/5 text-muted-foreground'}`}>
-                                                    <Paperclip className="h-3.5 w-3.5 opacity-70 shrink-0" />
-                                                    <span className="truncate max-w-[150px]">{att.name}</span>
+                                                <div key={i} className="flex items-center gap-2 rounded-base border-2 border-border bg-secondary-background px-2 py-1 text-xs font-heading text-foreground">
+                                                    <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                                                    <span className="max-w-[150px] truncate">{att.name}</span>
                                                 </div>
                                             ))}
                                         </div>
                                     )}
-                                    <div className="text-sm leading-relaxed prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:p-0">
+                                    <div className={`prose prose-sm max-w-none text-sm leading-relaxed prose-p:leading-relaxed prose-pre:p-0 ${msg.role === 'user' ? 'text-main-foreground prose-headings:text-main-foreground prose-strong:text-main-foreground' : 'dark:prose-invert'}`}>
                                         <DynamicChatMarkdown content={msg.content} />
                                     </div>
                                     {msg.isStreaming && (
-                                        <div className="mt-2 flex gap-1">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce" />
-                                            <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:-0.15s]" />
-                                            <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:-0.3s]" />
-                                        </div>
+                                        <p className="mt-2 text-[11px] font-heading text-muted-foreground">
+                                            Streaming...
+                                        </p>
                                     )}
 
                                     {/* Pending Action Card inside Chat */}
                                     {msg.pendingAction && (
-                                        <div className="mt-3 p-3 bg-black/30 border border-white/5 rounded-xl text-sm">
-                                            <div className="flex items-center font-semibold mb-2 text-primary">
-                                                <Link2 className="h-4 w-4 mr-2" />
+                                        <div className="mt-3 rounded-base border-2 border-border bg-secondary-background p-3 text-sm text-foreground shadow-shadow-sm">
+                                            <div className="mb-2 flex items-center font-heading">
+                                                <Link2 className="mr-2 h-4 w-4" />
                                                 {ui.copilot.actions.actionReady}: {msg.pendingAction.type === 'log_fuel_draft' ? ui.copilot.actions.logFuel : ui.copilot.actions.genericAction}
                                             </div>
-                                            <ul className="space-y-1 mb-3 text-muted-foreground text-xs">
+                                            <ul className="mb-3 space-y-1 text-xs text-muted-foreground">
                                                 {Object.entries(msg.pendingAction.payload || {}).map(([key, value]) => (
                                                     <li key={key} className="capitalize">
-                                                        <span className="font-medium text-foreground/80">{key.replace('_', ' ')}:</span> {String(value)}
+                                                        <span className="font-heading text-foreground">{key.replace('_', ' ')}:</span> {String(value)}
                                                     </li>
                                                 ))}
                                             </ul>
                                             <div className="flex gap-2">
                                                 <Button
-                                                    size="sm"
-                                                    className="h-7 w-full text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+                                                    size="xs"
+                                                    className="w-full"
                                                     onClick={() => handleConfirmAction(msg.pendingAction!)}
                                                 >
-                                                    <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                                                    <CheckCircle2 className="mr-1 h-3.5 w-3.5" />
                                                     {ui.copilot.actions.confirm}
                                                 </Button>
                                                 <Button
-                                                    size="sm"
+                                                    size="xs"
                                                     variant="outline"
-                                                    className="h-7 w-full text-xs border-white/10 text-white"
+                                                    className="w-full"
                                                     onClick={() => handleDismissAction()}
                                                 >
                                                     {ui.copilot.actions.dismiss}
@@ -774,7 +782,7 @@ export function VeloceCopilot() {
                                 </div>
 
                                 {msg.role === 'user' && (
-                                    <div className="h-8 w-8 shrink-0 rounded-full bg-white/10 flex items-center justify-center border border-white/5">
+                                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-base border-2 border-border bg-secondary-background text-foreground shadow-shadow-sm">
                                         <User className="h-4 w-4" />
                                     </div>
                                 )}
@@ -784,29 +792,25 @@ export function VeloceCopilot() {
                         {isTyping && (
                             <div className="flex gap-3 justify-start">
                                 <CopilotAvatar source={lastAssistantMessage?.source} size="sm" spinning />
-                                <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3">
-                                    <div className="flex gap-1">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce" />
-                                        <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:-0.15s]" />
-                                        <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-bounce [animation-delay:-0.3s]" />
-                                    </div>
+                                <div className="rounded-base border-2 border-border bg-muted px-4 py-2.5 text-xs font-heading text-muted-foreground">
+                                    Thinking...
                                 </div>
                             </div>
                         )}
                     </div>
 
                     {/* Input Area */}
-                    <div className="p-4 border-t border-white/10 bg-white/5 flex flex-col gap-2">
+                    <div className="flex flex-col gap-2 border-t-2 border-border bg-muted p-3">
                         {pendingAttachments.length > 0 && (
                             <div className="flex flex-wrap gap-2 px-1">
                                 {pendingAttachments.map((att, i) => (
-                                    <div key={i} className="flex items-center gap-2 px-3 py-1.5 bg-primary/20 border border-primary/30 text-primary rounded-full w-fit max-w-full text-xs font-medium animate-in fade-in slide-in-from-bottom-2">
+                                    <div key={i} className="flex w-fit max-w-full items-center gap-2 rounded-base border-2 border-border bg-main px-2.5 py-1 text-xs font-heading text-main-foreground">
                                         <Paperclip className="h-3.5 w-3.5 shrink-0" />
-                                        <span className="truncate max-w-[150px]">{att.name}</span>
+                                        <span className="max-w-[150px] truncate">{att.name}</span>
                                         <button
                                             type="button"
                                             onClick={() => setPendingAttachments(prev => prev.filter((_, idx) => idx !== i))}
-                                            className="ml-1 p-0.5 hover:bg-black/20 rounded-full shrink-0"
+                                            className="ml-1 shrink-0 cursor-pointer rounded-base p-0.5 hover:bg-secondary-background hover:text-foreground"
                                         >
                                             <X className="h-3 w-3" />
                                         </button>
@@ -825,27 +829,29 @@ export function VeloceCopilot() {
                                         onChange={handleFileUpload}
                                         multiple
                                     />
-                                    <button
+                                    <Button
                                         type="button"
+                                        variant="outline"
+                                        size="icon"
                                         onClick={() => fileInputRef.current?.click()}
                                         disabled={isUploadingFile || isTyping}
-                                        className="h-11 w-11 shrink-0 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/10 disabled:opacity-50 transition-colors"
+                                        className="h-10 w-10 shrink-0"
                                         title={ui.copilot.composer.attachTitle}
                                     >
-                                        {isUploadingFile ? <Loader2 className="h-5 w-5 animate-spin" /> : <Paperclip className="h-5 w-5" />}
-                                    </button>
+                                        {isUploadingFile ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}
+                                    </Button>
                                 </>
                             )}
                             <Input
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder={ui.copilot.composer.inputPlaceholder}
-                                className="pr-12 bg-white/5 border-white/10 rounded-full h-11 focus-visible:ring-1 focus-visible:ring-primary/50"
+                                className="h-10 pr-11"
                             />
                             <button
                                 type="submit"
                                 disabled={(!input.trim() && pendingAttachments.length === 0) || isTyping || isUploadingFile}
-                                className="absolute right-2 h-7 w-7 bg-primary text-primary-foreground rounded-full flex items-center justify-center disabled:opacity-50 disabled:bg-muted disabled:text-muted-foreground transition-colors"
+                                className="absolute right-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Send className="h-3.5 w-3.5" />
                             </button>

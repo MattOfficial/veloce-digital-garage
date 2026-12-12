@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useTransition, useEffect, useCallback } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { extractDataFromInvoice } from "@/app/actions/ocr";
-import { CheckCircle2, Loader2, FileText } from "lucide-react";
+import { CheckCircle2, FileText } from "lucide-react";
 import type { OcrExtractedData, OcrLineItem } from "@/types/ai";
 import { getErrorMessage } from "@/utils/errors";
 import { ui } from "@/content/en/ui";
@@ -38,10 +38,19 @@ export function OcrReviewModal({
   onClose,
   onSuccess,
 }: OcrReviewModalProps) {
-  const [isProcessing, setIsProcessing] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [ocrData, setOcrData] = useState<OcrExtractedData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [completedKey, setCompletedKey] = useState<string | null>(null);
+  const targetKey = isOpen && fileUrl ? `${fileUrl}::${filePath ?? ""}` : null;
+  const isProcessing = Boolean(targetKey && completedKey !== targetKey);
+
+  const handleClose = () => {
+    setOcrData(null);
+    setError(null);
+    setCompletedKey(null);
+    onClose();
+  };
 
   const updateOcrField = <K extends keyof OcrExtractedData>(
     field: K,
@@ -73,27 +82,30 @@ export function OcrReviewModal({
     });
   };
 
-  // Initial Trigger when modal opens with a new file URL
-  const processDocument = useCallback(async () => {
-    if (!fileUrl) return;
-    setIsProcessing(true);
-    setError(null);
-    try {
-      const data = await extractDataFromInvoice(fileUrl, filePath);
-      setOcrData(data);
-    } catch (error: unknown) {
-      setError(getErrorMessage(error, ui.maintenance.ocr.failedAnalyze));
-    } finally {
-      setIsProcessing(false);
-    }
-  }, [fileUrl, filePath]);
-
-  // Auto-run processing when modal opens if we have a URL but no data yet
+  // Auto-run processing when modal opens if this target has not completed yet
   useEffect(() => {
-    if (isOpen && fileUrl && !ocrData && !isProcessing && !error) {
-      void processDocument();
+    if (!targetKey || !fileUrl || completedKey === targetKey) {
+      return;
     }
-  }, [error, fileUrl, isOpen, isProcessing, ocrData, processDocument]);
+
+    let cancelled = false;
+    extractDataFromInvoice(fileUrl, filePath)
+      .then((data) => {
+        if (cancelled) return;
+        setOcrData(data);
+        setError(null);
+        setCompletedKey(targetKey);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setError(getErrorMessage(err, ui.maintenance.ocr.failedAnalyze));
+        setCompletedKey(targetKey);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [completedKey, filePath, fileUrl, targetKey]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,7 +158,7 @@ export function OcrReviewModal({
         }
 
         onSuccess();
-        onClose();
+        handleClose();
       } catch (error: unknown) {
         setError(getErrorMessage(error, ui.maintenance.ocr.failedSave));
       }
@@ -154,8 +166,8 @@ export function OcrReviewModal({
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[500px] bg-black/80 backdrop-blur-2xl border-white/10 max-h-[90vh] overflow-y-auto">
+    <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && handleClose()}>
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center">
             <FileText className="h-5 w-5 mr-2 text-primary" />
@@ -168,9 +180,11 @@ export function OcrReviewModal({
 
         {isProcessing ? (
           <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
-            <Loader2 className="h-10 w-10 text-primary animate-spin" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow-sm">
+              <FileText className="h-7 w-7" />
+            </div>
             <div>
-              <p className="font-semibold text-foreground">
+              <p className="font-heading text-foreground">
                 {ui.maintenance.ocr.processingTitle}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
@@ -180,14 +194,13 @@ export function OcrReviewModal({
           </div>
         ) : error ? (
           <div className="py-8 text-center space-y-4">
-            <div className="mx-auto w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 mb-4">
+            <div className="mx-auto w-12 h-12 rounded-base border-2 border-border bg-rose-300 text-black flex items-center justify-center font-heading text-lg shadow-shadow-sm mb-4">
               !
             </div>
-            <p className="font-medium text-red-500">{error}</p>
+            <p className="font-heading text-destructive">{error}</p>
             <Button
-              onClick={onClose}
+              onClick={handleClose}
               variant="outline"
-              className="border-white/10"
             >
               {ui.maintenance.ocr.cancel}
             </Button>
@@ -202,7 +215,6 @@ export function OcrReviewModal({
                 <Input
                   defaultValue={ocrData.provider || ""}
                   onChange={(e) => updateOcrField("provider", e.target.value)}
-                  className="bg-white/5 border-white/10"
                 />
               </div>
               <div className="space-y-2">
@@ -213,7 +225,6 @@ export function OcrReviewModal({
                   type="date"
                   defaultValue={ocrData.date || ""}
                   onChange={(e) => updateOcrField("date", e.target.value)}
-                  className="bg-white/5 border-white/10 [color-scheme:dark]"
                 />
               </div>
               <div className="space-y-2">
@@ -231,16 +242,16 @@ export function OcrReviewModal({
                     onChange={(e) =>
                       updateOcrField("total_cost", e.target.value)
                     }
-                    className="pl-8 bg-white/5 border-white/10 font-bold text-emerald-500"
+                    className="pl-8 font-heading text-emerald-600 dark:text-emerald-400"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-white/10">
+            <div className="space-y-3 pt-4 border-t-2 border-border">
               <Label className="text-xs text-muted-foreground uppercase flex items-center justify-between">
                 {ui.maintenance.ocr.extractedLineItems}
-                <span className="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full">
+                <span className="text-[10px] rounded-base border-2 border-border bg-main text-main-foreground px-2 py-0.5 font-heading">
                   {ocrData.line_items?.length || 0}{" "}
                   {ui.maintenance.ocr.foundSuffix}
                 </span>
@@ -250,14 +261,14 @@ export function OcrReviewModal({
                 {ocrData.line_items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex gap-2 items-center bg-black/20 p-2 rounded-lg border border-white/5"
+                    className="flex gap-2 items-center bg-muted p-2 rounded-base border-2 border-border"
                   >
                     <Input
                       value={item.service}
                       onChange={(e) =>
                         updateLineItem(idx, "service", e.target.value)
                       }
-                      className="h-8 text-sm bg-transparent border-none shadow-none focus-visible:ring-1"
+                      className="h-8 text-sm border-transparent bg-transparent shadow-none focus-visible:ring-1"
                     />
                     <div className="relative w-24 shrink-0">
                       <span className="absolute left-2 top-1.5 text-xs text-muted-foreground">
@@ -269,7 +280,7 @@ export function OcrReviewModal({
                         onChange={(e) =>
                           updateLineItem(idx, "cost", e.target.value)
                         }
-                        className="h-8 pl-6 text-sm bg-transparent border-white/10 text-right"
+                        className="h-8 pl-6 text-sm bg-background text-right"
                       />
                     </div>
                   </div>
@@ -282,23 +293,22 @@ export function OcrReviewModal({
               </div>
             </div>
 
-            <DialogFooter className="pt-4 border-t border-white/10 flex sm:justify-between">
+            <DialogFooter className="pt-4 border-t-2 border-border flex sm:justify-between">
               <Button
                 type="button"
-                variant="ghost"
-                onClick={onClose}
+                variant="outline"
+                onClick={handleClose}
                 disabled={isPending}
-                className="text-muted-foreground"
               >
                 {ui.common.actions.discard}
               </Button>
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground min-w-[120px]"
+                className="min-w-[120px]"
               >
                 {isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  ui.common.actions.saving
                 ) : (
                   <>
                     <CheckCircle2 className="h-4 w-4 mr-2" />{" "}

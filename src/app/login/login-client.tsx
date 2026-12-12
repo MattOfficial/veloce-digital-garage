@@ -2,23 +2,20 @@
 
 import { login, signup } from "./actions";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@mattofficial/veloce-ui";
-import {
   Button,
-  Input,
-  Label,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  Input,
+  Label,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from "@mattofficial/veloce-ui";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { GoogleAuthButton } from "@/components/google-auth-button";
 import { brand } from "@/content/en/brand";
 import { ui } from "@/content/en/ui";
@@ -31,24 +28,24 @@ export function LoginClient({
   defaultTab?: string;
 }) {
   return (
-    <MotionWrapper className="flex-1 flex flex-col w-full px-8 sm:max-w-md justify-center gap-2 h-screen mx-auto">
+    <div className="mx-auto flex min-h-screen w-full flex-col justify-center gap-4 px-6 py-10 sm:max-w-md">
       <Card className="w-full">
         <Tabs defaultValue={defaultTab} className="w-full">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold text-center">
+            <CardTitle className="text-center text-2xl font-heading">
               {brand.app.fullName}
             </CardTitle>
             <CardDescription className="text-center">
               {ui.auth.signInDescription}
             </CardDescription>
-            <TabsList className="grid w-full grid-cols-2 mt-4">
+            <TabsList className="mt-4 grid w-full grid-cols-2">
               <TabsTrigger value="login">{ui.auth.tabs.signIn}</TabsTrigger>
               <TabsTrigger value="signup">{ui.auth.tabs.signUp}</TabsTrigger>
             </TabsList>
           </CardHeader>
 
           <TabsContent value="login" className="m-0">
-            <form className="animate-in flex-1 flex flex-col w-full justify-center gap-2 text-foreground">
+            <form className="flex w-full flex-1 flex-col justify-center gap-2 text-foreground">
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email-login">{ui.auth.fields.email}</Label>
@@ -72,23 +69,23 @@ export function LoginClient({
                   />
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-2">
-                <Button formAction={login} className="w-full">
+              <CardFooter className="flex flex-col gap-2 pt-4">
+                <Button formAction={login} className="w-full font-heading">
                   {ui.auth.buttons.signIn}
                 </Button>
                 <div className="relative w-full py-4 text-center">
                   <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t border-border" />
+                    <span className="w-full border-t-2 border-border" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">
+                    <span className="bg-secondary-background px-2 font-heading text-muted-foreground">
                       {ui.auth.dividers.signIn}
                     </span>
                   </div>
                 </div>
                 <GoogleAuthButton text={ui.auth.buttons.signInWithGoogle} />
                 {message && (
-                  <p className="mt-4 p-4 bg-destructive/10 text-destructive text-center text-sm rounded-md border border-destructive/20">
+                  <p className="mt-4 w-full rounded-base border-2 border-border bg-destructive/15 p-3 text-center text-sm font-heading text-destructive">
                     {message}
                   </p>
                 )}
@@ -97,7 +94,7 @@ export function LoginClient({
           </TabsContent>
 
           <TabsContent value="signup" className="m-0">
-            <form className="animate-in flex-1 flex flex-col w-full justify-center gap-2 text-foreground">
+            <form className="flex w-full flex-1 flex-col justify-center gap-2 text-foreground">
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email-signup">{ui.auth.fields.email}</Label>
@@ -120,27 +117,27 @@ export function LoginClient({
                     required
                   />
                 </div>
-                <div className="text-xs text-muted-foreground mt-4 text-center">
+                <div className="mt-4 text-center text-xs text-muted-foreground">
                   {ui.auth.signUpTerms}
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-2">
-                <Button formAction={signup} className="w-full">
+              <CardFooter className="flex flex-col gap-2 pt-4">
+                <Button formAction={signup} className="w-full font-heading">
                   {ui.auth.buttons.signUp}
                 </Button>
                 <div className="relative w-full py-4 text-center">
                   <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t border-border" />
+                    <span className="w-full border-t-2 border-border" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">
+                    <span className="bg-secondary-background px-2 font-heading text-muted-foreground">
                       {ui.auth.dividers.signUp}
                     </span>
                   </div>
                 </div>
                 <GoogleAuthButton text={ui.auth.buttons.signUpWithGoogle} />
                 {message && (
-                  <p className="mt-4 p-4 bg-destructive/10 text-destructive text-center text-sm rounded-md border border-destructive/20">
+                  <p className="mt-4 w-full rounded-base border-2 border-border bg-destructive/15 p-3 text-center text-sm font-heading text-destructive">
                     {message}
                   </p>
                 )}
@@ -149,6 +146,6 @@ export function LoginClient({
           </TabsContent>
         </Tabs>
       </Card>
-    </MotionWrapper>
+    </div>
   );
 }

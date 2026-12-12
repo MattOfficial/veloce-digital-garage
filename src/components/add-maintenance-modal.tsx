@@ -133,16 +133,14 @@ export function AddMaintenanceModal({
         {trigger ? (
           trigger
         ) : (
-          <Button
-            className="rounded-full shadow-sm shadow-primary/20"
-          >
+          <Button>
             <Plus className="mr-2 h-4 w-4" />
             {ui.maintenance.addMaintenance.trigger}
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-106.25 rounded-[2rem] p-0 overflow-hidden border-primary/10 shadow-xl">
-        <div className="bg-muted/30 p-6 pb-4 border-b">
+      <DialogContent className="sm:max-w-106.25 p-0 overflow-hidden">
+        <div className="bg-muted p-6 pb-4 border-b-2 border-border">
           <DialogHeader>
             <DialogTitle className="flex items-center text-xl">
               {logToEdit ? (
@@ -171,7 +169,7 @@ export function AddMaintenanceModal({
                 <Button
                   variant={"outline"}
                   className={cn(
-                    "w-full justify-start text-left font-normal rounded-xl",
+                    "w-full justify-start text-left font-normal",
                     !date && "text-muted-foreground",
                   )}
                 >
@@ -188,7 +186,7 @@ export function AddMaintenanceModal({
                   mode="single"
                   selected={date}
                   onSelect={(selected) => selected && setDate(selected)}
-                  initialFocus
+                  autoFocus
                 />
               </PopoverContent>
             </Popover>
@@ -207,7 +205,7 @@ export function AddMaintenanceModal({
                 ui.maintenance.addMaintenance.serviceTypes[0]
               }
             >
-              <SelectTrigger className="rounded-xl">
+              <SelectTrigger>
                 <SelectValue
                   placeholder={ui.maintenance.addMaintenance.servicePlaceholder}
                 />
@@ -239,7 +237,6 @@ export function AddMaintenanceModal({
               placeholder={ui.maintenance.addMaintenance.odometerPlaceholder}
               defaultValue={logToEdit?.odometer ?? currentOdometer}
               required
-              className="rounded-xl"
             />
           </div>
 
@@ -261,7 +258,7 @@ export function AddMaintenanceModal({
                 placeholder={ui.maintenance.addMaintenance.costPlaceholder}
                 defaultValue={logToEdit?.cost}
                 required
-                className="pl-7 rounded-xl"
+                className="pl-7"
               />
             </div>
           </div>
@@ -276,13 +273,13 @@ export function AddMaintenanceModal({
               name="notes"
               placeholder={ui.maintenance.addMaintenance.notesPlaceholder}
               defaultValue={logToEdit?.notes || ""}
-              className="rounded-xl resize-none"
+              className="resize-none"
               rows={3}
             />
           </div>
 
           {error && (
-            <div className="p-3 bg-destructive/10 text-destructive text-sm rounded-xl">
+            <div className="p-3 rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 text-sm font-heading">
               {error}
             </div>
           )}
@@ -290,16 +287,15 @@ export function AddMaintenanceModal({
           <div className="pt-2 flex justify-end gap-3">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               onClick={() => setOpen(false)}
-              className="rounded-full"
             >
               {ui.common.actions.cancel}
             </Button>
             <Button
               type="submit"
               disabled={isPending}
-              className="rounded-full shadow-md px-6"
+              className="px-6"
             >
               {isPending
                 ? ui.common.actions.saving

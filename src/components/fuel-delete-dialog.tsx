@@ -4,7 +4,7 @@ import { useState } from "react";
 import { deleteFuelLog } from "@/app/actions/fuel";
 import { useVehicleMutation } from "@/hooks/use-vehicle-mutation";
 
-import { Loader2, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { ui } from "@/content/en/ui";
 import {
   Dialog,
@@ -60,7 +60,7 @@ export function FuelDeleteDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-110 rounded-[2rem]">
+      <DialogContent className="sm:max-w-110">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl text-destructive">
             <TriangleAlert className="h-5 w-5" />
@@ -72,11 +72,11 @@ export function FuelDeleteDialog({
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
-          <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-            <p className="font-medium mb-1">
+          <div className="rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 p-4 text-sm shadow-shadow-sm">
+            <p className="font-heading mb-1">
               {ui.fuel.deleteDialog.warningTitle}
             </p>
-            <p className="text-destructive/80">
+            <p>
               {ui.fuel.deleteDialog.warningBody}
             </p>
           </div>
@@ -84,13 +84,12 @@ export function FuelDeleteDialog({
           <div className="space-y-2">
             <p className="text-sm text-muted-foreground">
               {ui.fuel.deleteDialog.confirmInstruction}{" "}
-              <span className="font-mono font-semibold text-foreground bg-muted px-1.5 py-0.5 rounded">
+              <span className="font-mono font-heading text-foreground bg-muted px-1.5 py-0.5 rounded-base border border-border">
                 {CONFIRM_PHRASE}
               </span>{" "}
               {ui.fuel.deleteDialog.confirmSuffix}
             </p>
             <Input
-              className="rounded-xl"
               placeholder={CONFIRM_PHRASE}
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
@@ -100,7 +99,7 @@ export function FuelDeleteDialog({
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl text-sm font-medium bg-destructive/15 text-destructive">
+            <div className="p-3 rounded-base border-2 border-border text-sm font-heading bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100">
               {error}
             </div>
           )}
@@ -108,7 +107,7 @@ export function FuelDeleteDialog({
           <div className="flex gap-3 pt-1">
             <Button
               variant="outline"
-              className="flex-1 rounded-full"
+              className="flex-1"
               onClick={() => handleClose(false)}
               disabled={isPending}
             >
@@ -116,13 +115,10 @@ export function FuelDeleteDialog({
             </Button>
             <Button
               variant="destructive"
-              className="flex-1 rounded-full"
+              className="flex-1"
               onClick={handleDelete}
               disabled={!isConfirmed || isPending}
             >
-              {isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" />
-              ) : null}
               {isPending
                 ? ui.fuel.deleteDialog.deleting
                 : ui.fuel.deleteDialog.deletePermanently}

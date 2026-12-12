@@ -1,88 +1,56 @@
-# Veloce UI Design System & Animation Patterns
+# Veloce UI Design System
 
 ## Overview
-The UI adopts a specific design system referred to as "Veloce UI". **The app supports both a
-light and a dark theme** (toggled via the `.dark` class on `<html>`, per `src/app/globals.css`
-and `CLAUDE.md`'s Theme System section) — this document was originally written when the app was
-dark-only, and the glassmorphic guidance below is specifically the **dark-mode** treatment. Light
-mode uses a separate, modern pastel palette built on CSS variables (`--background`, `--card`,
-`--border`, etc.), not the raw Tailwind grays this document used to warn against everywhere.
 
-## CSS Styling Guidelines (Tailwind CSS V4)
-Do NOT hardcode `bg-white`, `border-white/5`, etc. for **light mode** — those are dark-mode-only
-utility values. Use the CSS variables (`bg-background`, `bg-secondary`, `bg-muted`, `bg-accent`,
-`border-input`, `border-border`) so a component looks correct in both themes; reserve the
-glassmorphic treatment below for `dark:` variants.
+Veloce Digital Garage uses a **Neobrutalism** design system inspired by [neobrutalism.dev](https://www.neobrutalism.dev/docs). It replaces glassmorphism, translucent overlays, and heavy physics/motion wrappers with crisp high-contrast surfaces, thick `2px` borders, hard offset shadows, and predictable static loading states.
 
-1. **Backdrops and Surfaces (dark mode):**
-   - Surfaces (Cards, Modals, Sidebars) should rely heavily on glassmorphism.
-   - Use deeply translucent backgrounds rather than solid dark colors: `bg-white/5` or `bg-black/20`.
-   - Apply intense blur filters to blend with the interactive background layers: `backdrop-blur-xl` or `backdrop-blur-2xl`.
+The app consolidates a unified **Light** and **Dark** mode (`light` / `dark` class on `<html>`) paired with vehicle fuel-type themes driven by `data-energy-theme` (`ice`, `ev`, `petrol`, `diesel`, `hybrid`), resolved in `src/utils/energy-theme.ts` (`getEnergyTheme`) and applied by `src/components/theme-provider.tsx`.
 
-2. **Borders and Shadows (dark mode):**
-   - Use crisp, faint borders for container separation: `border-white/5` or `border-white/10`. Avoid thick opaque borders. In light mode, use `border-input` / `border-border` instead.
-   - To build depth, leverage `shadow-md`, `shadow-lg`, inner shadows (`shadow-inner`), and specific drop shadows.
+## CSS Styling Guidelines (Tailwind CSS v4)
 
-3. **Background Effects:**
-   - The Root Layout (`src/app/layout.tsx`) includes an `<InteractiveBackground />` component. This component tracks the user's cursor position (`useMousePosition`) and renders a radial highlight interacting with a static "dot matrix" SVG pattern (`bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))]`).
-   - The glassmorphic surfaces (see point 1) allow this interactive light effect to softly bleed into the application containers.
+Do NOT hardcode `bg-white/5`, `border-white/10`, `backdrop-blur-*`, translucent `bg-black/*` panels, or mesh gradients. Always use semantic Neobrutalism CSS tokens defined in `src/app/globals.css`:
 
-4. **Accents:**
-   - Instead of raw solid colors, try leveraging soft mesh gradients, e.g. `bg-gradient-to-br from-indigo-500/10 to-blue-600/10`.
-   - Ensure `lucide-react` icons are distinct but not stark white. Rely on theme opacity (`text-white/70`, `text-primary`, `text-muted-foreground`).
+1. **Core Neobrutalism Tokens (`@theme inline`):**
+   - **Surfaces & Ink:** `--background`, `--secondary-background` (elevated card/modal surfaces), `--foreground`, `--muted`, `--muted-foreground`, `--overlay`.
+   - **Brand Accent:** `--main` and high-contrast `--main-foreground` (`#000000` on bright accents in both Light and Dark modes).
+   - **Structure & Depth:** `--border` (`#000000`), `--ring`, `--radius-base: 5px`, `--shadow: 4px 4px 0px 0px var(--border)`, `--shadow-sm: 2px 2px 0px 0px var(--border)`.
+   - **Typography:** `--font-weight-base: 500` on `body` (`font-base`) and `--font-weight-heading: 700` on headings (`font-heading`).
 
-## Animation (`framer-motion` & Next.js Top Loader)
-We use a combination of synchronized `framer-motion` entries and global Next.js loading transitions to maintain a buttery smooth interface that never feels like it's blocking the user.
+2. **Consolidated Light & Dark + Vehicle Fuel-Type Themes:**
+   - **Color Mode (`:root` / `:root.dark`):** Managed via `.light` and `.dark` classes toggled by `useThemeStore` (`veloce-theme` in `localStorage`) and initialized pre-paint in `src/app/layout.tsx`. Dark surfaces remain elevated above `#000000` (e.g. `#272933` background / `#1e2028` card) so `#000000` `2px` borders and hard shadows retain clear definition.
+   - **Fuel / Powertrain Palette (`[data-energy-theme]`):** Automatically switches `--background`, `--secondary-background`, `--muted`, `--main`, and `--chart-1..5` based on the active vehicle:
+     - `ice` (Default / Neutral Cobalt `#5294ff`)
+     - `ev` (Electric Mint `#34d399`)
+     - `petrol` (Redline Coral `#ff6b6b`)
+     - `diesel` (Torque Amber `#facc15`)
+     - `hybrid` (Synergy Cyan `#22d3ee`)
 
-### Next.js Route Transitions
-Veloce Tracker uses **`nextjs-toploader`** integrated into `RootLayout` alongside React **`<Suspense>` boundaries**. 
-When transitioning across `/(dashboard)/*` routes, `nextjs-toploader` immediately shoots a glowing line across the top of the browser to guarantee responsive UI feedback. During the server fetch, `loading.tsx` renders `<SpeedometerLoading />`—a dynamic math-calculated physics simulation of an accelerating vehicle dashboard. Do NOT attempt to build custom loading boolean states for route transitions; rely on these native Suspense fallbacks.
+3. **Borders, Shadows, and Tactile Interaction:**
+   - Cards, dialogs, popovers, and inputs use `rounded-base` (`5px`) and `border-2 border-border`.
+   - Interactive controls (buttons, navigation pills, cards) pair `shadow-shadow` or `shadow-shadow-sm` with crisp tactile press motion (`hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none`) rather than scale bounces or glow blurs.
+   - Colored badges and status pills use `Pill` (`src/components/ui/pill.tsx`) with opaque high-contrast pastel/deep tones plus `border-2 border-border`.
 
-### The `MotionWrapper` Component
-Located statically at `src/components/motion-wrapper.tsx`. By default, this component creates a smooth `slide-up` (from `y: 20` to `0`) and `fade-in` (from `opacity: 0` to `1`) animation using the viewport (`whileInView`).
+## Loading & Transitions
 
-**How to Use:**
-When rendering blocks of data (dashboard KPI cards, long tables, or `.map()`-generated arrays of components), wrap the immediate containers in `<MotionWrapper>`. To achieve a cascading "stagger" effect, manually increment the `delay` prop for each logical block from top-to-bottom.
+Heavy runtime animation libraries (`framer-motion`, canvas particle/nature engines, and `tw-animate-css`) have been stripped out.
 
-**Example Pattern:**
-```tsx
-import { MotionWrapper } from "@/components/motion-wrapper";
+- **Next.js Route Transitions:** `NextTopLoader` (`nextjs-toploader`) is configured in `src/app/layout.tsx` with `color="var(--main)"`, `easing="linear"`, and `shadow="none"`.
+- **Suspense Fallbacks:** Route Suspense boundaries render the static `<SpeedometerLoading />` card (`src/components/speedometer-loading.tsx`). Do NOT introduce heavy animation wrappers or custom route-loading booleans.
 
-export default function AnalyticsDashboard() {
-  return (
-    <div className="grid gap-4 md:grid-cols-3">
-        {/* KPI 1 slides in at 100ms */}
-        <MotionWrapper delay={0.1}>
-            <Card className="bg-white/5 backdrop-blur-2xl border-white/5 shadow-md">
-                ... 
-            </Card>
-        </MotionWrapper>
+## Form & UI Primitives (`@mattofficial/veloce-ui`)
 
-        {/* Arrays automatically cascade based on index length */}
-        {items.map((item, index) => (
-             <MotionWrapper key={item.id} delay={0.3 + (index * 0.1)}>
-                 <ListItem data={item} />
-             </MotionWrapper>
-        ))}
-    </div>
-  )
-}
-```
-
-## Form Components (Shadcn UI)
-The project utilizes the `shadcn/ui` ecosystem (`components/ui/*`). Several core primitives (`Card`, `Dialog`, `Sidebar`) have been fundamentally overridden to force the translucent styling globally. When extending from Shadcn or `radix-ui`, do not revert back to hard-coded `bg-background` and `border-border` colors if they obscure the interactive matrix wallpaper.
+Canonical primitives live in `packages/veloce-ui/src/components/` (`Button`, `Card`, `Dialog`, `Input`, `Select`, `Tabs`, `Sidebar`, `Table`, `Tooltip`, etc.). Use `noShadow` / `neutral` / `reverse` variants on `Button` where appropriate instead of overriding corner radii (`rounded-full`, `rounded-[2rem]`) on forms and dialogs.
 
 ## Dashboard Layout Patterns
 
-- Prefer tabbed layouts when a dashboard surface contains multiple distinct analytic modes. The current app uses this pattern in:
+- Prefer tabbed layouts when a dashboard surface separates distinct analytic modes, such as:
   - `src/app/dashboard/maintenance/maintenance-client.tsx`
   - `src/app/dashboard/insights/page.tsx`
-- Use rounded tab lists that feel native to the glassmorphic shell: `rounded-full` on the list and triggers, with simple 2-3 tab groupings.
-- Keep each tab internally cohesive. For example, the Insights route separates `Running Costs` from `Distance` instead of stacking all analytics into one scroll-heavy page.
+- Style tab lists with the shared `@mattofficial/veloce-ui` `TabsList` and `TabsTrigger` (`rounded-base border-2 border-border bg-secondary-background`) rather than floating pill bars.
+- Style Recharts tooltips cleanly with solid `var(--secondary-background)` backgrounds, `2px solid var(--border)` borders, `borderRadius: "5px"`, and hard offset shadows.
 
 ## AI Assistant Paradigms (`VeloceCopilot`)
-The UI implements an always-accessible global chat interface for the LLM Copilot:
-- **Floating Action Button (FAB):** Placed `fixed bottom-6 right-6` with pulsating ambient scale bounds.
-- **Chat Window:** Employs maximum backdrop blur and strict border containment (`animate-in slide-in-from-bottom-5 fade-in duration-300`).
-- **Rich Text Rendering:** The application explicitly implements `react-markdown` and `remark-gfm` nested inside `prose prose-sm dark:prose-invert`. All generative AI output MUST go through this markdown parser to preserve the structural styling intended by LLMs (bolding, lists, code fences). Do not render literal `msg.content` text fields.
-- **Source-aware assistant visuals:** The assistant iconography now changes based on the response path. Browser-local, local NLP, provider-backed server responses, analytics replies, and guardrail refusals each have distinct avatars instead of raw debug labels.
+
+- **Floating Action Button & Window:** Rendered in crisp Neobrutalism containers (`border-2 border-border`, `rounded-base`, `shadow-shadow`, no backdrop blur).
+- **Rich Text Rendering:** All AI-generated output MUST render via `react-markdown` + `remark-gfm` inside `prose prose-sm dark:prose-invert`. Never render raw LLM strings directly.
+- **Source-aware assistant visuals:** Assistant iconography reflects the resolved route (browser-local, local NLP, analytics, server provider, or guardrail refusal).

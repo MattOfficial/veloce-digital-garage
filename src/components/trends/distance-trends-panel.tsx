@@ -27,7 +27,6 @@ import {
 } from "recharts";
 
 import { MetricCard } from "@/components/metric-card";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import {
   ChartConfig,
   ChartContainer,
@@ -73,10 +72,10 @@ function CoverageBadge({
 }: Pick<DistanceTrendMonth, "coverage" | "coverageRatio">) {
   const styles =
     coverage === "full"
-      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      ? "border-border bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
       : coverage === "partial"
-        ? "border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-        : "border-border bg-muted/60 text-muted-foreground";
+        ? "border-border bg-amber-300 text-black dark:bg-amber-900 dark:text-amber-100"
+        : "border-border bg-muted text-muted-foreground";
   const label =
     coverage === "full"
       ? ui.insights.distanceTrends.coverage.full
@@ -88,7 +87,7 @@ function CoverageBadge({
 
   return (
     <span
-      className={`inline-flex w-fit items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold ${styles}`}
+      className={`inline-flex w-fit items-center rounded-base border-2 px-2.5 py-0.5 text-[11px] font-heading shadow-shadow-sm ${styles}`}
     >
       {label}
     </span>
@@ -245,7 +244,7 @@ export function DistanceTrendsPanel({
   return (
     <div className="w-full max-w-full min-w-0 space-y-5 overflow-hidden">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MotionWrapper delay={0.05} className="min-w-0">
+        <div className="min-w-0">
           <MetricCard
             tone="teal"
             icon={<CalendarDays className="h-4 w-4" />}
@@ -259,8 +258,8 @@ export function DistanceTrendsPanel({
                 : ui.insights.distanceTrends.noCurrentCoverage
             }
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.1} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="emerald"
             icon={<CircleGauge className="h-4 w-4" />}
@@ -270,8 +269,8 @@ export function DistanceTrendsPanel({
               completedMonths.length,
             )}
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.15} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="blue"
             icon={<Route className="h-4 w-4" />}
@@ -283,8 +282,8 @@ export function DistanceTrendsPanel({
               monthsWithData.length,
             )}
           />
-        </MotionWrapper>
-        <MotionWrapper delay={0.2} className="min-w-0">
+        </div>
+        <div className="min-w-0">
           <MetricCard
             tone="violet"
             icon={<MapPinned className="h-4 w-4" />}
@@ -298,17 +297,17 @@ export function DistanceTrendsPanel({
                 : ui.insights.distanceTrends.notEnoughEvidence
             }
           />
-        </MotionWrapper>
+        </div>
       </div>
 
-      <MotionWrapper delay={0.1} className="min-w-0">
-        <Card className="min-w-0 overflow-hidden rounded-3xl border-border/60 bg-card/80 shadow-sm">
-          <CardHeader className="border-b border-border/50 pb-5">
+      <div className="min-w-0">
+        <Card className="min-w-0 overflow-hidden">
+          <CardHeader className="border-b-2 border-border pb-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <CardTitle>{ui.insights.distanceTrends.chartTitle}</CardTitle>
-                  <span className="rounded-full border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400">
+                  <span className="rounded-base border-2 border-border bg-teal-300 text-black dark:bg-teal-900 dark:text-teal-100 px-2 py-0.5 text-[11px] font-heading shadow-shadow-sm">
                     {ui.insights.distanceTrends.estimatedBadge}
                   </span>
                 </div>
@@ -317,17 +316,17 @@ export function DistanceTrendsPanel({
                 </CardDescription>
               </div>
               <div
-                className="grid w-full grid-cols-3 rounded-2xl border border-border/60 bg-muted/45 p-1 sm:w-[230px]"
+                className="grid w-full grid-cols-3 rounded-base border-2 border-border bg-secondary-background p-1 shadow-shadow-sm sm:w-[230px]"
                 aria-label={ui.insights.distanceTrends.rangeLabel}
               >
                 {RANGE_OPTIONS.map((option) => (
                   <button
                     key={option}
                     type="button"
-                    className={`rounded-xl px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`rounded-base border-2 px-3 py-1.5 text-xs font-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       rangeMonths === option
-                        ? "bg-background text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "border-border bg-main text-main-foreground"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
                     }`}
                     aria-pressed={rangeMonths === option}
                     onClick={() => setRangeMonths(option)}
@@ -383,7 +382,7 @@ export function DistanceTrendsPanel({
                       vertical={false}
                       stroke="var(--border)"
                       strokeDasharray="3 5"
-                      opacity={0.4}
+                      opacity={0.25}
                     />
                     <XAxis
                       dataKey="label"
@@ -467,10 +466,10 @@ export function DistanceTrendsPanel({
                       key={month.key}
                       type="button"
                       aria-pressed={month.key === selectedMonthKey}
-                      className={`min-h-11 shrink-0 rounded-xl border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      className={`min-h-10 shrink-0 rounded-base border-2 px-3 text-xs font-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         month.key === selectedMonthKey
-                          ? "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300"
-                          : "border-border/60 bg-background/50 text-muted-foreground hover:text-foreground"
+                          ? "border-border bg-main text-main-foreground shadow-shadow-sm"
+                          : "border-border bg-secondary-background text-muted-foreground hover:bg-muted hover:text-foreground"
                       }`}
                       onClick={() => openMonth(month.key)}
                     >
@@ -498,10 +497,10 @@ export function DistanceTrendsPanel({
             )}
           </CardContent>
         </Card>
-      </MotionWrapper>
+      </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <MotionWrapper delay={0.15} className="min-w-0">
+        <div className="min-w-0">
           <MetricCard
             tone="teal"
             icon={
@@ -524,9 +523,9 @@ export function DistanceTrendsPanel({
               </>
             }
           />
-        </MotionWrapper>
+        </div>
 
-        <MotionWrapper delay={0.2} className="min-w-0">
+        <div className="min-w-0">
           <MetricCard
             tone="violet"
             icon={<DatabaseZap className="h-4 w-4" />}
@@ -537,9 +536,9 @@ export function DistanceTrendsPanel({
               availableDays,
             )}
           />
-        </MotionWrapper>
+        </div>
 
-        <MotionWrapper delay={0.25} className="min-w-0">
+        <div className="min-w-0">
           <MetricCard
             tone="sky"
             icon={<Sparkles className="h-4 w-4" />}
@@ -563,7 +562,7 @@ export function DistanceTrendsPanel({
               </>
             }
           />
-        </MotionWrapper>
+        </div>
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={handleDialogOpenChange}>
@@ -618,46 +617,46 @@ export function DistanceTrendsPanel({
           </div>
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-2xl bg-muted/45 p-4">
+            <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.totalDistance}
               </p>
-              <p className="mt-1 text-lg font-semibold tabular-nums">
+              <p className="mt-1 text-lg font-heading tabular-nums">
                 {formatDistanceValue(selected.totalDistance)}
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/45 p-4">
+            <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.previousPeriod(
                   trends.comparison.basis,
                 )}
               </p>
-              <p className="mt-1 text-lg font-semibold tabular-nums">
+              <p className="mt-1 text-lg font-heading tabular-nums">
                 {formatDistanceValue(trends.comparison.previousDistance)}
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/45 p-4">
+            <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.dailyAverage}
               </p>
-              <p className="mt-1 text-lg font-semibold tabular-nums">
+              <p className="mt-1 text-lg font-heading tabular-nums">
                 {formatDistanceValue(
                   selected.kpis.averageCoveredDayDistance,
                   true,
                 )}
               </p>
             </div>
-            <div className="rounded-2xl bg-muted/45 p-4">
+            <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.evidenceCoverage}
               </p>
-              <p className="mt-1 text-lg font-semibold tabular-nums">
+              <p className="mt-1 text-lg font-heading tabular-nums">
                 {Math.round(selected.coverageRatio * 100)}%
               </p>
             </div>
           </div>
 
-          <div className="min-w-0 overflow-hidden rounded-3xl border border-border/60 bg-card/50 p-3 sm:p-5">
+          <div className="min-w-0 overflow-hidden rounded-base border-2 border-border bg-secondary-background p-3 sm:p-5 shadow-shadow-sm">
             <div className="mb-4">
               <p className="font-semibold">
                 {ui.insights.distanceTrends.dailyTitle}
@@ -761,29 +760,29 @@ export function DistanceTrendsPanel({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-border/60 p-4">
+            <div className="rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.peakEstimatedDay}
               </p>
-              <p className="mt-1 text-sm font-semibold">
+              <p className="mt-1 text-sm font-heading">
                 {selected.kpis.peakDay
                   ? `${selected.kpis.peakDay.label} · ${formatDistanceValue(selected.kpis.peakDay.distance, true)}`
                   : ui.common.emptyValue}
               </p>
             </div>
-            <div className="rounded-2xl border border-border/60 p-4">
+            <div className="rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.readingDays}
               </p>
-              <p className="mt-1 text-sm font-semibold">
+              <p className="mt-1 text-sm font-heading">
                 {selected.readingCount}
               </p>
             </div>
-            <div className="rounded-2xl border border-border/60 p-4">
+            <div className="rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow-sm">
               <p className="text-xs text-muted-foreground">
                 {ui.insights.distanceTrends.interpolationSpan}
               </p>
-              <p className="mt-1 text-sm font-semibold">
+              <p className="mt-1 text-sm font-heading">
                 {selected.kpis.largestInterpolationSpanDays == null
                   ? ui.common.emptyValue
                   : ui.insights.distanceTrends.days(
@@ -793,9 +792,9 @@ export function DistanceTrendsPanel({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-teal-500/15 bg-teal-500/5 p-4">
-            <p className="flex items-center gap-2 text-sm font-semibold">
-              <Sparkles className="h-4 w-4 text-teal-500" />
+          <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
+            <p className="flex items-center gap-2 text-sm font-heading">
+              <Sparkles className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               {ui.insights.distanceTrends.methodTitle}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

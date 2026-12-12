@@ -342,7 +342,7 @@ export function ChargeSessionForm({
               <FormItem>
                 <FormLabel>{ui.fuel.modal.labels.date}</FormLabel>
                 <FormControl>
-                  <Input type="date" className="rounded-xl" {...field} />
+                  <Input type="date" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -361,7 +361,6 @@ export function ChargeSessionForm({
                   <Input
                     type="number"
                     step="1"
-                    className="rounded-xl"
                     placeholder={ui.fuel.modal.placeholders.odometer}
                     {...field}
                   />
@@ -379,7 +378,7 @@ export function ChargeSessionForm({
                 <FormLabel>{ui.ev.chargeModal.labels.chargeSource}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                   </FormControl>
@@ -406,9 +405,9 @@ export function ChargeSessionForm({
             <FormItem>
               <FormLabel>{ui.ev.chargeModal.labels.pricingMode}</FormLabel>
               <Tabs value={field.value} onValueChange={field.onChange} className="w-full">
-                <TabsList className="grid w-full grid-cols-4 rounded-xl">
+                <TabsList className="grid w-full grid-cols-4">
                   {CHARGE_PRICING_MODES.map((mode) => (
-                    <TabsTrigger key={mode} value={mode} className="rounded-lg text-xs">
+                    <TabsTrigger key={mode} value={mode} className="text-xs">
                       {ui.ev.chargeModal.pricingModes[mode]}
                     </TabsTrigger>
                   ))}
@@ -429,7 +428,7 @@ export function ChargeSessionForm({
           control={form.control}
           name="charged_to_full"
           render={({ field }) => (
-            <FormItem className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-secondary/40 p-4 dark:border-white/5 dark:bg-white/5">
+            <FormItem className="flex items-center justify-between gap-4 rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
               <div>
                 <FormLabel className="text-sm">
                   {ui.ev.chargeModal.labels.chargedToFull}
@@ -477,7 +476,6 @@ export function ChargeSessionForm({
                     step="1"
                     min="0"
                     max="100"
-                    className="rounded-xl"
                     placeholder={ui.ev.chargeModal.placeholders.soc}
                     {...field}
                     value={field.value ?? ""}
@@ -503,7 +501,6 @@ export function ChargeSessionForm({
                       step="1"
                       min="0"
                       max="100"
-                      className="rounded-xl"
                       placeholder={ui.ev.chargeModal.placeholders.soc}
                       {...field}
                       value={field.value ?? ""}
@@ -529,7 +526,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="0.01"
-                        className="rounded-xl"
                         placeholder={ui.ev.chargeModal.placeholders.units}
                         {...field}
                         value={field.value ?? ""}
@@ -562,7 +558,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="0.01"
-                        className="rounded-xl"
                         placeholder={ui.ev.chargeModal.placeholders.rate}
                         {...field}
                         value={field.value ?? ""}
@@ -587,7 +582,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="1"
-                        className="rounded-xl"
                         placeholder={ui.ev.chargeModal.placeholders.minutes}
                         {...field}
                         value={field.value ?? ""}
@@ -609,7 +603,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="0.01"
-                        className="rounded-xl"
                         placeholder={ui.ev.chargeModal.placeholders.rate}
                         {...field}
                         value={field.value ?? ""}
@@ -635,7 +628,6 @@ export function ChargeSessionForm({
                     <Input
                       type="number"
                       step="0.01"
-                      className="rounded-xl"
                       {...field}
                       value={field.value ?? ""}
                     />
@@ -658,7 +650,6 @@ export function ChargeSessionForm({
                   <FormLabel>{ui.ev.chargeModal.labels.network}</FormLabel>
                   <FormControl>
                     <Input
-                      className="rounded-xl"
                       placeholder={ui.ev.chargeModal.placeholders.network}
                       {...field}
                       value={field.value ?? ""}
@@ -676,7 +667,6 @@ export function ChargeSessionForm({
                   <FormLabel>{ui.ev.chargeModal.labels.location}</FormLabel>
                   <FormControl>
                     <Input
-                      className="rounded-xl"
                       placeholder={ui.ev.chargeModal.placeholders.location}
                       {...field}
                       value={field.value ?? ""}
@@ -694,7 +684,7 @@ export function ChargeSessionForm({
             type="button"
             variant="ghost"
             size="sm"
-            className="h-8 rounded-lg px-2 text-xs font-medium text-muted-foreground"
+            className="h-8 px-2 text-xs font-heading text-muted-foreground"
             onClick={() => setShowExtras((open) => !open)}
           >
             <ChevronDown
@@ -719,7 +709,6 @@ export function ChargeSessionForm({
                         <Input
                           type="number"
                           step="0.01"
-                          className="rounded-xl"
                           {...field}
                           value={field.value ?? ""}
                         />
@@ -739,7 +728,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="0.01"
-                        className="rounded-xl"
                         placeholder={ui.ev.chargeModal.placeholders.tax}
                         {...field}
                         value={field.value ?? ""}
@@ -759,7 +747,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="1"
-                        className="rounded-xl"
                         {...field}
                         value={field.value ?? ""}
                       />
@@ -780,7 +767,6 @@ export function ChargeSessionForm({
                       <Input
                         type="number"
                         step="0.01"
-                        className="rounded-xl"
                         {...field}
                         value={field.value ?? ""}
                       />
@@ -793,7 +779,7 @@ export function ChargeSessionForm({
           )}
         </div>
 
-        <div className="space-y-3 rounded-2xl border border-border bg-secondary/40 p-4 dark:border-white/5 dark:bg-white/5">
+        <div className="space-y-3 rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {ui.ev.chargeModal.summary.title}
           </p>
@@ -857,9 +843,9 @@ export function ChargeSessionForm({
           )}
 
           {pricingMode !== "flat" && (
-            <div className="flex items-center justify-between gap-4 border-t border-border pt-3 dark:border-white/5">
+            <div className="flex items-center justify-between gap-4 border-t-2 border-border pt-3">
               <div>
-                <p className="text-sm font-medium">
+                <p className="text-sm font-heading">
                   {ui.ev.chargeModal.labels.overrideCost}
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
@@ -883,7 +869,6 @@ export function ChargeSessionForm({
                     <Input
                       type="number"
                       step="0.01"
-                      className="rounded-xl"
                       {...field}
                       value={field.value ?? ""}
                     />
@@ -896,7 +881,7 @@ export function ChargeSessionForm({
         </div>
 
         {error && (
-          <div className="rounded-xl bg-destructive/15 p-4 text-sm font-medium text-destructive">
+          <div className="rounded-base border-2 border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100 p-4 text-sm font-heading shadow-shadow-sm">
             {error}
           </div>
         )}

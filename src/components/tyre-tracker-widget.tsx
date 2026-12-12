@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useMemo } from "react";
 import { VehicleWithLogs, TyreInfo, TireItem } from "@/types/database";
-import { Disc, Plus, Loader2, CalendarIcon, CheckCircle2 } from "lucide-react";
+import { Disc, Plus, CalendarIcon, CheckCircle2 } from "lucide-react";
 import { updateVehicle } from "@/app/actions/vehicles";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -230,11 +230,11 @@ export function TyreTrackerWidget({
   }
 
   return (
-    <Card className="rounded-[2rem] shadow-sm border overflow-hidden">
-      <CardHeader className="flex flex-row items-center justify-between pb-2 bg-muted/20 border-b">
+    <Card className="overflow-hidden py-0 gap-0">
+      <CardHeader className="flex flex-row items-center justify-between py-4 bg-muted border-b-2 border-border">
         <div className="space-y-1">
           <CardTitle className="text-xl flex items-center">
-            <div className="bg-slate-500/10 text-slate-600 p-1.5 rounded-md mr-3 shadow-sm border border-black/5">
+            <div className="bg-main text-main-foreground p-1.5 rounded-base mr-3 shadow-shadow-sm border-2 border-border">
               <Disc className="h-5 w-5" />
             </div>
             {ui.trackers.tyre.title}
@@ -245,14 +245,14 @@ export function TyreTrackerWidget({
           <Dialog open={openDialog} onOpenChange={setOpenDialog}>
             <DialogTrigger asChild>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
-                className="h-8 text-xs rounded-full"
+                className="h-8 text-xs"
               >
                 {ui.trackers.tyre.updateTires}
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px] rounded-[2rem]">
+            <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
                 <DialogTitle>{ui.trackers.tyre.updateTires}</DialogTitle>
                 <DialogDescription>
@@ -286,13 +286,12 @@ export function TyreTrackerWidget({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-full shadow-sm text-slate-600 border-slate-200"
                 >
                   <Plus className="h-4 w-4 mr-1.5" />
                   {ui.trackers.tyre.addTires}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px] rounded-[2rem]">
+              <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                   <DialogTitle>{ui.trackers.tyre.addTires}</DialogTitle>
                   <DialogDescription>
@@ -315,7 +314,7 @@ export function TyreTrackerWidget({
         ) : (
           <div className="flex flex-col lg:flex-row gap-10 items-center justify-center w-full">
             {/* Horizontal Car Visualizer */}
-            <div className="relative w-full max-w-xl h-[280px] bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 dark:from-slate-800 dark:via-indigo-950/30 dark:to-slate-900 rounded-[3rem] border-[4px] border-white/50 dark:border-slate-700/50 shadow-xl flex items-center justify-center shrink-0 overflow-visible transition-colors mx-auto group/car">
+            <div className="relative w-full max-w-xl h-[280px] bg-muted rounded-base border-2 border-border shadow-shadow flex items-center justify-center shrink-0 overflow-visible mx-auto group/car">
               {/* Static Wheels Array */}
               {isMoto ? (
                 <>
@@ -386,8 +385,8 @@ export function TyreTrackerWidget({
               )}
 
               {/* Mid-chassis visual */}
-              <div className="absolute inset-y-16 inset-x-32 bg-white/40 dark:bg-black/20 rounded-3xl border border-white/60 dark:border-white/10 flex items-center justify-center shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] overflow-hidden backdrop-blur-md transition-all duration-500">
-                <span className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800/10 dark:text-white/5 tracking-[0.4em] uppercase whitespace-nowrap">
+              <div className="absolute inset-y-16 inset-x-32 bg-secondary-background rounded-base border-2 border-border shadow-shadow-sm flex items-center justify-center overflow-hidden">
+                <span className="text-3xl sm:text-4xl md:text-5xl font-heading text-foreground/15 tracking-[0.35em] uppercase whitespace-nowrap">
                   {vehicle.make}
                 </span>
               </div>
@@ -396,7 +395,7 @@ export function TyreTrackerWidget({
             {/* Details Panel */}
             <div className="flex-1 w-full max-w-md h-[280px]">
               {selectedWheel ? (
-                <div className="bg-muted/30 p-6 rounded-3xl border border-black/5 dark:border-white/5 dark:bg-white/5 shadow-md relative animate-in fade-in slide-in-from-right-4 duration-300 h-full flex flex-col justify-center">
+                <div className="bg-secondary-background p-6 rounded-base border-2 border-border shadow-shadow relative h-full flex flex-col justify-center">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -508,8 +507,8 @@ export function TyreTrackerWidget({
                   )}
                 </div>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-muted/10 rounded-3xl border border-dashed border-black/10 dark:border-white/10 dark:bg-white/5">
-                  <Disc className="h-10 w-10 text-muted-foreground/30 mb-3" />
+                <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-muted rounded-base border-2 border-dashed border-border">
+                  <Disc className="h-10 w-10 text-muted-foreground mb-3" />
                   <p className="font-medium text-foreground">
                     {ui.trackers.tyre.interactiveMapTitle}
                   </p>
@@ -543,41 +542,37 @@ export function WheelComponent({
 }) {
   const health = calculateHealth(tire, latestOdometer);
 
-  let colorClass = "bg-slate-500/80 border-slate-400/50";
+  let colorClass = "bg-zinc-400 text-black";
   if (health.status === "good")
-    colorClass =
-      "bg-emerald-400 border-emerald-300 shadow-[0_0_25px_rgba(52,211,153,0.7)] text-white";
+    colorClass = "bg-emerald-400 text-black";
   if (health.status === "warning")
-    colorClass =
-      "bg-amber-400 border-amber-300 shadow-[0_0_25px_rgba(251,191,36,0.8)] text-black";
+    colorClass = "bg-amber-300 text-black";
   if (health.status === "danger")
-    colorClass =
-      "bg-rose-500 border-rose-400 shadow-[0_0_25px_rgba(244,63,94,0.8)] text-white";
+    colorClass = "bg-rose-400 text-black";
 
   return (
     <div
       className={cn(
-        "relative w-24 h-32 group cursor-pointer transition-all duration-300 flex flex-col items-center",
-        selectedWheel === pos ? "scale-110 z-10" : "hover:scale-105 hover:z-10",
+        "relative w-24 h-32 group cursor-pointer flex flex-col items-center",
+        selectedWheel === pos ? "z-10" : "hover:z-10",
       )}
       onClick={() => setSelectedWheel(pos)}
     >
       {/* 1. Static Wheel */}
       <div
         className={cn(
-          "absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-20 h-10 rounded-xl border-[3px] overflow-hidden flex items-center justify-center transition-colors shadow-xl",
+          "absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-20 h-10 rounded-base border-2 border-border overflow-hidden flex items-center justify-center shadow-shadow-sm transition-transform",
+          selectedWheel === pos && "ring-2 ring-main ring-offset-2 ring-offset-background -translate-y-[55%]",
           colorClass,
         )}
       >
-        <div className="absolute inset-0 opacity-[0.25] bg-[repeating-linear-gradient(90deg,transparent,transparent_4px,#000_4px,#000_8px)]"></div>
-        {/* Shadow for 3D effect */}
-        <div className="absolute inset-x-0 w-full h-full bg-gradient-to-b from-black/50 via-transparent to-black/50"></div>
+        <div className="absolute inset-0 opacity-30 bg-[repeating-linear-gradient(90deg,transparent,transparent_4px,#000_4px,#000_8px)]" />
       </div>
 
       {/* 2. Fixed Position Label */}
       <div
         className={cn(
-          "absolute left-1/2 -translate-x-1/2 text-[13px] font-black tracking-widest drop-shadow-md text-slate-500 dark:text-slate-400",
+          "absolute left-1/2 -translate-x-1/2 text-[13px] font-heading tracking-widest text-foreground",
           isTop ? "top-1" : "bottom-1",
         )}
       >
@@ -588,7 +583,7 @@ export function WheelComponent({
       {tire && (
         <div
           className={cn(
-            "absolute left-1/2 -translate-x-1/2 text-[11px] font-bold px-3 py-1 rounded-full bg-background/95 text-foreground border shadow-lg truncate min-w-[70px] text-center backdrop-blur-md",
+            "absolute left-1/2 -translate-x-1/2 text-[11px] font-heading px-2.5 py-0.5 rounded-base bg-secondary-background text-foreground border-2 border-border shadow-shadow-sm truncate min-w-[70px] text-center",
             isTop ? "bottom-0" : "top-0",
           )}
         >
@@ -625,10 +620,10 @@ function TireForm({
       <div className="space-y-2">
         <Label>{ui.trackers.tyre.applyTo}</Label>
         <Select value={applyTarget} onValueChange={setApplyTarget}>
-          <SelectTrigger className="rounded-xl">
+          <SelectTrigger>
             <SelectValue placeholder={ui.trackers.tyre.selectWheels} />
           </SelectTrigger>
-          <SelectContent className="rounded-xl">
+          <SelectContent>
             {isMoto ? (
               <>
                 <SelectItem value="ALL">
@@ -672,7 +667,6 @@ function TireForm({
           name="brand"
           placeholder={ui.trackers.tyre.brandModelPlaceholder}
           required
-          className="rounded-xl"
         />
       </div>
       <div className="grid grid-cols-2 gap-4">
@@ -683,7 +677,6 @@ function TireForm({
             name="dot_code"
             placeholder={ui.trackers.tyre.dotPlaceholder}
             maxLength={4}
-            className="rounded-xl"
           />
         </div>
         <div className="space-y-2">
@@ -694,7 +687,6 @@ function TireForm({
             id="tread_depth"
             name="tread_depth"
             placeholder={ui.trackers.tyre.treadPlaceholder}
-            className="rounded-xl"
           />
         </div>
       </div>
@@ -705,7 +697,7 @@ function TireForm({
             <Button
               variant={"outline"}
               className={cn(
-                "justify-start text-left font-normal rounded-xl",
+                "justify-start text-left font-normal",
                 !installDate && "text-muted-foreground",
               )}
             >
@@ -722,7 +714,7 @@ function TireForm({
               mode="single"
               selected={installDate}
               onSelect={(date) => date && setInstallDate(date)}
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>
@@ -741,20 +733,15 @@ function TireForm({
           id="installed_odo"
           name="installed_odo"
           required
-          className="rounded-xl"
           defaultValue={latestOdometer}
         />
       </div>
       <Button
         type="submit"
         disabled={isSaving}
-        className="w-full rounded-full h-12 mt-2 text-base font-semibold shadow-md active:scale-[0.98] transition-all"
+        className="w-full h-11 mt-2 text-base"
       >
-        {isSaving ? (
-          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-        ) : (
-          ui.trackers.tyre.saveTireData
-        )}
+        {isSaving ? ui.common.actions.saving : ui.trackers.tyre.saveTireData}
       </Button>
     </form>
   );

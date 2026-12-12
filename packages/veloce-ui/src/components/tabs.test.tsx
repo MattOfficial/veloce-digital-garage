@@ -59,7 +59,7 @@ describe("Tabs component", () => {
     );
 
     expect(screen.getByTestId("tabs-list")).toBeVisible();
-    expect(screen.getByTestId("tabs-list")).toHaveClass("bg-muted");
+    expect(screen.getByTestId("tabs-list")).toHaveClass("bg-secondary-background");
     expect(screen.getByRole("tab", { name: /account/i })).toHaveAttribute(
       "data-state",
       "active",

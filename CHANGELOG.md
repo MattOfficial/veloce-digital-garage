@@ -6,6 +6,37 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Upgrade Next.js to 16.5.1, React to 19.3.1, and compatible dependencies (2026-12-12)
+
+- **Core framework and utility dependencies had fallen behind security, performance, and toolchain releases while unused animation dependencies remained in `package.json`.** Upgrade Next.js, React, Vitest, and safe ecosystem packages while fixing strict hook and calendar type compatibility.
+- Upgraded `next` and `eslint-config-next` to `16.5.1`, `react` and `react-dom` to `19.3.1`, `vitest` and `@vitest/coverage-v8` to `^5.1.2`, `@types/node` to `^24.19.5`, `@types/react` / `@types/react-dom` to `^19.3.x`, `lucide-react` to `^1.91.0`, `react-day-picker` to `^10.0.2`, `react-dropzone` to `^20.2.1`, `@supabase/ssr` to `^0.12.7`, and remaining minor/patch dependencies across root `package.json` and `packages/veloce-ui/package.json`; removed unused `framer-motion`, `vibe-particles`, and `tw-animate-css` and updated `bun.lockb`.
+- Refactored `useIsMobile` to `React.useSyncExternalStore` and `OcrReviewModal` async state tracking to comply with `eslint-plugin-react-hooks` `react-hooks/set-state-in-effect`, and migrated `Calendar` `initialFocus` props to `autoFocus` for `react-day-picker` 10.
+- Kept `@google/genai` (`^1.52.0`), `zod` (`^3.25.76`) / `@hookform/resolvers` (`~3.9.1`), `recharts` (`^2.15.4`), `eslint` (`^9.39.5`), and `typescript` (`^5.9.3`) within peer/runtime compatibility bounds pending dedicated migration testing.
+
+### Document Neobrutalism design system and consolidated UI package usage (2026-12-12)
+
+- **Repository instructions and design documentation still referenced glassmorphism, `MotionWrapper`, and duplicate `src/components/ui/` wrappers.** Update contributor guidance to match the new Neobrutalism architecture so future changes follow the consolidated tokens and primitives.
+- Replaced glassmorphism and animation rules with Neobrutalism token, border, shadow, and static Suspense loading conventions in `docs/ui_and_animations.md`, `AGENTS.md`, and `CLAUDE.md`.
+- Updated `docs/ui-package-usage.md` to document the re-export consolidation across `src/components/ui/`.
+
+### Restyle dashboard views, widgets, and modals; strip heavy animations and particle engines (2026-12-12)
+
+- **Dashboard analytics cards, charts, modals, and background layers depended on `framer-motion`, canvas physics engines, translucent dark-only overlays, and inconsistent corner radii.** Migrate every dashboard view and interaction dialog to high-contrast Neobrutalism surfaces and remove runtime animation/particle engines.
+- Restyled dashboard overview, fuel, maintenance, insights, profile, reports, and vehicle detail views along with `MetricCard`, `ActivityHeatmap`, EV energy/charge widgets, trend charts, tyre/custom trackers, uploaders, pagination, and all logging/reminder/OCR modals.
+- Removed `InteractiveBackground`, `ThematicBackground`, `MotionWrapper`, `ev-nature-engine`, `powertrain-theme-engine`, and their obsolete unit tests after migrating every page off them.
+
+### Restyle app shell, landing, login, telemetry, and copilot with Neobrutalism surfaces (2026-12-12)
+
+- **Navigation chrome, authentication surfaces, and AI copilot chrome relied on backdrop blurs, animated scale/bounce loops, and mixed rounded-pill overrides.** Align all global navigation and entry surfaces with the Neobrutalism design tokens (`border-2 border-border`, `rounded-base`, and offset shadows) while preserving full markdown rendering in `VeloceCopilot`.
+- Restyled `src/app/dashboard/layout.tsx`, `app-navbar`, `app-sidebar`, `app-footer`, and `page-header`, and replaced the animated physics canvas in `speedometer-loading` with a static Neobrutalist card.
+- Removed `MotionWrapper` and glassmorphic overlays from `landing-page`, `login-client`, `telemetry`, `google-auth-button`, `submit-button`, and `veloce-copilot`.
+
+### Rebuild core design tokens, vehicle fuel themes, and shared UI primitives in Neobrutalism (2026-12-12)
+
+- **Veloce's glassmorphic overlays, blur layers, and soft gradients mixed light and dark mode assumptions while creating visual drift between `@mattofficial/veloce-ui` and `src/components/ui/`.** Consolidate a high-contrast Light + Dark mode Neobrutalism system (`--main`, `--main-foreground`, `--background`, `--secondary-background`, `--foreground`, `--border`, `--ring`, `--overlay`, `5px` radius, `2px` borders, and hard offset shadows) across both CSS entrypoints.
+- Consolidated Light (`:root`) and elevated-slate Dark (`:root.dark`) palettes with vehicle fuel/powertrain themes via `[data-energy-theme]` (`ice`, `ev`, `petrol`, `diesel`, `hybrid`) driven by `getEnergyTheme`, removing duplicate `data-powertrain` attributes and configuring `NextTopLoader` on `--main`.
+- Restyled `@mattofficial/veloce-ui` primitives and exported missing Dialog/Select subcomponents, then replaced duplicate `src/components/ui/` implementations (`dialog`, `select`, `sidebar`, `switch`, `tabs`) with pure re-exports from `@mattofficial/veloce-ui` and updated `Pill` to solid high-contrast tones.
+
 ### Reduce repeated work in ownership and distance analytics (2026-09-07)
 
 - Accumulate ownership category totals, rolling periods, and monthly costs in one pass, parsing each log date once instead of repeatedly scanning and parsing the same history. Preserve calendar-day boundaries, future-entry exclusion, and lifetime costs outside the chart range.

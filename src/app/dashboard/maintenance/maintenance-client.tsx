@@ -12,7 +12,6 @@ import {
   BellRing,
   CalendarDays,
 } from "lucide-react";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mattofficial/veloce-ui";
 import {
   PieChart,
@@ -181,40 +180,40 @@ export default function MaintenanceClient({
   const nextServicePill = (() => {
     if (!serviceInterval || !serviceIntervalStatus) {
       return {
-        className: "border-border bg-muted text-muted-foreground dark:border-white/10 dark:bg-white/5",
+        className: "border-border bg-muted text-foreground",
         label: ui.maintenance.reminders.emptyTitle,
       };
     }
 
     if (serviceIntervalStatus.status === "overdue") {
       return {
-        className: "border-red-500/50 bg-red-500/20 text-red-700 dark:text-red-200 dark:border-red-500/25 dark:bg-red-500/15",
+        className: "border-border bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100",
         label: `${ui.maintenance.reminders.titleList}: ${ui.maintenance.reminders.statusOverdue}`,
       };
     }
 
     if (serviceIntervalStatus.status === "due-soon") {
       return {
-        className: "border-amber-500/50 bg-amber-500/20 text-amber-700 dark:text-amber-100 dark:border-amber-500/25 dark:bg-amber-500/15",
+        className: "border-border bg-amber-300 text-black dark:bg-amber-900 dark:text-amber-100",
         label: `${ui.maintenance.reminders.titleList}: ${ui.maintenance.reminders.statusDueSoon}`,
       };
     }
 
     if (serviceIntervalStatus.status === "needs-baseline") {
       return {
-        className: "border-border bg-muted text-muted-foreground dark:border-white/10 dark:bg-white/5",
+        className: "border-border bg-muted text-foreground",
         label: ui.maintenance.reminders.statusNeedsBaseline,
       };
     }
 
     return {
-      className: "border-emerald-500/50 bg-emerald-500/20 text-emerald-700 dark:text-emerald-100 dark:border-emerald-500/25 dark:bg-emerald-500/15",
+      className: "border-border bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100",
       label: `${ui.maintenance.reminders.titleList}: ${ui.maintenance.reminders.statusHealthy}`,
     };
   })();
 
   return (
-    <MotionWrapper className="max-w-6xl mx-auto space-y-6 pb-10">
+    <div className="max-w-6xl mx-auto space-y-6 pb-10">
       <PageHeader
         title={ui.maintenance.pageTitle}
         description={ui.maintenance.pageDescription(
@@ -224,7 +223,7 @@ export default function MaintenanceClient({
       >
         <div className="flex flex-wrap gap-2">
           <div
-            className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium shadow-sm ${nextServicePill.className}`}
+            className={`inline-flex h-10 items-center gap-2 rounded-base border-2 px-4 text-sm font-heading shadow-shadow-sm ${nextServicePill.className}`}
           >
             <BellRing className="h-4 w-4" />
             <span>{nextServicePill.label}</span>
@@ -234,14 +233,14 @@ export default function MaintenanceClient({
       </PageHeader>
 
       <Tabs defaultValue="overview" className="w-full space-y-6">
-        <TabsList className="grid w-full grid-cols-3 rounded-full md:w-[400px]">
-          <TabsTrigger value="overview" className="rounded-full">
+        <TabsList className="grid w-full grid-cols-3 md:w-[400px]">
+          <TabsTrigger value="overview">
             {ui.maintenance.tabs.overview}
           </TabsTrigger>
-          <TabsTrigger value="invoices" className="rounded-full">
+          <TabsTrigger value="invoices">
             {ui.maintenance.tabs.invoices}
           </TabsTrigger>
-          <TabsTrigger value="trackers" className="rounded-full">
+          <TabsTrigger value="trackers">
             {ui.maintenance.tabs.trackers}
           </TabsTrigger>
         </TabsList>
@@ -249,7 +248,7 @@ export default function MaintenanceClient({
         <TabsContent value="overview" className="space-y-6">
           {/* Vitals Row */}
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 grid-auto-rows-[1fr] items-stretch">
-            <MotionWrapper delay={0.1} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="rose"
                 icon={<DollarSign className="h-4 w-4" />}
@@ -257,9 +256,9 @@ export default function MaintenanceClient({
                 value={formatCurrency(totalSpend)}
                 hint={ui.maintenance.lifetimeMaintenanceCostDescription}
               />
-            </MotionWrapper>
+            </div>
 
-            <MotionWrapper delay={0.2} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="violet"
                 icon={<CalendarDays className="h-4 w-4" />}
@@ -267,9 +266,9 @@ export default function MaintenanceClient({
                 value={formatCurrency(thirtyDaySpend)}
                 hint={ui.maintenance.thirtyDayMaintenanceSpendDescription}
               />
-            </MotionWrapper>
+            </div>
 
-            <MotionWrapper delay={0.3} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="amber"
                 icon={<Activity className="h-4 w-4" />}
@@ -281,9 +280,9 @@ export default function MaintenanceClient({
                 }
                 hint={ui.maintenance.maintenanceCostPerDistanceDescription}
               />
-            </MotionWrapper>
+            </div>
 
-            <MotionWrapper delay={0.4} className="h-full">
+            <div className="h-full">
               <MetricCard
                 tone="blue"
                 icon={<FileText className="h-4 w-4" />}
@@ -291,15 +290,14 @@ export default function MaintenanceClient({
                 value={String(logs.length)}
                 hint={ui.maintenance.totalServiceRecords}
               />
-            </MotionWrapper>
+            </div>
           </div>
 
           {!hasLogs ? (
-            <MotionWrapper delay={0.5}>
-              <Card className="rounded-[2rem] border-2 border-dashed">
+              <Card className="border-2 border-dashed border-border bg-secondary-background">
                 <CardContent className="flex flex-col items-center justify-center p-12 text-center">
-                  <Wrench className="h-12 w-12 text-muted-foreground/30 mb-4" />
-                  <h3 className="text-xl font-semibold tracking-tight">
+                  <Wrench className="h-12 w-12 text-muted-foreground mb-4" />
+                  <h3 className="text-xl font-heading tracking-tight">
                     {ui.maintenance.noMaintenanceLoggedTitle}
                   </h3>
                   <p className="text-muted-foreground mt-2 max-w-sm">
@@ -307,14 +305,13 @@ export default function MaintenanceClient({
                   </p>
                 </CardContent>
               </Card>
-            </MotionWrapper>
           ) : (
             <>
               {/* Analytics Charts */}
               <div className="grid gap-6 md:grid-cols-5">
-                <MotionWrapper delay={0.6} className="md:col-span-2">
+                <div className="md:col-span-2">
                   <Card className="h-full overflow-hidden">
-                    <CardHeader className="border-b border-border/60">
+                    <CardHeader className="border-b-2 border-border">
                       <CardTitle>{ui.maintenance.spendByCategory}</CardTitle>
                     </CardHeader>
                     <CardContent className="h-[250px] w-full pb-4 pt-6">
@@ -326,9 +323,10 @@ export default function MaintenanceClient({
                             cy="50%"
                             innerRadius={60}
                             outerRadius={80}
-                            paddingAngle={5}
+                            paddingAngle={4}
                             dataKey="value"
-                            stroke="none"
+                            stroke="var(--border)"
+                            strokeWidth={2}
                           >
                             {categoryData.map((entry, index) => (
                               <Cell
@@ -340,28 +338,29 @@ export default function MaintenanceClient({
                           <RechartsTooltip
                             formatter={(value: number) => formatCurrency(value)}
                             contentStyle={{
-                              borderRadius: "1rem",
-                              border: "1px solid rgba(255,255,255,0.1)",
-                              background: "rgba(17, 24, 39, 0.8)",
-                              backdropFilter: "blur(10px)",
+                              borderRadius: "5px",
+                              border: "2px solid var(--border)",
+                              background: "var(--secondary-background)",
+                              color: "var(--foreground)",
+                              boxShadow: "4px 4px 0px 0px var(--border)",
                             }}
                           />
                           <Legend
                             layout="vertical"
                             verticalAlign="middle"
                             align="right"
-                            iconType="circle"
+                            iconType="square"
                             wrapperStyle={{ fontSize: "12px" }}
                           />
                         </PieChart>
                       </ResponsiveContainer>
                     </CardContent>
                   </Card>
-                </MotionWrapper>
+                </div>
 
-                <MotionWrapper delay={0.7} className="md:col-span-3">
+                <div className="md:col-span-3">
                   <Card className="h-full overflow-hidden">
-                    <CardHeader className="border-b border-border/60">
+                    <CardHeader className="border-b-2 border-border">
                       <CardTitle>
                         {ui.maintenance.maintenanceTimeline}
                       </CardTitle>
@@ -378,33 +377,37 @@ export default function MaintenanceClient({
                           <CartesianGrid
                             strokeDasharray="3 3"
                             vertical={false}
-                            stroke="#88888833"
+                            stroke="var(--border)"
+                            opacity={0.25}
                           />
                           <XAxis
                             dataKey="date"
                             tickLine={false}
                             axisLine={false}
-                            tick={{ fill: "#e2e8f0", fontSize: 12 }}
+                            tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                           />
                           <YAxis
                             tickLine={false}
                             axisLine={false}
-                            tick={{ fill: "#e2e8f0", fontSize: 12 }}
+                            tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                           />
                           <RechartsTooltip
                             formatter={(value: number) => formatCurrency(value)}
-                            cursor={{ fill: "rgba(255,255,255,0.05)" }}
+                            cursor={{ fill: "var(--main)", opacity: 0.15 }}
                             contentStyle={{
-                              borderRadius: "1rem",
-                              border: "1px solid rgba(255,255,255,0.1)",
-                              background: "rgba(17, 24, 39, 0.8)",
-                              backdropFilter: "blur(10px)",
+                              borderRadius: "5px",
+                              border: "2px solid var(--border)",
+                              background: "var(--secondary-background)",
+                              color: "var(--foreground)",
+                              boxShadow: "4px 4px 0px 0px var(--border)",
                             }}
                           />
                           <Bar
                             dataKey="cost"
-                            fill="#8b5cf6"
-                            radius={[4, 4, 0, 0]}
+                            fill="var(--main)"
+                            stroke="var(--border)"
+                            strokeWidth={1.5}
+                            radius={[0, 0, 0, 0]}
                             name={ui.maintenance.addMaintenance.labels.totalCost(
                               currencySymbol,
                             )}
@@ -413,7 +416,7 @@ export default function MaintenanceClient({
                       </ResponsiveContainer>
                     </CardContent>
                   </Card>
-                </MotionWrapper>
+                </div>
               </div>
             </>
           )}
@@ -427,9 +430,8 @@ export default function MaintenanceClient({
           />
 
           {/* Service History Table */}
-          <MotionWrapper delay={0.1}>
-            <Card className="overflow-hidden">
-              <CardHeader className="border-b border-border/60 bg-muted/30 pb-4">
+          <Card className="overflow-hidden">
+              <CardHeader className="border-b-2 border-border bg-muted pb-4">
                 <CardTitle>{ui.maintenance.serviceLogTitle}</CardTitle>
                 <CardDescription>
                   {ui.maintenance.serviceLogDescription}
@@ -438,8 +440,8 @@ export default function MaintenanceClient({
               <div className="overflow-x-auto">
                 {tableLogs.length === 0 ? (
                   <div className="p-12 text-center text-muted-foreground flex flex-col items-center justify-center">
-                    <FileText className="h-10 w-10 mb-4 opacity-20" />
-                    <p className="font-medium text-foreground">
+                    <FileText className="h-10 w-10 mb-4 opacity-40" />
+                    <p className="font-heading text-foreground">
                       {ui.maintenance.noServiceRecordsTitle}
                     </p>
                     <p className="text-sm mt-1">
@@ -448,33 +450,33 @@ export default function MaintenanceClient({
                   </div>
                 ) : (
                   <table className="w-full text-sm text-left">
-                    <thead className="border-b bg-gradient-to-r from-muted/40 via-muted/20 to-transparent text-xs uppercase tracking-wider text-muted-foreground">
+                    <thead className="border-b-2 border-border bg-muted text-xs font-heading uppercase tracking-wider text-foreground">
                       <tr>
-                        <th className="px-6 py-4 font-medium">
+                        <th className="px-6 py-3.5 font-heading">
                           {ui.maintenance.columns.date}
                         </th>
-                        <th className="px-6 py-4 font-medium">
+                        <th className="px-6 py-3.5 font-heading">
                           {ui.maintenance.columns.servicePerformed}
                         </th>
-                        <th className="px-6 py-4 font-medium">
+                        <th className="px-6 py-3.5 font-heading">
                           {ui.vehicle.columns.odometer}
                         </th>
-                        <th className="px-6 py-4 font-medium">
+                        <th className="px-6 py-3.5 font-heading">
                           {ui.maintenance.columns.additionalNotes}
                         </th>
-                        <th className="px-6 py-4 font-medium text-right">
+                        <th className="px-6 py-3.5 font-heading text-right">
                           {ui.maintenance.columns.invoiceCost}
                         </th>
-                        <th className="px-6 py-4 font-medium text-right">
+                        <th className="px-6 py-3.5 font-heading text-right">
                           {ui.maintenance.columns.actions}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/60">
+                    <tbody className="divide-y divide-border/50">
                       {tableLogs.map((log) => (
                         <tr
                           key={log.id}
-                          className="group transition-colors even:bg-muted/[0.12] hover:bg-primary/[0.05] dark:even:bg-white/[0.02]"
+                          className="group even:bg-muted/35 hover:bg-main/15"
                         >
                           <td className="px-6 py-4 font-medium whitespace-nowrap">
                             {new Date(log.date).toLocaleDateString()}
@@ -506,25 +508,23 @@ export default function MaintenanceClient({
                 )}
               </div>
             </Card>
-          </MotionWrapper>
         </TabsContent>
 
         <TabsContent value="trackers" className="mt-6 space-y-8">
           {/* The Permanent Tyre Tracker Block */}
-          <MotionWrapper delay={0.1} className="relative z-20 mt-8 mb-6">
+          <div className="relative z-20 mt-8 mb-6">
             <TyreTrackerWidget
               vehicle={selectedVehicle}
               latestOdometer={currentOdometer}
             />
-          </MotionWrapper>
+          </div>
 
           {/* Custom Time-Series Trackers Section */}
-          <MotionWrapper
-            delay={0.2}
-            className="relative z-20 space-y-4 pt-6 mt-6 border-t border-border/10"
+          <div
+            className="relative z-20 space-y-4 pt-6 mt-6 border-t-2 border-border"
           >
-            <div className="flex items-center justify-between px-2">
-              <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center drop-shadow-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h2 className="text-xl font-heading tracking-tight text-foreground flex items-center">
                 <Sparkles className="h-5 w-5 mr-2 text-primary" />
                 {ui.maintenance.trackersTitle}
               </h2>
@@ -533,10 +533,9 @@ export default function MaintenanceClient({
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {vehicleCategories.map((category, i) => (
-                <MotionWrapper
+              {vehicleCategories.map((category) => (
+                <div
                   key={category.id}
-                  delay={0.3 + i * 0.1}
                   className="min-h-[300px]"
                 >
                   <CustomTrackerWidget
@@ -550,16 +549,13 @@ export default function MaintenanceClient({
                     }
                     vehicleId={selectedVehicle.id}
                   />
-                </MotionWrapper>
+                </div>
               ))}
-              <MotionWrapper
-                delay={0.3 + vehicleCategories.length * 0.1}
-                className="min-h-[300px]"
-              >
+              <div className="min-h-[300px]">
                 <AddTrackerModal />
-              </MotionWrapper>
+              </div>
             </div>
-          </MotionWrapper>
+          </div>
         </TabsContent>
       </Tabs>
 
@@ -571,6 +567,6 @@ export default function MaintenanceClient({
         onClose={() => setOcrModalOpen(false)}
         onSuccess={handleOcrSuccess}
       />
-    </MotionWrapper>
+    </div>
   );
 }

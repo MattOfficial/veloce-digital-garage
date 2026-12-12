@@ -23,13 +23,13 @@ export function AppNavbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-background/90 px-3 backdrop-blur-xl md:px-6">
+    <header className="sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 border-b-2 border-border bg-secondary-background px-3 md:px-6">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="-ml-1" />
       </div>
 
       <div className="flex min-w-0 items-center gap-2 md:gap-3">
-        <label className="text-sm font-medium hidden md:block text-muted-foreground">
+        <label className="hidden text-sm font-heading text-muted-foreground md:block">
           {ui.common.navigation.currentVehicle}
         </label>
         {isMounted ? (
@@ -38,7 +38,7 @@ export function AppNavbar() {
             onValueChange={setSelectedVehicleId}
             disabled={vehicles.length === 0}
           >
-            <SelectTrigger className="w-[min(11rem,58vw)] rounded-full md:w-48">
+            <SelectTrigger className="h-9 w-[min(11rem,58vw)] md:w-48">
               <SelectValue placeholder={ui.common.navigation.selectVehicle} />
             </SelectTrigger>
             <SelectContent>
@@ -50,7 +50,7 @@ export function AppNavbar() {
             </SelectContent>
           </Select>
         ) : (
-          <div className="flex h-9 w-[min(11rem,58vw)] items-center rounded-full border border-input bg-transparent px-3 py-2 text-sm text-muted-foreground md:w-48">
+          <div className="flex h-9 w-[min(11rem,58vw)] items-center rounded-base border-2 border-border bg-secondary-background px-3 py-2 text-sm text-muted-foreground md:w-48">
             {ui.common.navigation.selectVehicle}
           </div>
         )}

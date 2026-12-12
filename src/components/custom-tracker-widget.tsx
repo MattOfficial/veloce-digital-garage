@@ -15,7 +15,6 @@ import {
   Car,
   Umbrella,
   Plus,
-  Loader2,
   Trash2,
   ChevronDown,
 } from "lucide-react";
@@ -150,17 +149,13 @@ export function CustomTrackerWidget({
   }, [logs]);
 
   return (
-    <Card className="rounded-[2rem] shadow-sm border overflow-hidden h-full flex flex-col">
-      <CardHeader className="flex flex-row items-center justify-between pb-2 bg-muted/20 border-b">
+    <Card className="overflow-hidden h-full flex flex-col py-0 gap-0">
+      <CardHeader className="flex flex-row items-center justify-between py-4 bg-muted border-b-2 border-border">
         <div className="space-y-1">
           <CardTitle className="text-xl flex items-center">
             <div
-              className="bg-primary/10 p-1.5 rounded-md mr-3 shadow-sm border border-black/5"
-              style={{
-                backgroundColor: `${themeColor}20`,
-                color: themeColor,
-                borderColor: `${themeColor}40`,
-              }}
+              className="bg-secondary-background p-1.5 rounded-base mr-3 shadow-shadow-sm border-2 border-border"
+              style={{ color: themeColor }}
             >
               <IconComponent className="h-5 w-5" />
             </div>
@@ -183,14 +178,13 @@ export function CustomTrackerWidget({
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-full shadow-sm"
-                style={{ color: themeColor, borderColor: `${themeColor}50` }}
+                style={{ color: themeColor }}
               >
                 <Plus className="h-4 w-4 mr-1.5" />
                 {ui.trackers.logEvent}
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-106.25 rounded-[2rem]">
+            <DialogContent className="sm:max-w-106.25">
               <DialogHeader>
                 <DialogTitle>{ui.trackers.logNew(category.name)}</DialogTitle>
                 <DialogDescription>
@@ -206,7 +200,6 @@ export function CustomTrackerWidget({
                     id="date"
                     name="date"
                     required
-                    className="rounded-xl"
                     defaultValue={new Date().toISOString().split("T")[0]}
                   />
                 </div>
@@ -223,7 +216,6 @@ export function CustomTrackerWidget({
                       step="0.01"
                       min="0"
                       placeholder="0.00"
-                      className="rounded-xl"
                     />
                   </div>
                 )}
@@ -234,13 +226,17 @@ export function CustomTrackerWidget({
                     id="notes"
                     name="notes"
                     placeholder={ui.trackers.notesPlaceholder}
-                    className="rounded-xl min-h-25"
+                    className="min-h-25"
                   />
                 </div>
 
                 {message && (
                   <div
-                    className={`p-4 rounded-xl text-sm ${message.type === "error" ? "bg-destructive/15 text-destructive" : "bg-emerald-500/15 text-emerald-600"}`}
+                    className={`p-4 rounded-base border-2 border-border text-sm font-heading shadow-shadow-sm ${
+                      message.type === "error"
+                        ? "bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100"
+                        : "bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
+                    }`}
                   >
                     {message.text}
                   </div>
@@ -249,22 +245,18 @@ export function CustomTrackerWidget({
                 <Button
                   type="submit"
                   disabled={isPending}
-                  className="w-full rounded-full h-12 text-base font-semibold shadow-md active:scale-[0.98] transition-all"
+                  className="w-full h-11 text-base"
                   style={{ backgroundColor: themeColor, color: "#fff" }}
                 >
-                  {isPending ? (
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  ) : (
-                    ui.trackers.saveLog
-                  )}
+                  {isPending ? ui.common.actions.saving : ui.trackers.saveLog}
                 </Button>
               </form>
             </DialogContent>
           </Dialog>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="rounded-full h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors shrink-0"
+            className="h-8 w-8 text-destructive hover:bg-destructive hover:text-white shrink-0"
             onClick={handleDeleteCategory}
             disabled={isDeleting}
             title={ui.trackers.deleteTracker}
@@ -275,8 +267,10 @@ export function CustomTrackerWidget({
       </CardHeader>
       <CardContent className="p-0 flex-1 flex flex-col relative">
         {isDeleting && (
-          <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-10 flex items-center justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <div className="absolute inset-0 bg-background/85 z-10 flex items-center justify-center">
+            <span className="text-sm font-heading text-foreground">
+              {`${ui.common.actions.delete}...`}
+            </span>
           </div>
         )}
         {sortedLogs.length > 0 ? (
@@ -293,14 +287,14 @@ export function CustomTrackerWidget({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center p-8 text-center bg-muted/5 flex-1 min-h-50">
+          <div className="flex flex-col items-center justify-center p-8 text-center bg-muted/20 flex-1 min-h-50">
             <div
-              className="p-4 rounded-full mb-4 shadow-sm border border-black/5 opacity-50"
-              style={{ backgroundColor: `${themeColor}15`, color: themeColor }}
+              className="p-4 rounded-base border-2 border-border bg-secondary-background mb-4 shadow-shadow-sm"
+              style={{ color: themeColor }}
             >
               <IconComponent className="h-8 w-8" />
             </div>
-            <h3 className="text-base font-semibold tracking-tight text-foreground/80">
+            <h3 className="text-base font-heading tracking-tight text-foreground">
               {ui.trackers.noEntriesYet}
             </h3>
             <p className="text-sm text-muted-foreground w-3/4 mb-4">
@@ -334,19 +328,18 @@ function LogBubble({
   return (
     <div
       onClick={() => setExpanded(!expanded)}
-      className="group relative flex flex-col gap-3 p-4 rounded-3xl border bg-card hover:bg-muted/40 transition-all cursor-pointer overflow-hidden shadow-sm hover:shadow-md"
-      style={{ borderColor: `${themeColor}20` }}
+      className="group relative flex flex-col gap-3 p-4 rounded-base border-2 border-border bg-secondary-background hover:bg-muted cursor-pointer overflow-hidden shadow-shadow-sm"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
-            className="p-2 rounded-full shrink-0"
-            style={{ backgroundColor: `${themeColor}15`, color: themeColor }}
+            className="p-2 rounded-base border-2 border-border bg-background shadow-shadow-sm shrink-0"
+            style={{ color: themeColor }}
           >
             <IconComponent className="h-4 w-4" />
           </div>
           <div>
-            <div className="font-semibold text-sm text-foreground/90">
+            <div className="font-heading text-sm text-foreground">
               {new Date(log.date).toLocaleDateString(undefined, {
                 month: "short",
                 day: "numeric",
@@ -359,7 +352,7 @@ function LogBubble({
         <div className="flex items-center gap-4">
           {category.track_cost && log.cost !== null && (
             <div
-              className="font-bold text-sm tracking-tight"
+              className="font-heading text-sm tracking-tight"
               style={{ color: themeColor }}
             >
               {currencySymbol}
@@ -372,7 +365,7 @@ function LogBubble({
           {log.notes && (
             <ChevronDown
               className={cn(
-                "h-4 w-4 text-muted-foreground transition-transform duration-300",
+                "h-4 w-4 text-muted-foreground transition-transform",
                 expanded ? "rotate-180" : "",
               )}
             />
@@ -383,10 +376,10 @@ function LogBubble({
       {log.notes && (
         <div
           className={cn(
-            "text-sm text-muted-foreground/90 pl-11 pr-4 leading-relaxed transition-all duration-300 ease-in-out",
+            "text-sm text-muted-foreground pl-11 pr-4 leading-relaxed",
             expanded
-              ? "line-clamp-none pb-2 opacity-100"
-              : "line-clamp-2 opacity-80",
+              ? "line-clamp-none pb-2"
+              : "line-clamp-2",
           )}
         >
           {log.notes}

@@ -34,9 +34,8 @@ function DialogClose({
 function DialogOverlay({
   className,
   overlayClassName,
-  backdropBlur = "sm",
-  backdropOpacity = "65",
   zIndex = "2000",
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Overlay> & {
   overlayClassName?: string
@@ -44,19 +43,11 @@ function DialogOverlay({
   backdropOpacity?: string
   zIndex?: string
 }) {
-  const blurClass = backdropBlur === "none" ? "" : backdropBlur === "sm" ? "backdrop-blur-sm" : backdropBlur === "md" ? "backdrop-blur-md" : "backdrop-blur-lg"
-
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0",
-        `z-[${zIndex}]`,
-        `bg-black/${backdropOpacity}`,
-        blurClass,
-        overlayClassName,
-        className
-      )}
+      className={cn("fixed inset-0 bg-overlay", overlayClassName, className)}
+      style={{ zIndex: Number(zIndex) || 2000, ...style }}
       {...props}
     />
   )
@@ -68,26 +59,30 @@ function DialogContent({
   children,
   showCloseButton = true,
   closeButtonClassName,
-  rounded = "3xl",
-  borderOpacity = "",
+  rounded = "base",
   zIndex = "2001",
   overlayZIndex = "2000",
   overlay,
   overlayProps,
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
   closeButtonClassName?: string
   contentClassName?: string
-  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full"
+  rounded?: "none" | "base" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full"
   borderOpacity?: string
   zIndex?: string
   overlayZIndex?: string
   overlay?: React.ComponentType<React.ComponentProps<typeof DialogOverlay>>
   overlayProps?: React.ComponentProps<typeof DialogOverlay>
 }) {
-  const roundedClass = rounded === "none" ? "rounded-none" : rounded === "sm" ? "rounded-sm" : rounded === "md" ? "rounded-md" : rounded === "lg" ? "rounded-lg" : rounded === "xl" ? "rounded-xl" : rounded === "2xl" ? "rounded-2xl" : rounded === "3xl" ? "rounded-3xl" : "rounded-full"
-  const borderClass = borderOpacity ? `border border-border/${borderOpacity}` : "border"
+  const roundedClass =
+    rounded === "none"
+      ? "rounded-none"
+      : rounded === "full"
+        ? "rounded-full"
+        : "rounded-base"
 
   const OverlayComponent = overlay || DialogOverlay
 
@@ -97,13 +92,12 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] grid w-full max-w-[calc(100%-2rem)] max-h-[90vh] translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto p-6 shadow-lg duration-200 outline-none sm:max-w-lg",
-          `z-[${zIndex}]`,
+          "fixed top-[50%] left-[50%] grid w-full max-w-[calc(100%-2rem)] max-h-[90vh] translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto border-2 border-border bg-secondary-background p-6 text-foreground shadow-shadow outline-none sm:max-w-lg",
           roundedClass,
-          borderClass,
           contentClassName,
           className
         )}
+        style={{ zIndex: Number(zIndex) || 2001, ...style }}
         {...props}
       >
         {children}
@@ -111,7 +105,7 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             className={cn(
-              "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              "absolute top-4 right-4 rounded-base border-2 border-transparent p-1 text-foreground cursor-pointer transition-colors hover:border-border hover:bg-main hover:text-main-foreground focus:ring-2 focus:ring-ring focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
               closeButtonClassName
             )}
           >
@@ -168,7 +162,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn("text-lg leading-none font-heading", className)}
       {...props}
     />
   )
@@ -181,7 +175,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-muted-foreground text-sm font-base", className)}
       {...props}
     />
   )

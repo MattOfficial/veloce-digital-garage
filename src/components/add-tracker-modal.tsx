@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import {
-  Loader2,
   Plus,
   Droplets,
   Wrench,
@@ -114,17 +113,17 @@ export function AddTrackerModal({
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="border-dashed border-2 bg-muted/20 hover:bg-muted/50 rounded-2xl h-full min-h-35 flex flex-col items-center justify-center gap-3 text-muted-foreground hover:text-primary transition-all duration-300 w-full group"
+          className="border-dashed border-2 border-border bg-muted hover:bg-secondary-background h-full min-h-35 flex flex-col items-center justify-center gap-3 text-foreground w-full group"
         >
-          <div className="bg-background rounded-full p-3 shadow-sm group-hover:scale-110 transition-transform duration-300">
+          <div className="bg-main text-main-foreground rounded-base border-2 border-border p-3 shadow-shadow-sm">
             <Plus className="h-6 w-6" />
           </div>
-          <span className="font-medium tracking-tight">
+          <span className="font-heading tracking-tight">
             {ui.trackers.createTrackerTrigger}
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-106.25 rounded-[2rem]">
+      <DialogContent className="sm:max-w-106.25">
         <DialogHeader>
           <DialogTitle className="text-xl">
             {ui.trackers.createTrackerTitle}
@@ -146,7 +145,6 @@ export function AddTrackerModal({
               id="name"
               name="name"
               placeholder={ui.trackers.trackerNamePlaceholder}
-              className="rounded-xl"
               required
             />
           </div>
@@ -164,14 +162,18 @@ export function AddTrackerModal({
                         <button
                           type="button"
                           onClick={() => setSelectedIcon(ico.name)}
-                          className={`p-3 rounded-xl transition-all duration-200 border-2 ${isSelected ? "border-primary bg-primary/10 text-primary" : "border-transparent bg-muted/50 hover:bg-muted text-muted-foreground"}`}
+                          className={`p-3 rounded-base border-2 border-border transition-colors ${
+                            isSelected
+                              ? "bg-main text-main-foreground shadow-shadow-sm"
+                              : "bg-muted hover:bg-secondary-background text-foreground"
+                          }`}
                         >
                           <IconComponent className="h-5 w-5" />
                         </button>
                       </TooltipTrigger>
                       <TooltipContent
                         side="bottom"
-                        className="rounded-xl px-3 py-1.5 text-xs font-semibold"
+                        className="px-3 py-1.5 text-xs font-heading"
                       >
                         {ico.label}
                       </TooltipContent>
@@ -192,7 +194,11 @@ export function AddTrackerModal({
                     key={c.value}
                     type="button"
                     onClick={() => setSelectedColor(c.value)}
-                    className={`w-10 h-10 rounded-full transition-all duration-300 cursor-pointer border-[3px] flex items-center justify-center ${isSelected ? "border-foreground shadow-sm scale-110" : "border-transparent hover:scale-105"}`}
+                    className={`w-10 h-10 rounded-base cursor-pointer border-2 border-border flex items-center justify-center ${
+                      isSelected
+                        ? "shadow-shadow ring-2 ring-main ring-offset-2 ring-offset-background"
+                        : "shadow-shadow-sm"
+                    }`}
                     style={{
                       backgroundColor: `var(--${c.value}-500, ${getColorHex(c.value)})`,
                     }}
@@ -203,7 +209,7 @@ export function AddTrackerModal({
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-muted/30 rounded-2xl border border-border/50">
+          <div className="flex items-center justify-between p-4 bg-muted rounded-base border-2 border-border">
             <div className="space-y-0.5">
               <Label htmlFor="track_cost" className="text-base">
                 {ui.trackers.trackCost}
@@ -222,7 +228,11 @@ export function AddTrackerModal({
 
           {message && (
             <div
-              className={`p-4 rounded-xl text-sm ${message.type === "error" ? "bg-destructive/15 text-destructive" : "bg-emerald-500/15 text-emerald-600"}`}
+              className={`p-4 rounded-base border-2 border-border text-sm font-heading shadow-shadow-sm ${
+                message.type === "error"
+                  ? "bg-rose-300 text-black dark:bg-rose-900 dark:text-rose-100"
+                  : "bg-emerald-300 text-black dark:bg-emerald-900 dark:text-emerald-100"
+              }`}
             >
               {message.text}
             </div>
@@ -231,16 +241,9 @@ export function AddTrackerModal({
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-full h-12 text-base font-semibold shadow-md active:scale-[0.98] transition-all"
+            className="w-full h-11 text-base"
           >
-            {isPending ? (
-              <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />{" "}
-                {ui.trackers.creatingTracker}
-              </>
-            ) : (
-              ui.trackers.buildTracker
-            )}
+            {isPending ? ui.trackers.creatingTracker : ui.trackers.buildTracker}
           </Button>
         </form>
       </DialogContent>

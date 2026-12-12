@@ -26,7 +26,6 @@ import { BatteryCheckInModal } from "@/components/battery-check-in-modal";
 import { ChargeHistoryTable } from "@/components/ev/charge-history-table";
 import { FuelLogModal } from "@/components/fuel-log-modal";
 import { MetricCard } from "@/components/metric-card";
-import { MotionWrapper } from "@/components/motion-wrapper";
 import { ui } from "@/content/en/ui";
 import { useUserStore } from "@/store/user-store";
 import { useVehicleStore } from "@/store/vehicle-store";
@@ -61,9 +60,9 @@ function StatTile({
   hint?: string | null;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-secondary/40 p-4 dark:border-white/5 dark:bg-white/5">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
+    <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
+      <p className="text-xs font-heading text-muted-foreground">{label}</p>
+      <p className="mt-2 text-2xl font-heading tracking-tight tabular-nums">
         {value}
       </p>
       {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
@@ -209,11 +208,10 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
       </div>
 
       {!hasSessions ? (
-        <MotionWrapper>
-          <Card className="rounded-[2rem] border-2 border-dashed">
+          <Card className="border-2 border-dashed border-border bg-secondary-background">
             <CardContent className="flex flex-col items-center justify-center p-12 text-center">
-              <Plug className="mb-4 h-10 w-10 text-muted-foreground/50" />
-              <h3 className="text-xl font-semibold tracking-tight">
+              <Plug className="mb-4 h-10 w-10 text-muted-foreground" />
+              <h3 className="text-xl font-heading tracking-tight">
                 {ui.ev.overview.emptyTitle}
               </h3>
               <p className="mt-2 max-w-sm text-muted-foreground">
@@ -221,9 +219,7 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
               </p>
             </CardContent>
           </Card>
-        </MotionWrapper>
       ) : (
-        <MotionWrapper>
           <div className="space-y-3">
             {/* Same card as the petrol page's summary row: an EV should not
                 look like a lesser version of a scooter one switch away. */}
@@ -302,18 +298,14 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
               </p>
             ) : null}
           </div>
-        </MotionWrapper>
       )}
 
-      <MotionWrapper>
-        <ChargeHistoryTable vehicle={vehicle} />
-      </MotionWrapper>
+      <ChargeHistoryTable vehicle={vehicle} />
 
       {(showHealth || showCapacity || showMix || showCare) && (
         <div className="grid gap-6 lg:grid-cols-2">
           {showHealth && (
-            <MotionWrapper>
-              <Card className="h-full rounded-[2rem]">
+              <Card className="h-full">
                 <CardHeader>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -356,11 +348,11 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-border bg-secondary/40 p-4 dark:border-white/5 dark:bg-white/5">
-                    <p className="text-xs font-medium text-muted-foreground">
+                  <div className="rounded-base border-2 border-border bg-muted p-4 shadow-shadow-sm">
+                    <p className="text-xs font-heading text-muted-foreground">
                       {ui.ev.rangeLeft.title}
                     </p>
-                    <p className="mt-1 text-sm font-semibold">
+                    <p className="mt-1 text-sm font-heading">
                       {daysOfRangeLeft != null
                         ? ui.ev.rangeLeft.daysRemaining(daysOfRangeLeft)
                         : ui.ev.rangeLeft.unavailable}
@@ -397,9 +389,11 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                           />
                           <Tooltip
                             contentStyle={{
-                              borderRadius: "1rem",
-                              border: "1px solid var(--border)",
-                              background: "var(--card)",
+                              borderRadius: "5px",
+                              border: "2px solid var(--border)",
+                              background: "var(--secondary-background)",
+                              color: "var(--foreground)",
+                              boxShadow: "4px 4px 0px 0px var(--border)",
                             }}
                             formatter={(value: number) => [
                               `${value.toFixed(0)} ${distanceUnit}`,
@@ -421,12 +415,10 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                   ) : null}
                 </CardContent>
               </Card>
-            </MotionWrapper>
           )}
 
           {showCapacity && (
-            <MotionWrapper>
-              <Card className="h-full rounded-[2rem]">
+              <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
                     <BatteryWarning className="h-5 w-5 text-primary" />
@@ -459,12 +451,10 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                   </p>
                 </CardContent>
               </Card>
-            </MotionWrapper>
           )}
 
           {showMix && (
-            <MotionWrapper>
-              <Card className="h-full rounded-[2rem]">
+              <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
                     <Plug className="h-5 w-5 text-primary" />
@@ -480,13 +470,13 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                         <div key={entry.source} className="space-y-1">
                           <div className="flex items-center justify-between text-sm">
                             <span>{ui.ev.mix.sources[entry.source]}</span>
-                            <span className="font-medium">
+                            <span className="font-heading">
                               {`${(entry.share * 100).toFixed(0)}% · ${entry.energyKwh.toFixed(1)} kWh`}
                             </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-secondary dark:bg-white/10">
+                          <div className="h-2.5 w-full overflow-hidden rounded-base border-2 border-border bg-muted">
                             <div
-                              className="h-full rounded-full bg-primary"
+                              className="h-full bg-main"
                               style={{ width: `${Math.min(100, entry.share * 100)}%` }}
                             />
                           </div>
@@ -495,12 +485,10 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                   </div>
                 </CardContent>
               </Card>
-            </MotionWrapper>
           )}
 
           {showCare && (
-            <MotionWrapper>
-              <Card className="h-full rounded-[2rem]">
+              <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
                     <BatteryCharging className="h-5 w-5 text-primary" />
@@ -542,7 +530,6 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
                   </div>
                 </CardContent>
               </Card>
-            </MotionWrapper>
           )}
         </div>
       )}
@@ -550,8 +537,7 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
       {/* One quiet line at the bottom rather than four empty cards at the top.
           It says what each metric needs, so they read as achievable. */}
       {lockedHints.length > 0 && (
-        <MotionWrapper>
-          <Card className="rounded-[2rem] border-dashed">
+          <Card className="border-2 border-dashed border-border bg-secondary-background">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                 <Lightbulb className="h-4 w-4" />
@@ -571,7 +557,6 @@ export function EnergyBatteryPanel({ vehicle }: { vehicle: VehicleWithLogs }) {
               </ul>
             </CardContent>
           </Card>
-        </MotionWrapper>
       )}
     </div>
   );

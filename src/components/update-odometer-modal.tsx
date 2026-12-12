@@ -69,13 +69,13 @@ export function UpdateOdometerModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {trigger ?? (
-          <Button variant="outline" className="rounded-full">
+          <Button variant="outline">
             <Gauge className="mr-2 h-4 w-4" />
             {ui.vehicle.currentOdometer}
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md rounded-[2rem]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{ui.vehicle.currentOdometer}</DialogTitle>
           <DialogDescription>
@@ -95,7 +95,6 @@ export function UpdateOdometerModal({
               step="any"
               defaultValue={currentOdometer}
               placeholder={ui.vehicle.currentOdometerPlaceholder}
-              className="rounded-xl"
               required
             />
             <p className="text-xs text-muted-foreground">
@@ -108,13 +107,12 @@ export function UpdateOdometerModal({
           <div className="flex justify-end gap-3">
             <Button
               type="button"
-              variant="ghost"
-              className="rounded-full"
+              variant="outline"
               onClick={() => setOpen(false)}
             >
               {ui.common.actions.cancel}
             </Button>
-            <Button type="submit" className="rounded-full" disabled={isPending}>
+            <Button type="submit" disabled={isPending}>
               {isPending ? ui.common.actions.saving : ui.common.actions.update}
             </Button>
           </div>
