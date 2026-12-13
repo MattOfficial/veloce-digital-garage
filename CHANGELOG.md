@@ -6,6 +6,12 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Fix blank Trends charts caused by React Fragments inside Recharts under React 19 (2026-12-13)
+
+- **Trends explorer and segment charts rendered only X-axis month labels with empty plot areas and missing Y-axes because Recharts 2.15 relies on `react-is` 18.x, whose `isFragment` check fails to flatten React 19 Fragments and silently drops wrapped `<Line>`, `<Area>`, `<ReferenceLine>`, and `<YAxis>` children.** Render all series and axes directly inside `<ComposedChart>` without Fragment wrappers so every Trends metric tab and dual-axis view plots reliably.
+- Replaced React Fragment groups in `src/components/trends/trend-explorer-card.tsx` (across `Spending`, `Cost / distance`, `Fuel economy`, `Consumption`, `Distance`, and `renderDualAxes`) and `src/components/trends/trends-dashboard.tsx` (in the segment comparison dual-axis chart) with direct conditional elements and array helpers.
+- Added SSR SVG rendering regression tests in `src/__tests__/components/trends-charts.test.ts` covering every `TrendExplorerCard` metric/granularity view and `TrendsDashboard` chart.
+
 ### Consolidate Trends into a dense interactive dashboard and fix chart tooltips (2026-12-13)
 
 - **The Trends page split Costs and Distance into separate tabs, chart hover tooltips stripped series colors and labels when a custom value formatter was passed, and multi-line charts had no way to filter individual series or plot fuel economy and all-in cost per distance.** Consolidate the Trends view into a single high-density dashboard with a reusable multi-metric explorer and labeled hover tooltips.
