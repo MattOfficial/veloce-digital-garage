@@ -6,6 +6,13 @@ Started 2026-08-08. Nothing before that date is recorded here — see the git hi
 
 ## Unreleased
 
+### Consolidate Trends into a dense interactive dashboard and fix chart tooltips (2026-12-13)
+
+- **The Trends page split Costs and Distance into separate tabs, chart hover tooltips stripped series colors and labels when a custom value formatter was passed, and multi-line charts had no way to filter individual series or plot fuel economy and all-in cost per distance.** Consolidate the Trends view into a single high-density dashboard with a reusable multi-metric explorer and labeled hover tooltips.
+- Updated `ChartTooltipContent` in `packages/veloce-ui/src/components/chart.tsx` to preserve colored swatch indicators and series labels via `valueFormatter` and render zero values explicitly instead of skipping falsy `0`.
+- Added `src/utils/trends-analytics.ts` and unit tests in `src/__tests__/utils/trends-analytics.test.ts` to align monthly costs, odometer-derived distance, cost per distance, fuel/energy consumption, unit prices, and economy across `6`/`12`/`24`-month windows and closed segments.
+- Replaced the tabbed `CostTrendsPanel` and `DistanceTrendsPanel` view with `TrendsDashboard`, `TrendExplorerCard`, `TrendSeriesFilter`, and `DistanceDrilldownDialog` on `/dashboard/insights`, adding multi-select series filtering (`Spending`, `Cost / distance`, `Fuel economy` with unit switching and fuel-price overlay, `Consumption`, `Distance`), recent segment charts, and consolidated diagnostic cards.
+
 ### Upgrade Next.js to 16.5.1, React to 19.3.1, and compatible dependencies (2026-12-12)
 
 - **Core framework and utility dependencies had fallen behind security, performance, and toolchain releases while unused animation dependencies remained in `package.json`.** Upgrade Next.js, React, Vitest, and safe ecosystem packages while fixing strict hook and calendar type compatibility.
