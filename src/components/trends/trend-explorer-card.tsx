@@ -107,6 +107,68 @@ const ALL_DISTANCE_KEYS: readonly DistanceSeriesKey[] = [
   "rollingDistanceAverage",
 ];
 
+type TrendLineVisual = "standard" | "dashed" | "total";
+
+interface CostSeriesSpec<K extends string> {
+  key: K;
+  visual: TrendLineVisual;
+}
+
+const SPENDING_SERIES_SPECS: readonly CostSeriesSpec<SpendingSeriesKey>[] = [
+  { key: "fuelCost", visual: "standard" },
+  { key: "maintenanceCost", visual: "standard" },
+  { key: "otherCost", visual: "dashed" },
+  { key: "totalCost", visual: "total" },
+];
+
+const COST_PER_DISTANCE_SERIES_SPECS: readonly CostSeriesSpec<CostPerDistanceSeriesKey>[] =
+  [
+    { key: "fuelCostPerDistance", visual: "standard" },
+    { key: "maintenanceCostPerDistance", visual: "standard" },
+    { key: "otherCostPerDistance", visual: "dashed" },
+    { key: "totalCostPerDistance", visual: "total" },
+  ];
+
+function renderCostLine(
+  dataKey: string,
+  visual: TrendLineVisual,
+  type: "linear" | "monotone",
+  connectNulls?: boolean,
+) {
+  const colorVar = `var(--color-${dataKey})`;
+  const isDashed = visual === "dashed";
+  const isTotal = visual === "total";
+
+  return (
+    <Line
+      key={dataKey}
+      yAxisId="primary"
+      type={type}
+      dataKey={dataKey}
+      name={dataKey}
+      stroke={colorVar}
+      strokeWidth={isTotal ? 3 : isDashed ? 2 : 2.5}
+      strokeDasharray={isDashed ? "4 4" : undefined}
+      connectNulls={connectNulls}
+      dot={
+        isTotal
+          ? {
+              r: 3.5,
+              strokeWidth: 1.5,
+              fill: "var(--background)",
+              stroke: colorVar,
+            }
+          : {
+              r: isDashed ? 2.5 : 3,
+              strokeWidth: 0,
+              fill: colorVar,
+            }
+      }
+      activeDot={{ r: isTotal ? 6 : isDashed ? 4.5 : 5 }}
+    />
+  );
+}
+
 type TrendExplorerCardProps = {
   dashboard: VehicleTrendsDashboard;
   currencySymbol: string;
@@ -119,6 +181,8 @@ type TrendExplorerCardProps = {
   onEvEfficiencyUnitChange: (unit: EvEfficiencyUnit) => void;
   selectedMonthKey: string | null;
   onOpenMonth: (monthKey: string) => void;
+  defaultMetric?: TrendsMetricMode;
+  defaultGranularity?: TrendsGranularity;
 };
 
 export function TrendExplorerCard({
@@ -133,9 +197,12 @@ export function TrendExplorerCard({
   onEvEfficiencyUnitChange,
   selectedMonthKey,
   onOpenMonth,
+  defaultMetric = "spending",
+  defaultGranularity = "monthly",
 }: TrendExplorerCardProps) {
-  const [metric, setMetric] = useState<TrendsMetricMode>("spending");
-  const [granularity, setGranularity] = useState<TrendsGranularity>("monthly");
+  const [metric, setMetric] = useState<TrendsMetricMode>(defaultMetric);
+  const [granularity, setGranularity] =
+    useState<TrendsGranularity>(defaultGranularity);
 
   const [spendingSeries, setSpendingSeries] = useState<SpendingSeriesKey[]>([
     ...ALL_SPENDING_KEYS,
@@ -480,45 +547,38 @@ export function TrendExplorerCard({
     }
   };
 
+  // Return direct arrays instead of React Fragments: Recharts 2's toArray relies
+  // on react-is@18, which fails to recognize React 19 Fragments and drops them.
   const renderDualAxes = (
     primaryActive: boolean,
     secondaryActive: boolean,
     formatPrimaryTick: (value: number) => string,
   ) => {
-    if (primaryActive && secondaryActive) {
-      return (
-        <>
-          <YAxis
-            yAxisId="primary"
-            orientation="left"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            width={52}
-            fontSize={11}
-            tickFormatter={(value) => formatPrimaryTick(Number(value))}
-          />
-          <YAxis
-            yAxisId="secondary"
-            orientation="right"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            width={56}
-            fontSize={11}
-            tickFormatter={(value) =>
-              formatMoneyCompact(Number(value), currencySymbol)
-            }
-          />
-        </>
+    const axes = [];
+    const showPrimary = primaryActive || !secondaryActive;
+
+    if (showPrimary) {
+      axes.push(
+        <YAxis
+          key="primary"
+          yAxisId="primary"
+          orientation="left"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+          width={52}
+          fontSize={11}
+          tickFormatter={(value) => formatPrimaryTick(Number(value))}
+        />,
       );
     }
 
     if (secondaryActive) {
-      return (
+      axes.push(
         <YAxis
+          key={`secondary-${showPrimary ? "right" : "left"}`}
           yAxisId="secondary"
-          orientation="left"
+          orientation={showPrimary ? "right" : "left"}
           tickLine={false}
           axisLine={false}
           tickMargin={8}
@@ -527,22 +587,11 @@ export function TrendExplorerCard({
           tickFormatter={(value) =>
             formatMoneyCompact(Number(value), currencySymbol)
           }
-        />
+        />,
       );
     }
 
-    return (
-      <YAxis
-        yAxisId="primary"
-        orientation="left"
-        tickLine={false}
-        axisLine={false}
-        tickMargin={8}
-        width={52}
-        fontSize={11}
-        tickFormatter={(value) => formatPrimaryTick(Number(value))}
-      />
-    );
+    return axes;
   };
 
   return (
@@ -875,164 +924,25 @@ export function TrendExplorerCard({
                     }
                   />
 
-                  {metric === "spending" && (
-                    <>
-                      {spendingSeries.includes("fuelCost") && (
-                        <Line
-                          yAxisId="primary"
-                          type="linear"
-                          dataKey="fuelCost"
-                          name="fuelCost"
-                          stroke="var(--color-fuelCost)"
-                          strokeWidth={2.5}
-                          dot={{
-                            r: 3,
-                            strokeWidth: 0,
-                            fill: "var(--color-fuelCost)",
-                          }}
-                          activeDot={{ r: 5 }}
-                        />
-                      )}
-                      {spendingSeries.includes("maintenanceCost") && (
-                        <Line
-                          yAxisId="primary"
-                          type="linear"
-                          dataKey="maintenanceCost"
-                          name="maintenanceCost"
-                          stroke="var(--color-maintenanceCost)"
-                          strokeWidth={2.5}
-                          dot={{
-                            r: 3,
-                            strokeWidth: 0,
-                            fill: "var(--color-maintenanceCost)",
-                          }}
-                          activeDot={{ r: 5 }}
-                        />
-                      )}
-                      {spendingSeries.includes("otherCost") && (
-                        <Line
-                          yAxisId="primary"
-                          type="linear"
-                          dataKey="otherCost"
-                          name="otherCost"
-                          stroke="var(--color-otherCost)"
-                          strokeWidth={2}
-                          strokeDasharray="4 4"
-                          dot={{
-                            r: 2.5,
-                            strokeWidth: 0,
-                            fill: "var(--color-otherCost)",
-                          }}
-                          activeDot={{ r: 4.5 }}
-                        />
-                      )}
-                      {spendingSeries.includes("totalCost") && (
-                        <Line
-                          yAxisId="primary"
-                          type="linear"
-                          dataKey="totalCost"
-                          name="totalCost"
-                          stroke="var(--color-totalCost)"
-                          strokeWidth={3}
-                          dot={{
-                            r: 3.5,
-                            strokeWidth: 1.5,
-                            fill: "var(--background)",
-                            stroke: "var(--color-totalCost)",
-                          }}
-                          activeDot={{ r: 6 }}
-                        />
-                      )}
-                    </>
-                  )}
+                  {metric === "spending" &&
+                    SPENDING_SERIES_SPECS.filter(({ key }) =>
+                      spendingSeries.includes(key),
+                    ).map(({ key, visual }) =>
+                      renderCostLine(key, visual, "linear"),
+                    )}
 
                   {metric === "costPerDistance" &&
-                    effectiveGranularity === "monthly" && (
-                      <>
-                        {costPerDistanceSeries.includes(
-                          "fuelCostPerDistance",
-                        ) && (
-                          <Line
-                            yAxisId="primary"
-                            type="monotone"
-                            dataKey="fuelCostPerDistance"
-                            name="fuelCostPerDistance"
-                            stroke="var(--color-fuelCostPerDistance)"
-                            strokeWidth={2.5}
-                            connectNulls={false}
-                            dot={{
-                              r: 3,
-                              strokeWidth: 0,
-                              fill: "var(--color-fuelCostPerDistance)",
-                            }}
-                            activeDot={{ r: 5 }}
-                          />
-                        )}
-                        {costPerDistanceSeries.includes(
-                          "maintenanceCostPerDistance",
-                        ) && (
-                          <Line
-                            yAxisId="primary"
-                            type="monotone"
-                            dataKey="maintenanceCostPerDistance"
-                            name="maintenanceCostPerDistance"
-                            stroke="var(--color-maintenanceCostPerDistance)"
-                            strokeWidth={2.5}
-                            connectNulls={false}
-                            dot={{
-                              r: 3,
-                              strokeWidth: 0,
-                              fill: "var(--color-maintenanceCostPerDistance)",
-                            }}
-                            activeDot={{ r: 5 }}
-                          />
-                        )}
-                        {costPerDistanceSeries.includes(
-                          "otherCostPerDistance",
-                        ) && (
-                          <Line
-                            yAxisId="primary"
-                            type="monotone"
-                            dataKey="otherCostPerDistance"
-                            name="otherCostPerDistance"
-                            stroke="var(--color-otherCostPerDistance)"
-                            strokeWidth={2}
-                            strokeDasharray="4 4"
-                            connectNulls={false}
-                            dot={{
-                              r: 2.5,
-                              strokeWidth: 0,
-                              fill: "var(--color-otherCostPerDistance)",
-                            }}
-                            activeDot={{ r: 4.5 }}
-                          />
-                        )}
-                        {costPerDistanceSeries.includes(
-                          "totalCostPerDistance",
-                        ) && (
-                          <Line
-                            yAxisId="primary"
-                            type="monotone"
-                            dataKey="totalCostPerDistance"
-                            name="totalCostPerDistance"
-                            stroke="var(--color-totalCostPerDistance)"
-                            strokeWidth={3}
-                            connectNulls={false}
-                            dot={{
-                              r: 3.5,
-                              strokeWidth: 1.5,
-                              fill: "var(--background)",
-                              stroke: "var(--color-totalCostPerDistance)",
-                            }}
-                            activeDot={{ r: 6 }}
-                          />
-                        )}
-                      </>
+                    effectiveGranularity === "monthly" &&
+                    COST_PER_DISTANCE_SERIES_SPECS.filter(({ key }) =>
+                      costPerDistanceSeries.includes(key),
+                    ).map(({ key, visual }) =>
+                      renderCostLine(key, visual, "monotone", false),
                     )}
 
                   {metric === "costPerDistance" &&
                     effectiveGranularity === "segment" && (
                       <Line
+                        key="segmentCostPerDistance"
                         yAxisId="primary"
                         type="monotone"
                         dataKey="segmentCostPerDistance"
@@ -1049,136 +959,124 @@ export function TrendExplorerCard({
                       />
                     )}
 
-                  {metric === "efficiency" && (
-                    <>
-                      {efficiencySeries.includes("efficiency") && (
-                        <Line
-                          yAxisId="primary"
-                          type="monotone"
-                          dataKey="efficiency"
-                          name="efficiency"
-                          stroke="var(--color-efficiency)"
-                          strokeWidth={3}
-                          connectNulls={false}
-                          dot={{
-                            r: 3.5,
-                            strokeWidth: 1.5,
-                            fill: "var(--background)",
-                            stroke: "var(--color-efficiency)",
-                          }}
-                          activeDot={{ r: 6 }}
-                        />
-                      )}
-                      {efficiencySeries.includes("unitPrice") && (
-                        <Line
-                          yAxisId="secondary"
-                          type="monotone"
-                          dataKey="unitPrice"
-                          name="unitPrice"
-                          stroke="var(--color-unitPrice)"
-                          strokeWidth={2}
-                          strokeDasharray="5 4"
-                          connectNulls={false}
-                          dot={{
-                            r: 3,
-                            strokeWidth: 0,
-                            fill: "var(--color-unitPrice)",
-                          }}
-                          activeDot={{ r: 5 }}
-                        />
-                      )}
-                    </>
-                  )}
+                  {metric === "efficiency" &&
+                    efficiencySeries.includes("efficiency") && (
+                      <Line
+                        key="efficiency"
+                        yAxisId="primary"
+                        type="monotone"
+                        dataKey="efficiency"
+                        name="efficiency"
+                        stroke="var(--color-efficiency)"
+                        strokeWidth={3}
+                        connectNulls={false}
+                        dot={{
+                          r: 3.5,
+                          strokeWidth: 1.5,
+                          fill: "var(--background)",
+                          stroke: "var(--color-efficiency)",
+                        }}
+                        activeDot={{ r: 6 }}
+                      />
+                    )}
 
-                  {metric === "consumption" && (
-                    <>
-                      {consumptionSeries.includes("consumptionVolume") && (
-                        <Line
-                          yAxisId="primary"
-                          type="monotone"
-                          dataKey="consumptionVolume"
-                          name="consumptionVolume"
-                          stroke="var(--color-consumptionVolume)"
-                          strokeWidth={3}
-                          dot={{
-                            r: 3.5,
-                            strokeWidth: 1.5,
-                            fill: "var(--background)",
-                            stroke: "var(--color-consumptionVolume)",
-                          }}
-                          activeDot={{ r: 6 }}
-                        />
-                      )}
-                      {consumptionSeries.includes("unitPrice") && (
-                        <Line
-                          yAxisId="secondary"
-                          type="monotone"
-                          dataKey="unitPrice"
-                          name="unitPrice"
-                          stroke="var(--color-unitPrice)"
-                          strokeWidth={2}
-                          strokeDasharray="5 4"
-                          connectNulls={false}
-                          dot={{
-                            r: 3,
-                            strokeWidth: 0,
-                            fill: "var(--color-unitPrice)",
-                          }}
-                          activeDot={{ r: 5 }}
-                        />
-                      )}
-                    </>
+                  {metric === "consumption" &&
+                    consumptionSeries.includes("consumptionVolume") && (
+                      <Line
+                        key="consumptionVolume"
+                        yAxisId="primary"
+                        type="monotone"
+                        dataKey="consumptionVolume"
+                        name="consumptionVolume"
+                        stroke="var(--color-consumptionVolume)"
+                        strokeWidth={3}
+                        dot={{
+                          r: 3.5,
+                          strokeWidth: 1.5,
+                          fill: "var(--background)",
+                          stroke: "var(--color-consumptionVolume)",
+                        }}
+                        activeDot={{ r: 6 }}
+                      />
+                    )}
+
+                  {((metric === "efficiency" &&
+                    efficiencySeries.includes("unitPrice")) ||
+                    (metric === "consumption" &&
+                      consumptionSeries.includes("unitPrice"))) && (
+                    <Line
+                      key={`${metric}-unitPrice`}
+                      yAxisId="secondary"
+                      type="monotone"
+                      dataKey="unitPrice"
+                      name="unitPrice"
+                      stroke="var(--color-unitPrice)"
+                      strokeWidth={2}
+                      strokeDasharray="5 4"
+                      connectNulls={false}
+                      dot={{
+                        r: 3,
+                        strokeWidth: 0,
+                        fill: "var(--color-unitPrice)",
+                      }}
+                      activeDot={{ r: 5 }}
+                    />
                   )}
 
                   {metric === "distance" && (
-                    <>
-                      <ReferenceLine
-                        yAxisId="primary"
-                        x={
-                          selectedMonthKey
-                            ? dashboard.monthlyPoints.find(
-                                (point) => point.key === selectedMonthKey,
-                              )?.label
-                            : undefined
-                        }
-                        stroke="var(--foreground)"
-                        strokeDasharray="3 4"
-                        strokeOpacity={0.28}
-                      />
-                      {distanceSeries.includes("distance") && (
-                        <Area
-                          yAxisId="primary"
-                          type="monotone"
-                          dataKey="distance"
-                          name="distance"
-                          stroke="var(--color-distance)"
-                          strokeWidth={3}
-                          fill="url(#explorer-distance-fill)"
-                          connectNulls={false}
-                          dot={{
-                            r: 3.5,
-                            fill: "var(--background)",
-                            stroke: "var(--color-distance)",
-                            strokeWidth: 2,
-                          }}
-                          activeDot={{ r: 6, strokeWidth: 2 }}
-                        />
-                      )}
-                      {distanceSeries.includes("rollingDistanceAverage") && (
-                        <Line
-                          yAxisId="primary"
-                          type="monotone"
-                          dataKey="rollingDistanceAverage"
-                          name="rollingDistanceAverage"
-                          stroke="var(--color-rollingDistanceAverage)"
-                          strokeWidth={2}
-                          strokeDasharray="5 5"
-                          dot={false}
-                          connectNulls={false}
-                        />
-                      )}
-                    </>
+                    <ReferenceLine
+                      key="distance-selected-month"
+                      yAxisId="primary"
+                      x={
+                        selectedMonthKey
+                          ? dashboard.monthlyPoints.find(
+                              (point) => point.key === selectedMonthKey,
+                            )?.label
+                          : undefined
+                      }
+                      stroke="var(--foreground)"
+                      strokeDasharray="3 4"
+                      strokeOpacity={0.28}
+                    />
                   )}
+
+                  {metric === "distance" &&
+                    distanceSeries.includes("distance") && (
+                      <Area
+                        key="distance"
+                        yAxisId="primary"
+                        type="monotone"
+                        dataKey="distance"
+                        name="distance"
+                        stroke="var(--color-distance)"
+                        strokeWidth={3}
+                        fill="url(#explorer-distance-fill)"
+                        connectNulls={false}
+                        dot={{
+                          r: 3.5,
+                          fill: "var(--background)",
+                          stroke: "var(--color-distance)",
+                          strokeWidth: 2,
+                        }}
+                        activeDot={{ r: 6, strokeWidth: 2 }}
+                      />
+                    )}
+
+                  {metric === "distance" &&
+                    distanceSeries.includes("rollingDistanceAverage") && (
+                      <Line
+                        key="rollingDistanceAverage"
+                        yAxisId="primary"
+                        type="monotone"
+                        dataKey="rollingDistanceAverage"
+                        name="rollingDistanceAverage"
+                        stroke="var(--color-rollingDistanceAverage)"
+                        strokeWidth={2}
+                        strokeDasharray="5 5"
+                        dot={false}
+                        connectNulls={false}
+                      />
+                    )}
                 </ComposedChart>
               </ChartContainer>
             </div>

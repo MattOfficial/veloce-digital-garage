@@ -571,35 +571,9 @@ export function TrendsDashboard({
                       minTickGap={16}
                       fontSize={11}
                     />
-                    {showSegmentCostAxis && showSegmentEfficiencyAxis ? (
-                      <>
-                        <YAxis
-                          yAxisId="cost"
-                          orientation="left"
-                          tickLine={false}
-                          axisLine={false}
-                          width={50}
-                          fontSize={11}
-                          tickFormatter={(value) =>
-                            `${currencySymbol}${Number(value).toFixed(1)}`
-                          }
-                        />
-                        <YAxis
-                          yAxisId="eff"
-                          orientation="right"
-                          tickLine={false}
-                          axisLine={false}
-                          width={46}
-                          fontSize={11}
-                          tickFormatter={(value) =>
-                            formatNumber(Number(value), {
-                              maximumFractionDigits: 1,
-                            })
-                          }
-                        />
-                      </>
-                    ) : showSegmentCostAxis ? (
+                    {showSegmentCostAxis && (
                       <YAxis
+                        key="cost"
                         yAxisId="cost"
                         orientation="left"
                         tickLine={false}
@@ -610,10 +584,12 @@ export function TrendsDashboard({
                           `${currencySymbol}${Number(value).toFixed(1)}`
                         }
                       />
-                    ) : (
+                    )}
+                    {showSegmentEfficiencyAxis && (
                       <YAxis
+                        key={`eff-${showSegmentCostAxis ? "right" : "left"}`}
                         yAxisId="eff"
-                        orientation="left"
+                        orientation={showSegmentCostAxis ? "right" : "left"}
                         tickLine={false}
                         axisLine={false}
                         width={46}
