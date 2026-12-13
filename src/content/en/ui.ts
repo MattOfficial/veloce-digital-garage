@@ -992,6 +992,129 @@ export const ui = {
         ? "Based on your recent pattern, you will probably need another charge around this date."
         : "Based on your recent pattern, you will probably need fuel around this date.",
     unknownDate: "Not available",
+    dashboard: {
+      windowLabel: (months: number) =>
+        months === 6 ? "6 mo" : months === 12 ? "1 yr" : "2 yr",
+      windowSpendLabel: (months: number) =>
+        `Spent (${months === 6 ? "6 mo" : months === 12 ? "1 yr" : "2 yr"})`,
+      windowSpendHint: (monthlyAvg: string, lifetime: string) =>
+        `${monthlyAvg}/mo avg · ${lifetime} lifetime`,
+      distanceCardLabel: (months: number) =>
+        `Distance (${months === 6 ? "6 mo" : months === 12 ? "1 yr" : "2 yr"})`,
+      distanceCardHint: (thisMonth: string, typical: string) =>
+        `This month: ${thisMonth} · Typical: ${typical}`,
+      runningCostPerDistanceLabel: (unit: string) => `Cost per ${unit}`,
+      runningCostPerDistanceHint: (energyRate: string, unit: string) =>
+        `Energy only: ${energyRate}/${unit}`,
+      runningCostLifetimeFallback: "Based on total tracked odometer distance",
+      efficiencyCardLabel: (mode: "fuel" | "charge") =>
+        mode === "charge" ? "Charging efficiency" : "Fuel economy",
+      efficiencyLatestRateHint: (rate: string, unit: string) =>
+        `Latest rate: ${rate}/${unit}`,
+      noEfficiencyInWindow: (mode: "fuel" | "charge") =>
+        mode === "charge"
+          ? "Log two anchored charges to measure efficiency"
+          : "Log two full fill-ups in this range to measure economy",
+    },
+    explorer: {
+      title: "Trend Explorer",
+      filterLabel: "Visible series",
+      allSeries: "All",
+      granularityLabel: "Resolution",
+      granularityMonthly: "By month",
+      granularitySegment: (mode: "fuel" | "charge") =>
+        mode === "charge" ? "By charge" : "By fill-up",
+      metrics: {
+        spending: {
+          tab: "Spending",
+          title: "Spending over time",
+          description:
+            "Compare fuel, service, and extra costs month by month. Toggle series below to focus.",
+        },
+        costPerDistance: {
+          tab: (unit: string) => `Cost / ${unit}`,
+          title: (unit: string) => `Cost per ${unit} over time`,
+          description: (unit: string) =>
+            `All-in running cost per ${unit}, broken down by fuel, service, and extras.`,
+        },
+        efficiency: {
+          tab: (mode: "fuel" | "charge") =>
+            mode === "charge" ? "Efficiency" : "Fuel economy",
+          title: (mode: "fuel" | "charge") =>
+            mode === "charge"
+              ? "Charging efficiency & energy rate"
+              : "Fuel economy & fuel price",
+          description: (mode: "fuel" | "charge") =>
+            mode === "charge"
+              ? "Track seasonal driving efficiency and overlay your electricity rate."
+              : "Track seasonal weather shifts and overlay fuel price to see cost impact.",
+        },
+        consumption: {
+          tab: (mode: "fuel" | "charge") =>
+            mode === "charge" ? "Energy used" : "Consumption",
+          title: (mode: "fuel" | "charge") =>
+            mode === "charge"
+              ? "Energy charged & rate"
+              : "Fuel consumed & price",
+          description: (mode: "fuel" | "charge") =>
+            mode === "charge"
+              ? "Monthly energy added alongside your weighted charging rate."
+              : "Monthly fuel volume purchased alongside your weighted pump price.",
+        },
+        distance: {
+          tab: "Distance",
+          title: "Distance driven",
+          description:
+            "Estimated monthly driving from your odometer logs. Tap any month for a day-by-day view.",
+        },
+      },
+      series: {
+        fuelCostPerDistance: (unit: string) => `Fuel & charging / ${unit}`,
+        maintenanceCostPerDistance: (unit: string) =>
+          `Service & repairs / ${unit}`,
+        otherCostPerDistance: (unit: string) => `Other / ${unit}`,
+        totalCostPerDistance: (unit: string) => `All-in / ${unit}`,
+        economy: (mode: "fuel" | "charge", unit: string) =>
+          mode === "charge" ? `Efficiency (${unit})` : `Economy (${unit})`,
+        unitPrice: (mode: "fuel" | "charge", unit: string) =>
+          mode === "charge" ? `Rate (${unit})` : `Fuel price (${unit})`,
+        consumption: (mode: "fuel" | "charge", unit: string) =>
+          mode === "charge" ? `Energy (${unit})` : `Volume (${unit})`,
+        segmentCostPerDistance: (unit: string) => `Energy cost / ${unit}`,
+      },
+      empty: {
+        costPerDistance:
+          "Log expenses and dated odometer readings in this range to calculate cost per distance.",
+        efficiency: (mode: "fuel" | "charge") =>
+          mode === "charge"
+            ? "Log at least two anchored charge sessions with odometer readings to plot efficiency."
+            : "Log at least two full fill-ups with odometer readings in this range to plot economy.",
+        consumption: (mode: "fuel" | "charge") =>
+          mode === "charge"
+            ? "No charging sessions logged in this range."
+            : "No fill-ups logged in this range.",
+      },
+    },
+    segmentPulse: {
+      title: (mode: "fuel" | "charge") =>
+        mode === "charge"
+          ? "Charge-by-charge cost & efficiency"
+          : "Fill-up economy & cost per distance",
+      description: (mode: "fuel" | "charge", unit: string) =>
+        mode === "charge"
+          ? `Closed charging stretches: cost per ${unit}, efficiency, and rate.`
+          : `Closed full-tank stretches: cost per ${unit}, economy, and pump price.`,
+      empty: (mode: "fuel" | "charge") =>
+        mode === "charge"
+          ? "Close at least one charging stretch to see per-segment cost and efficiency."
+          : "Record at least one closed full-tank fill-up in this range to see segment trends.",
+    },
+    costBreakdown: {
+      title: "Spending mix & drivers",
+      description: (months: number) =>
+        `How your costs split across the last ${months} months.`,
+      noSpending: "Log fuel, maintenance, or custom tracker costs to see the mix.",
+    },
   },
   maintenance: {
     pageTitle: "Maintenance",

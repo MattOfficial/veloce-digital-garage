@@ -1,11 +1,9 @@
 "use client";
 
-import { BarChart3, Coins, Route } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
-import { CostTrendsPanel } from "@/components/trends/cost-trends-panel";
-import { DistanceTrendsPanel } from "@/components/trends/distance-trends-panel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TrendsDashboard } from "@/components/trends/trends-dashboard";
 import { ui } from "@/content/en/ui";
 import { useUserStore } from "@/store/user-store";
 import { useVehicleStore } from "@/store/vehicle-store";
@@ -46,33 +44,11 @@ export default function TrendsPage() {
         className="mb-2"
       />
 
-      <Tabs defaultValue="costs" className="min-w-0 space-y-6">
-        <TabsList className="grid h-auto w-full grid-cols-2 sm:w-[380px]">
-          <TabsTrigger value="costs" className="gap-2 py-2">
-            <Coins className="h-4 w-4" />
-            {ui.insights.tabs.runningCosts}
-          </TabsTrigger>
-          <TabsTrigger value="distance" className="gap-2 py-2">
-            <Route className="h-4 w-4" />
-            {ui.insights.tabs.distance}
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="costs" className="min-w-0">
-          <CostTrendsPanel
-            vehicle={selectedVehicle}
-            currencySymbol={currencySymbol}
-            distanceUnit={profile.distanceUnit}
-          />
-        </TabsContent>
-
-        <TabsContent value="distance" className="min-w-0">
-          <DistanceTrendsPanel
-            vehicle={selectedVehicle}
-            distanceUnit={profile.distanceUnit}
-          />
-        </TabsContent>
-      </Tabs>
+      <TrendsDashboard
+        vehicle={selectedVehicle}
+        currencySymbol={currencySymbol}
+        distanceUnit={profile.distanceUnit}
+      />
     </div>
   );
 }
